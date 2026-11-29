@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://taosecurity.github.io/NexusModsMetrics/preview.png">
 <meta name="description" content="Daily download and mod-count growth for the top 15 games on Nexus Mods, with Starfield's projected pass dates.">
 <style>
-/* House style (SiteStyle kit, 2026-11-29): dark 240px menu, one column of panels, What's new panel, three-line footer.
+/* House style (2026-11-29): dark 240px menu, one column of panels, What's new panel, three-line footer.
    --panel, --text and --sans are this page's older names; they point at the kit's --surface, --fg and --body. */
 :root {
   --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
@@ -1540,9 +1540,8 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dra
 })();
 </script>
 <script>
-/* SiteStyle house kit: spy.js (2026-11-29)
-   Lights the menu link of the section in view. This is the Development Hub's script (StarfieldEssentialsHub\build.py,
-   SPY, hub 0e274e3, after five code-review rounds) made generic. Inline it in a <script> at the end of <body>;
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
    it has no dependencies and changes nothing but the links' "active" class and aria-current.
 
    Settings, as attributes on the menu element (all optional):
