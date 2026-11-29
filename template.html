@@ -21,30 +21,34 @@
 <meta name="twitter:image" content="https://taosecurity.github.io/NexusModsMetrics/preview.png">
 <meta name="description" content="Daily download and mod-count growth for the top 15 games on Nexus Mods, with Starfield's projected pass dates.">
 <style>
-/* Layout: dark rail on the left (same style as the author's other pages), one column of panels. */
+/* House style (SiteStyle kit, 2026-11-29): dark 240px menu, one column of panels, What's new panel, three-line footer.
+   --panel, --text and --sans are this page's older names; they point at the kit's --surface, --fg and --body. */
 :root {
-  --bg:#f6f7f9; --panel:#ffffff; --text:#1c2230; --muted:#5d6678; --line:#dde1e8;
-  --accent:#3b5bdb; --side:#151a26; --side-text:#c9cfdb; --side-muted:#7f889b; --side-hover:#232a3a;
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+  --panel: var(--surface); --text: var(--fg); --sans: var(--body);
   --grid:#e1e0d9; --axis:#c3c2b7; --tick:#898781; --other:rgba(137,135,129,.42); --band:rgba(42,120,214,.14);
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
   --up:#006300; --down:#b42323;
   --pdl:#3b5bdb; --pdl-bg:#e9edfc; --pmod:#0f766e; --pmod-bg:#e3f3f0; --ptype:#7c3aed; --ptype-bg:#f1ebfd; --pcrit:#be123c; --pcrit-bg:#fdecef;
   --ptop:#b45309; --ptop-bg:#fdf3e3;
-  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, Consolas, "Courier New", monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:#10131a; --panel:#181c25; --text:#e3e7ef; --muted:#9aa3b5; --line:#2c3240;
-  --accent:#8ea6ff; --side:#0b0e14; --side-text:#aab2c2; --side-muted:#6c7588; --side-hover:#1a1f2b;
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%;
   --grid:#2c2c2a; --axis:#383835; --tick:#898781; --other:rgba(137,135,129,.45); --band:rgba(57,135,229,.20);
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
   --pdl:#8ea6ff; --pdl-bg:#1b2240; --pmod:#2dd4bf; --pmod-bg:#10302c; --ptype:#c4b5fd; --ptype-bg:#251c3d; --pcrit:#fda4af; --pcrit-bg:#3a1620;
   --ptop:#fbbf24; --ptop-bg:#33260c;
   --up:#0ca30c; --down:#e66767; color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg:#10131a; --panel:#181c25; --text:#e3e7ef; --muted:#9aa3b5; --line:#2c3240;
-  --accent:#8ea6ff; --side:#0b0e14; --side-text:#aab2c2; --side-muted:#6c7588; --side-hover:#1a1f2b;
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%;
   --grid:#2c2c2a; --axis:#383835; --tick:#898781; --other:rgba(137,135,129,.45); --band:rgba(57,135,229,.20);
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
   --pdl:#8ea6ff; --pdl-bg:#1b2240; --pmod:#2dd4bf; --pmod-bg:#10302c; --ptype:#c4b5fd; --ptype-bg:#251c3d; --pcrit:#fda4af; --pcrit-bg:#3a1620;
@@ -52,23 +56,30 @@
   --up:#0ca30c; --down:#e66767; color-scheme: dark; }
 
 * { box-sizing: border-box; }
+html { background: var(--bg); }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
 a { color: var(--accent); }
-.wrap { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 100vh; }
-nav.rail { background: var(--side); color: var(--side-text); padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
-.rail-inner { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--side-muted) transparent; }
-.rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
-.rail li.grp { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--side-muted); padding: 12px 8px 4px; }
-.rail a { display: block; padding: 5px 8px; border-radius: 4px; color: var(--side-text); text-decoration: none; font-size: 14px; }
-.rail a:hover, .rail a:focus-visible { background: var(--side-hover); color: #fff; outline: none; }
-.rail a.has-new { font-weight: 700; color: #fff; }
-.rail .key { font-size: 11px; color: var(--side-muted); margin: 14px 8px 0; }
-.rail li.grp:has(a) { padding: 14px 0 2px; }
-.rail li.grp a { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
-.rail li.grp.dl a { color: #8ea6ff; } .rail li.grp.mod a { color: #2dd4bf; }
-.rail li.sub.dl a { box-shadow: inset 3px 0 0 #8ea6ff55; } .rail li.sub.mod a { box-shadow: inset 3px 0 0 #2dd4bf55; }
-.rail li.grp.dl a, .rail li.grp.mod a { box-shadow: inset 3px 0 0 currentColor; }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc li.grp:has(a) { margin: 14px 0 4px; }
+.toc li.grp a { padding: 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--side-muted); }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.has-new { font-weight: 700; color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+.toc .key { font-size: 11px; color: var(--side-muted); margin: 14px 10px 0; }
+.toc li.grp a:hover, .toc li.grp a:focus-visible, .toc li.grp a.active { color: #fff; }
 
 /* The two parts: Downloads (indigo) and Mod count (teal). Part colours are never used for game lines. */
 .parts-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 6px 0 2px; }
@@ -83,8 +94,6 @@ nav.rail { background: var(--side); color: var(--side-text); padding-block: 20px
 .part.type { --p: var(--ptype); --pbg: var(--ptype-bg); }
 .part.crit { --p: var(--pcrit); --pbg: var(--pcrit-bg); }
 .pk.crit { --p: var(--pcrit); }
-.rail li.grp.crit a { color: #fda4af; box-shadow: inset 3px 0 0 currentColor; }
-.rail li.sub.crit a { box-shadow: inset 3px 0 0 #fda4af55; }
 .splitbar { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 6px 12px; align-items: center; margin: 4px 0; }
 .splitbar .lab { font-size: 13px; color: var(--muted); text-align: right; }
 .splitbar .bar { display: flex; height: 30px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--panel); }
@@ -92,12 +101,8 @@ nav.rail { background: var(--side); color: var(--side-text); padding-block: 20px
 .splitbar .seg2.lightink { color: #0b0b0b; }
 @media (max-width: 560px) { .splitbar { grid-template-columns: minmax(0, 1fr); } .splitbar .lab { text-align: left; } }
 .pk.type { --p: var(--ptype); }
-.rail li.grp.type a { color: #c4b5fd; box-shadow: inset 3px 0 0 currentColor; }
-.rail li.sub.type a { box-shadow: inset 3px 0 0 #c4b5fd55; }
 .part.top { --p: var(--ptop); --pbg: var(--ptop-bg); }
 .pk.top { --p: var(--ptop); }
-.rail li.grp.top a { color: #fbbf24; box-shadow: inset 3px 0 0 currentColor; }
-.rail li.sub.top a { box-shadow: inset 3px 0 0 #fbbf2455; }
 .notice { scroll-margin-top: 16px; font-size: 13.5px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 6px; padding: 8px 12px; margin: 0; }
 .part-sub { margin: 0; font-size: 13px; color: var(--muted); }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
@@ -151,7 +156,7 @@ main { padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-lef
 .intro p.byline, .intro p.also { font-size: 14px; }
 .intro p { margin: 0; color: var(--muted); }
 section { scroll-margin-top: 16px; display: grid; gap: 12px; min-width: 0; }
-section > h2 { margin: 8px 0 0; font-size: 20px; line-height: 1.3; }
+section > h2 { margin: 8px 0 0; font-size: 21px; font-weight: 650; line-height: 1.3; }
 section > p.lead { margin: 0; color: var(--muted); }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; min-width: 0; display: grid; gap: 10px; }
 .panel h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
@@ -215,16 +220,24 @@ td.game { white-space: normal; min-width: 11rem; }
 .spark { display: block; }
 .note { font-size: 13px; color: var(--muted); margin: 0; }
 .method p { margin: 0 0 8px; }
-footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
-footer .thanks { margin: 8px 0 0; color: var(--text); font-size: 13px; }
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.news { --h: 25; }
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+footer p { margin: 0; }
 
-@media (max-width: 760px) {
-  .wrap { grid-template-columns: minmax(0, 1fr); }
-  nav.rail { padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px; }
-  .rail-inner { position: static; max-height: none; overflow: visible; }
-  .rail ul { display: flex; flex-wrap: wrap; gap: 4px; }
-  .rail li.grp.plain, .rail .key { display: none; }
-  .rail li.grp { padding: 0; width: 100%; }
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp, .toc li.grp:has(a) { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc li.grp a { padding: 4px 10px 4px 10px; }
+  .toc a.sub { padding-left: 10px; }
+  .toc .key { display: none; }
+  .intro h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
   .part { padding: 14px 12px 18px; }
   .part-head h2 { font-size: 24px; }
   .panel { padding: 12px; }
@@ -233,53 +246,51 @@ footer .thanks { margin: 8px 0 0; color: var(--text); font-size: 13px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="rail" aria-label="Sections">
-    <div class="rail-inner">
-      <ul>
-        <li><a href="#top">Top</a></li>
-        <li class="sub"><a href="#news">What's new</a></li>
-        <li class="grp dl"><a href="#part-dl">Part 1 · Mod downloads</a></li>
-        <li class="sub dl"><a href="#dl-headlines">Headlines</a></li>
-        <li class="sub dl"><a href="#dl-leaderboard">Leaderboard</a></li>
-        <li class="sub dl"><a href="#dl-race">Starfield race</a></li>
-        <li class="sub dl"><a href="#dl-all">All 15 games</a></li>
-        <li class="grp mod"><a href="#part-mod">Part 2 · Mod count</a></li>
-        <li class="sub mod"><a href="#mod-headlines">Headlines</a></li>
-        <li class="sub mod"><a href="#mod-leaderboard">Leaderboard</a></li>
-        <li class="sub mod"><a href="#mod-race">Starfield race</a></li>
-        <li class="sub mod"><a href="#mod-all">All 15 games</a></li>
-        <li class="sub mod"><a href="#mod-new">New mods per month</a></li>
-        <li class="grp type"><a href="#part-type">Part 3 · Mod types</a></li>
-        <li class="sub type"><a href="#type-headlines">Headlines</a></li>
-        <li class="sub type"><a href="#type-table">Starfield by type</a></li>
-        <li class="sub type"><a href="#type-mix">Mix of new mods</a></li>
-        <li class="sub type"><a href="#type-growth">Types over time</a></li>
-        <li class="sub type"><a href="#type-dl">Downloads by type</a></li>
-        <li class="sub type"><a href="#type-games">Across the 15 games</a></li>
-        <li class="grp top"><a href="#part-top">Part 4 · Top mods</a></li>
-        <li class="sub top"><a href="#top-headlines">Headlines</a></li>
-        <li class="sub top"><a href="#top-overall">Top 10 overall</a></li>
-        <li class="sub top"><a href="#top-cats">Top 5 by type</a></li>
-        <li class="sub top"><a href="#top-trending">Trending this week</a></li>
-        <li class="sub top"><a href="#top-rising">Rising new mods</a></li>
-        <li class="sub top"><a href="#top-authors">Top authors</a></li>
-        <li class="sub top"><a href="#top-collections">Collections and modlists</a></li>
-        <li class="sub top"><a href="#top-conc">Concentration</a></li>
-        <li class="sub top"><a href="#top-method">How these are counted</a></li>
-        <li class="grp crit"><a href="#part-crit">Part 5 · Hot topics</a></li>
-        <li class="sub crit"><a href="#crit-headlines">Headlines</a></li>
-        <li class="sub crit"><a href="#crit-split">What Starfield's mods are</a></li>
-        <li class="sub crit"><a href="#crit-compare">Compared with other games</a></li>
-        <li class="sub crit"><a href="#crit-trend">Are they growing?</a></li>
-        <li class="sub crit"><a href="#crit-method">How these are counted</a></li>
-        <li class="grp plain">About</li>
-        <li class="sub"><a href="#check">Forecast check</a></li>
-        <li class="sub"><a href="#method">Method and sources</a></li>
-        <li class="sub"><a href="#adult">No adult content</a></li>
-      </ul>
-      <p class="key">Updated daily from the Nexus Mods API.</p>
-    </div>
+<div class="layout">
+  <nav class="toc" aria-label="Sections" data-spy="a.sec" data-spy-line="100">
+    <ul>
+      <li><a class="sec" href="#top">Top</a></li>
+      <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+      <li class="grp dl"><a class="sec edge" style="--h: 228" href="#part-dl">Part 1 · Mod downloads</a></li>
+      <li class="sub dl"><a class="sec sub edge" style="--h: 228" href="#dl-headlines">Headlines</a></li>
+      <li class="sub dl"><a class="sec sub edge" style="--h: 228" href="#dl-leaderboard">Leaderboard</a></li>
+      <li class="sub dl"><a class="sec sub edge" style="--h: 228" href="#dl-race">Starfield race</a></li>
+      <li class="sub dl"><a class="sec sub edge" style="--h: 228" href="#dl-all">All 15 games</a></li>
+      <li class="grp mod"><a class="sec edge" style="--h: 173" href="#part-mod">Part 2 · Mod count</a></li>
+      <li class="sub mod"><a class="sec sub edge" style="--h: 173" href="#mod-headlines">Headlines</a></li>
+      <li class="sub mod"><a class="sec sub edge" style="--h: 173" href="#mod-leaderboard">Leaderboard</a></li>
+      <li class="sub mod"><a class="sec sub edge" style="--h: 173" href="#mod-race">Starfield race</a></li>
+      <li class="sub mod"><a class="sec sub edge" style="--h: 173" href="#mod-all">All 15 games</a></li>
+      <li class="sub mod"><a class="sec sub edge" style="--h: 173" href="#mod-new">New mods per month</a></li>
+      <li class="grp type"><a class="sec edge" style="--h: 262" href="#part-type">Part 3 · Mod types</a></li>
+      <li class="sub type"><a class="sec sub edge" style="--h: 262" href="#type-headlines">Headlines</a></li>
+      <li class="sub type"><a class="sec sub edge" style="--h: 262" href="#type-table">Starfield by type</a></li>
+      <li class="sub type"><a class="sec sub edge" style="--h: 262" href="#type-mix">Mix of new mods</a></li>
+      <li class="sub type"><a class="sec sub edge" style="--h: 262" href="#type-growth">Types over time</a></li>
+      <li class="sub type"><a class="sec sub edge" style="--h: 262" href="#type-dl">Downloads by type</a></li>
+      <li class="sub type"><a class="sec sub edge" style="--h: 262" href="#type-games">Across the 15 games</a></li>
+      <li class="grp top"><a class="sec edge" style="--h: 38" href="#part-top">Part 4 · Top mods</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-headlines">Headlines</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-overall">Top 10 overall</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-cats">Top 5 by type</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-trending">Trending this week</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-rising">Rising new mods</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-authors">Top authors</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-collections">Collections and modlists</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-conc">Concentration</a></li>
+      <li class="sub top"><a class="sec sub edge" style="--h: 38" href="#top-method">How these are counted</a></li>
+      <li class="grp crit"><a class="sec edge" style="--h: 345" href="#part-crit">Part 5 · Hot topics</a></li>
+      <li class="sub crit"><a class="sec sub edge" style="--h: 345" href="#crit-headlines">Headlines</a></li>
+      <li class="sub crit"><a class="sec sub edge" style="--h: 345" href="#crit-split">What Starfield's mods are</a></li>
+      <li class="sub crit"><a class="sec sub edge" style="--h: 345" href="#crit-compare">Compared with other games</a></li>
+      <li class="sub crit"><a class="sec sub edge" style="--h: 345" href="#crit-trend">Are they growing?</a></li>
+      <li class="sub crit"><a class="sec sub edge" style="--h: 345" href="#crit-method">How these are counted</a></li>
+      <li class="grp plain">About</li>
+      <li class="sub"><a class="sec sub edge" style="--h: 215" href="#check">Forecast check</a></li>
+      <li class="sub"><a class="sec sub edge" style="--h: 215" href="#method">Method and sources</a></li>
+      <li class="sub"><a class="sec sub edge" style="--h: 215" href="#adult">No adult content</a></li>
+    </ul>
+    <p class="key">Updated daily from the Nexus Mods API.</p>
   </nav>
   <main>
     <div class="col">
@@ -299,28 +310,27 @@ footer .thanks { margin: 8px 0 0; color: var(--text); font-size: 13px; }
         <div class="issues" id="issues" hidden></div>
       </header>
 
-      <!-- Richard's mods (user, 2026-11-27): links to his public Nexus Mods profile (taosecurity, member 193234892). -->
-      <section id="my-mods">
-        <div class="panel">
-          <p>Check out <a href="https://www.nexusmods.com/profile/taosecurity/mods">Richard's mods at Nexus Mods</a>.</p>
-        </div>
-      </section>
-
       <!-- What's new (user, 2026-11-20): dated news, newest first, in full sentences, about five items. Add an item when
            the page changes in a way a reader would notice; the daily data updates don't need one.
            Every time Richard publishes a new mod on Nexus Mods, add one item (user, 2026-11-27) in this style:
            "Richard's mod <a href="https://www.nexusmods.com/starfield/mods/ID">Name</a> is available on Nexus Mods." -->
-      <section id="news">
+      <section id="news" class="cat news" style="--h: 25">
         <h2>What's new</h2>
+        <ul>
+          <li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages: the same menu, What's new panel and footer.</li>
+          <li><strong>2026-11-27.</strong> Richard's mod <a href="https://www.nexusmods.com/starfield/mods/18947">Clean Hit</a> is available on Nexus Mods.</li>
+          <li><strong>2026-11-26.</strong> Richard's mod <a href="https://www.nexusmods.com/starfield/mods/18941">Inventory Rotation Fix</a> is available on Nexus Mods.</li>
+          <li><strong>2026-11-20.</strong> This page now has a What's new list, and its GitHub README shows a worked example of reading the page.</li>
+          <li><strong>2026-11-09.</strong> A Part's Headlines link in the menu turns bold when that Part has new headlines.</li>
+          <li><strong>2026-11-06.</strong> Headlines that are new since the previous day's report are marked New, and the daily collection now runs at 15:17 UTC.</li>
+          <li><strong>2026-11-05.</strong> Part 3 (mod types), Part 4 (top mods) and Part 5 (hot topics) were added, and each Part got its own Headlines.</li>
+        </ul>
+      </section>
+
+      <!-- Richard's mods (user, 2026-11-27): links to his public Nexus Mods profile (taosecurity, member 193234892). -->
+      <section id="my-mods">
         <div class="panel">
-          <ul>
-            <li><b>2026-11-27.</b> Richard's mod <a href="https://www.nexusmods.com/starfield/mods/18947">Clean Hit</a> is available on Nexus Mods.</li>
-            <li><b>2026-11-26.</b> Richard's mod <a href="https://www.nexusmods.com/starfield/mods/18941">Inventory Rotation Fix</a> is available on Nexus Mods.</li>
-            <li><b>2026-11-20.</b> This page now has a What's new list, and its GitHub README shows a worked example of reading the page.</li>
-            <li><b>2026-11-09.</b> A Part's Headlines link in the menu turns bold when that Part has new headlines.</li>
-            <li><b>2026-11-06.</b> Headlines that are new since the previous day's report are marked New, and the daily collection now runs at 15:17 UTC.</li>
-            <li><b>2026-11-05.</b> Part 3 (mod types), Part 4 (top mods) and Part 5 (hot topics) were added, and each Part got its own Headlines.</li>
-          </ul>
+          <p>Check out <a href="https://www.nexusmods.com/profile/taosecurity/mods">Richard's mods at Nexus Mods</a>.</p>
         </div>
       </section>
 
@@ -659,9 +669,9 @@ footer .thanks { margin: 8px 0 0; color: var(--text); font-size: 13px; }
       </section>
 
       <footer>
-        Data: <a href="https://www.nexusmods.com/">Nexus Mods</a> public API, collected once a day. Not affiliated with or endorsed by Nexus Mods.
-        <span id="built"></span>
-        <p class="thanks">Thank you to <a href="https://www.nexusmods.com/">Nexus Mods</a> for hosting Starfield's mods and for making this data freely available through its public API, and to the modders whose work these numbers describe.</p>
+        <p><a href="https://github.com/taosecurity">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich">youtube.com/@RichardBejtlich</a>.</p>
+        <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The data comes from the <a href="https://www.nexusmods.com/">Nexus Mods</a> public API, collected once a day, and this page is not affiliated with or endorsed by Nexus Mods.<span id="built"></span> Thank you to Nexus Mods for hosting Starfield's mods and for making this data freely available through its public API, and to the modders whose work these numbers describe.</p>
+        <p>The source is at <a href="https://github.com/taosecurity/NexusModsMetrics">github.com/taosecurity/NexusModsMetrics</a>.</p>
       </footer>
     </div>
   </main>
@@ -1129,7 +1139,7 @@ function stackedChart(box, items, label, keyBox) {
 
 function drawTypes() {
   const part = document.getElementById("part-type");
-  if (!TY) { part.style.display = "none"; document.querySelectorAll(".rail li.type, .pk.type").forEach(e => { e.style.display = "none"; }); return; }
+  if (!TY) { part.style.display = "none"; document.querySelectorAll(".toc li.type, .pk.type").forEach(e => { e.style.display = "none"; }); return; }
   const R = TY.rows;
   const big = R[0];
   const fast = R.slice().sort((a, b) => b.new90 - a.new90)[0];
@@ -1283,7 +1293,7 @@ let topCatBy = "downloads";
 function drawTop() {
   if (!TP) {
     document.getElementById("part-top").style.display = "none";
-    document.querySelectorAll(".rail li.top, .pk.top").forEach(e => { e.style.display = "none"; });
+    document.querySelectorAll(".toc li.top, .pk.top").forEach(e => { e.style.display = "none"; });
     return;
   }
   const W = TP.weekly || null;
@@ -1418,7 +1428,7 @@ function drawTopConc() {
 const CR = DATA.critics;
 const C_COL = { neither: "var(--s1)", translation: "var(--s2)", starwars: "var(--s3)", franchise: "var(--s7)", presets: "var(--s5)", ai: "var(--s4)" };
 function drawCritics() {
-  if (!CR) { document.getElementById("part-crit").style.display = "none"; document.querySelectorAll(".rail li.crit, .pk.crit").forEach(e => { e.style.display = "none"; }); return; }
+  if (!CR) { document.getElementById("part-crit").style.display = "none"; document.querySelectorAll(".toc li.crit, .pk.crit").forEach(e => { e.style.display = "none"; }); return; }
   const tot = CR.total, P = v => v / tot * 100;
   const me = CR.games.find(g => g.domain === FOCUS) || {};
   const n = CR.games.length;
@@ -1518,7 +1528,7 @@ document.querySelectorAll(".headlines[data-part]").forEach(box => {
   const n = items.filter(h => h.new).length;
   const note = !prev ? "new headlines will be marked from the next report"
     : n ? `<b>${n} new</b> since ${prev}` : `no new headlines since ${prev}`;
-  const link = document.querySelector(`.rail a[href="#${box.id}"]`);  // bold rail link when this Part has new headlines
+  const link = document.querySelector(`.toc a[href="#${box.id}"]`);  // bold menu link when this Part has new headlines
   if (link && n) { link.classList.add("has-new"); link.title = `${n} new since ${prev}`; }
   box.innerHTML = `<h3>Headlines <span>as of ${DATA.latest_snapshot}, written automatically from the data · ${note}</span></h3><ol>` +
     items.map(h => `<li>${h.new ? '<span class="new">New</span>' : ""}${h.t}</li>`).join("") + `</ol>`;
@@ -1527,6 +1537,108 @@ renderPickers(); drawPassTable();
 drawAll();
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+})();
+</script>
+<script>
+/* SiteStyle house kit: spy.js (2026-11-29)
+   Lights the menu link of the section in view. This is the Development Hub's script (StarfieldEssentialsHub\build.py,
+   SPY, hub 0e274e3, after five code-review rounds) made generic. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
 })();
 </script>
 </body>
