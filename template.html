@@ -224,6 +224,11 @@ section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px
 section.cat > h2 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
 section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
 section.news { --h: 25; }
+/* Richard is modding panel: hue 350, with a brighter rose in the dark theme. */
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
 footer p { margin: 0; }
 
@@ -310,6 +315,14 @@ footer p { margin: 0; }
         <div class="issues" id="issues" hidden></div>
       </header>
 
+      <section id="richards-mods" class="cat mods" style="--h: 350">
+        <h2>Richard is modding</h2>
+        <ul>
+          <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+          <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+        </ul>
+      </section>
+
       <!-- What's new (user, 2026-11-20): dated news, newest first, in full sentences, about five items. Add an item when
            the page changes in a way a reader would notice; the daily data updates don't need one.
            Every time Richard publishes a new mod on Nexus Mods, add one item (user, 2026-11-27) in this style:
@@ -317,26 +330,20 @@ footer p { margin: 0; }
       <section id="news" class="cat news" style="--h: 25">
         <h2>What's new</h2>
         <ul>
+          <li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard's mods at Creations and Nexus Mods, and to Help Richard Help You.</li>
           <li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages: the same menu, What's new panel and footer.</li>
           <li><strong>2026-11-27.</strong> Richard's mod <a href="https://www.nexusmods.com/starfield/mods/18947">Clean Hit</a> is available on Nexus Mods.</li>
-          <li><strong>2026-11-26.</strong> Richard's mod <a href="https://www.nexusmods.com/starfield/mods/18941">Inventory Rotation Fix</a> is available on Nexus Mods.</li>
         </ul>
         <details class="news-older">
-          <summary style="cursor: pointer; color: var(--muted)">Earlier changes (4)</summary>
+          <summary style="cursor: pointer; color: var(--muted)">Earlier changes (5)</summary>
           <ul>
+            <li><strong>2026-11-26.</strong> Richard's mod <a href="https://www.nexusmods.com/starfield/mods/18941">Inventory Rotation Fix</a> is available on Nexus Mods.</li>
             <li><strong>2026-11-20.</strong> This page now has a What's new list, and its GitHub README shows a worked example of reading the page.</li>
             <li><strong>2026-11-09.</strong> A Part's Headlines link in the menu turns bold when that Part has new headlines.</li>
             <li><strong>2026-11-06.</strong> Headlines that are new since the previous day's report are marked New, and the daily collection now runs at 15:17 UTC.</li>
             <li><strong>2026-11-05.</strong> Part 3 (mod types), Part 4 (top mods) and Part 5 (hot topics) were added, and each Part got its own Headlines.</li>
           </ul>
         </details>
-      </section>
-
-      <!-- Richard's mods (user, 2026-11-27): links to his public Nexus Mods profile (taosecurity, member 193234892). -->
-      <section id="my-mods">
-        <div class="panel">
-          <p>Check out <a href="https://www.nexusmods.com/profile/taosecurity/mods">Richard's mods at Nexus Mods</a>.</p>
-        </div>
       </section>
 
       <!-- ============================== PART 1: DOWNLOADS ============================== -->
