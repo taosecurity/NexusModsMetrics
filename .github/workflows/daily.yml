@@ -62,6 +62,9 @@ jobs:
             echo "Push failed after 3 attempts."; exit 1
           fi
 
+      - name: Rebuild the page (picks up any page commit the rebase pulled in)
+        run: python build.py
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
