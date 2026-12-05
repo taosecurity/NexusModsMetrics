@@ -3347,11 +3347,11 @@
   "types": [
    {
     "k": "types:gaining:Gameplay",
-    "t": "<b>Gameplay</b> is the type gaining the most ground: 24.1% of the last 90 days' new mods, against 17.8% of all Starfield mods."
+    "t": "<b>Gameplay</b> is the type gaining the most ground: 23.8% of the last 90 days' new mods, against 17.8% of all Starfield mods."
    },
    {
-    "k": "types:fading:Visuals",
-    "t": "<b>Visuals</b> is fading: only 4.2% of new mods, against 8.5% of all mods. Its share of all mods has fallen from 15% in January 2024 to 8.5%."
+    "k": "types:fading:Weapons",
+    "t": "<b>Weapons</b> is fading: only 3.0% of new mods, against 7.3% of all mods. Its share of all mods has fallen from 6% in January 2024 to 7.3%."
    },
    {
     "k": "types:biggest:Gameplay",
@@ -3369,7 +3369,7 @@
   "critics": [
    {
     "k": "crit:neither",
-    "t": "<b>81% of Starfield mods</b> (11,586 of 14,281) are neither translations nor Star Wars mods: roughly 4 in 5."
+    "t": "<b>81% of Starfield mods</b> (11,598 of 14,295) are neither translations nor Star Wars mods: roughly 4 in 5."
    },
    {
     "k": "crit:none",
@@ -3381,11 +3381,11 @@
    },
    {
     "k": "crit:starwars-popular",
-    "t": "Star Wars mods are few but popular: about <b>3.6% of Starfield mods</b> (517) but <b>15.2% of downloads</b>, 4× their share. That's where critics' impression comes from: not volume, but visibility."
+    "t": "Star Wars mods are few but popular: about <b>3.6% of Starfield mods</b> (518) but <b>15.2% of downloads</b>, 4× their share. That's where critics' impression comes from: not volume, but visibility."
    },
    {
     "k": "crit:ai",
-    "t": "AI-generated or AI-assisted mods are <b>5.2%</b> of Starfield mods (746), #7 of 15 games, and rising fast: <b>39% of the last 90 days' new mods</b>. They get 5.6% of downloads."
+    "t": "AI-generated or AI-assisted mods are <b>5.3%</b> of Starfield mods (755), #7 of 15 games, and rising fast: <b>40% of the last 90 days' new mods</b>. They get 5.6% of downloads."
    },
    {
     "k": "crit:translation-downloads",
@@ -3397,17 +3397,17 @@
    },
    {
     "k": "crit:presets",
-    "t": "Another point for critics: character presets and save games are <b>6.3%</b> of Starfield mods (897), the highest share of the 15 games. But they get only 0.9% of downloads."
+    "t": "Another point for critics: character presets and save games are <b>6.3%</b> of Starfield mods (898), the highest share of the 15 games. But they get only 0.9% of downloads."
    }
   ],
   "top": [
    {
     "k": "top:leaders:106:773",
-    "t": "Starfield's most downloaded mod is <b>Starfield Script Extender (SFSE)</b> with 3,231,225 downloads (1.5× the #2, StarUI Inventory). The most endorsed is <b>StarUI Inventory</b> (46,189 endorsements)."
+    "t": "Starfield's most downloaded mod is <b>Starfield Script Extender (SFSE)</b> with 3,232,171 downloads (1.5× the #2, StarUI Inventory). The most endorsed is <b>StarUI Inventory</b> (46,196 endorsements)."
    },
    {
     "k": "top:modlist:11114",
-    "t": "The most downloaded upload of all isn't a single mod: it's the modlist <b>Star Wars Genesis - Total Conversion Modlist</b>, with 6.3M downloads against 3.2M for the top mod, but only 830 endorsements. Part 4 lists modlists with the collections."
+    "t": "The most downloaded upload of all isn't a single mod: it's the modlist <b>Star Wars Genesis - Total Conversion Modlist</b>, with 6.3M downloads against 3.2M for the top mod, but only 831 endorsements. Part 4 lists modlists with the collections."
    },
    {
     "k": "top:trending:106",
