@@ -51,7 +51,15 @@ jobs:
             echo "No data changes."
           else
             git commit -m "Data: snapshot $(date -u +%Y-%m-%d)"
-            git push
+            # A page commit may land on main while the run is collecting: rebase onto it, retry up to 3 times.
+            # The bot only writes data/ and our page commits don't, so the rebase has nothing to conflict on.
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && exit 0
+              echo "Push attempt $i failed; retrying."
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            echo "Push failed after 3 attempts."; exit 1
           fi
 
       - uses: actions/configure-pages@v5
