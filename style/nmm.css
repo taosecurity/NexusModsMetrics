@@ -1,0 +1,173 @@
+/* Tracking Starfield on Nexus Mods: the page's own style. The house style (theme, menu, header, panels, footer) and
+   the kit's style come first; this file adds the chart colours, the five Parts and the page's own parts.
+   --panel, --text and --sans are this page's older names; they point at the house --surface, --fg and --body. */
+:root {
+  --panel: var(--surface); --text: var(--fg); --sans: var(--body);
+  --grid:#e1e0d9; --axis:#c3c2b7; --tick:#898781; --other:rgba(137,135,129,.42); --band:rgba(42,120,214,.14);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --up:#006300; --down:#b42323;
+  --pdl:#3b5bdb; --pdl-bg:#e9edfc; --pmod:#0f766e; --pmod-bg:#e3f3f0; --ptype:#7c3aed; --ptype-bg:#f1ebfd; --pcrit:#be123c; --pcrit-bg:#fdecef;
+  --ptop:#b45309; --ptop-bg:#fdf3e3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --grid:#2c2c2a; --axis:#383835; --tick:#898781; --other:rgba(137,135,129,.45); --band:rgba(57,135,229,.20);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --pdl:#8ea6ff; --pdl-bg:#1b2240; --pmod:#2dd4bf; --pmod-bg:#10302c; --ptype:#c4b5fd; --ptype-bg:#251c3d; --pcrit:#fda4af; --pcrit-bg:#3a1620;
+  --ptop:#fbbf24; --ptop-bg:#33260c;
+  --up:#0ca30c; --down:#e66767; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --grid:#2c2c2a; --axis:#383835; --tick:#898781; --other:rgba(137,135,129,.45); --band:rgba(57,135,229,.20);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --pdl:#8ea6ff; --pdl-bg:#1b2240; --pmod:#2dd4bf; --pmod-bg:#10302c; --ptype:#c4b5fd; --ptype-bg:#251c3d; --pcrit:#fda4af; --pcrit-bg:#3a1620;
+  --ptop:#fbbf24; --ptop-bg:#33260c;
+  --up:#0ca30c; --down:#e66767; color-scheme: dark; }
+
+/* Menu: Part links as group labels, bold Headlines links when a Part has new headlines, and the last-line key. */
+.toc li.grp:has(a) { margin: 14px 0 4px; }
+.toc li.grp a { padding: 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--side-muted); }
+.toc a.has-new { font-weight: 700; color: #fff; }
+.toc li.key { font-size: 11px; color: var(--side-muted); margin: 14px 10px 0; }
+.toc li.grp a:hover, .toc li.grp a:focus-visible, .toc li.grp a.active { color: #fff; }
+
+/* The two parts: Downloads (indigo) and Mod count (teal). Part colours are never used for game lines. */
+.parts-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 6px 0 2px; }
+.pk { --p: var(--pdl); display: grid; gap: 1px; text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--p); border-radius: 6px; padding: 10px 12px; }
+.pk.mod { --p: var(--pmod); }
+.pk:hover { border-color: var(--p); }
+.pk .n { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--p); }
+.pk b { font-size: 18px; line-height: 1.3; }
+.pk span:last-child { font-size: 13px; color: var(--muted); }
+.part { --p: var(--pdl); --pbg: var(--pdl-bg); display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 20px 20px 24px; border: 1px solid var(--line); border-top: 5px solid var(--p); border-radius: 8px; background: linear-gradient(var(--pbg), var(--bg) 220px); scroll-margin-top: 16px; min-width: 0; }
+.part.mod { --p: var(--pmod); --pbg: var(--pmod-bg); }
+.part.type { --p: var(--ptype); --pbg: var(--ptype-bg); }
+.part.crit { --p: var(--pcrit); --pbg: var(--pcrit-bg); }
+.pk.crit { --p: var(--pcrit); }
+.splitbar { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 6px 12px; align-items: center; margin: 4px 0; }
+.splitbar .lab { font-size: 13px; color: var(--muted); text-align: right; }
+.splitbar .bar { display: flex; height: 30px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--panel); }
+.splitbar .seg2 { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; min-width: 2px; }
+.splitbar .seg2.lightink { color: #0b0b0b; }
+@media (max-width: 560px) { .splitbar { grid-template-columns: minmax(0, 1fr); } .splitbar .lab { text-align: left; } }
+.pk.type { --p: var(--ptype); }
+.part.top { --p: var(--ptop); --pbg: var(--ptop-bg); }
+.pk.top { --p: var(--ptop); }
+.notice { scroll-margin-top: 16px; font-size: 13.5px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 6px; padding: 8px 12px; margin: 0; }
+.part-sub { margin: 0; font-size: 13px; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+td.mod { white-space: normal; min-width: 12rem; }
+td.mod a { text-decoration: none; font-weight: 600; }
+td.mod a:hover { text-decoration: underline; }
+td.mod .by { display: block; font-size: 12px; color: var(--muted); }
+th.sorted, td.sorted { color: var(--p); font-weight: 650; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--p); border-radius: 6px; padding: 10px 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.card h3 { margin: 0; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+.card h3 span { font-weight: 400; font-size: 12px; color: var(--muted); }
+.card ol { margin: 0; padding-left: 1.4em; display: grid; gap: 5px; font-size: 13px; }
+.card li { line-height: 1.35; }
+.card li a { text-decoration: none; }
+.card li a:hover { text-decoration: underline; }
+.card li .v { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.howto { display: grid; gap: 6px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.howto p { margin: 0; }
+.howto b { color: var(--text); font-weight: 600; }
+.legend.stack { flex-direction: column; align-items: flex-start; }
+.legend i.sq { width: 11px; height: 11px; border: 0; border-radius: 2px; }
+table.sticky th:first-child, table.sticky td:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; padding-right: 14px; }
+td .cnt { color: var(--muted); font-size: 11.5px; }
+.part-head { display: grid; gap: 4px; }
+.part-head .kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--p); }
+.part-head h2 { margin: 0; font-size: 30px; line-height: 1.15; }
+.part-head p { margin: 0; color: var(--muted); }
+.part section > h2 .kick { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--p); margin-bottom: 2px; }
+.part .tile, .part .panel { border-left: 3px solid var(--p); }
+.issues { font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid #fab219; border-radius: 6px; padding: 8px 12px; }
+.issues b { font-weight: 600; }
+.issues ul { margin: 4px 0 0; padding-left: 1.2em; color: var(--muted); }
+.headlines { scroll-margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--p); border-radius: 6px; padding: 14px 18px 12px; display: grid; gap: 6px; }
+.headlines h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--p); font-weight: 700; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.headlines h3 span { color: var(--muted); font-weight: 400; letter-spacing: .04em; text-transform: none; }
+.headlines ol { margin: 0; padding-left: 1.3em; display: grid; gap: 7px; }
+.headlines li { line-height: 1.5; }
+.headlines li::marker { color: var(--p); font-weight: 700; }
+.headlines b { font-weight: 650; }
+.headlines .new { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 999px; background: var(--p); color: var(--panel); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
+.headlines h3 span b { color: var(--p); font-weight: 700; }
+
+/* The page body under the header: one column of Parts and panels. */
+main > .lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; }
+
+section > h2 { margin: 8px 0 0; font-size: 21px; font-weight: 650; line-height: 1.3; }
+section > p.lead { margin: 0; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; min-width: 0; display: grid; gap: 10px; }
+.panel h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.panel .cap { margin: 0; font-size: 13px; color: var(--muted); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+.tile .k { font-size: 12px; color: var(--muted); }
+.tile .v { font-size: 26px; font-weight: 600; line-height: 1.2; }
+.tile .s { font-size: 13px; color: var(--muted); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--muted); }
+.controls select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.seg button { font: inherit; font-size: 12px; background: var(--panel); color: var(--muted); border: 0; padding: 3px 9px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.controls label.sw { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+details.picker { position: relative; }
+details.picker summary { list-style: none; cursor: pointer; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; user-select: none; }
+details.picker summary::-webkit-details-marker { display: none; }
+details.picker summary::after { content: " ▾"; color: var(--muted); }
+details.picker[open] summary { border-color: var(--accent); }
+details.picker .menu { position: absolute; z-index: 6; top: calc(100% + 4px); left: 0; width: min(290px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 8px; display: grid; gap: 2px; max-height: 70vh; overflow-y: auto; }
+details.picker .quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 2px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+details.picker .quick button { font: inherit; font-size: 12px; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+details.picker .menu label { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 4px; font-size: 13px; color: var(--text); cursor: pointer; }
+details.picker .menu label:hover { background: var(--bg); }
+details.picker .menu label .rk { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+details.picker .menu i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
+.legend i.dash { border-top-style: dashed; }
+.legend i.band { height: 10px; border: 0; background: var(--band); }
+
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .ax { font-family: var(--mono); font-size: 10.5px; fill: var(--tick); }
+.chart .lbl { font-size: 11.5px; fill: var(--text); }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .base { stroke: var(--axis); stroke-width: 1; }
+.chart .xh { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.16); padding: 7px 9px; font-size: 12px; line-height: 1.45; min-width: 150px; max-width: 280px; z-index: 5; display: none; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip .r { display: flex; justify-content: space-between; gap: 12px; }
+.tip .r span:first-child { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tip .r span:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tip i { width: 10px; height: 2px; display: inline-block; flex: none; }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+tr.focus td { font-weight: 600; }
+tr.focus td:first-child { box-shadow: inset 3px 0 0 var(--s1); padding-left: 6px; }
+td.game { white-space: normal; min-width: 11rem; }
+.na { color: var(--muted); font-family: var(--sans); font-size: 12px; }
+.up { color: var(--up); } .down { color: var(--down); }
+.spark { display: block; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+.method p { margin: 0 0 8px; }
+
+@media (max-width: 860px) {
+  .toc li.grp:has(a) { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc li.grp a { padding: 4px 10px 4px 10px; }
+  .toc li.key { display: none; }
+  .part { padding: 14px 12px 18px; }
+  .part-head h2 { font-size: 24px; }
+  .panel { padding: 12px; }
+}

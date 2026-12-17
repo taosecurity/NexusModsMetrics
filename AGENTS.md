@@ -27,7 +27,8 @@ Instructions for AI assistants working with this repository.
    - Force the weekly passes: `python modtypes.py --force-downloads` and `python topmods.py --force-weekly` (each about 180 requests).
    - Preview the page without logging forecasts or headlines: `python build.py --local <folder>` (or set `NEXUS_METRICS_LOCAL_DIR` and run `python build.py --local`). It runs `git pull --ff-only` first (which can bring new `data/` files), rebuilds `site/`, and copies `index.html` and `preview.png` to the folder (exit 1 if the copy fails). Without a folder or the variable, or with a folder inside the repo, it exits 2 with an error.
    - Run the tests (no network, `data/` untouched): `python -m unittest discover -s tests`.
-   - Change the page layout or text: edit `template.html`, then run `python build.py`. The build puts the data into the `{{DATA}}` placeholder.
+   - Change the page layout or text: the menu, header and settings are in `site.py`, the Parts and About panels in `parts.html`, the chart code in `style/nmm.js` and the page's own style in `style/nmm.css`; then run `python build.py`. The build puts the data into a `<script type="application/json" id="data">` block.
+   - What's new is `news.json` (`{"site": [[date, text], ...]}`, newest first, Markdown links). Add an item when the page changes in a way a reader would notice; the daily data updates don't need one. Every time Richard publishes a new mod on Nexus Mods, add one item in this style: `Richard's mod [Name](https://www.nexusmods.com/starfield/mods/ID) is available on Nexus Mods.`
 6. **Inputs:** the Nexus Mods API, and the files in `data/` (see the README's "Data files" section). `collect.py --count N` sets how many games to record (default 40).
 7. **Outputs:**
    - `collect.py` appends to `data/downloads.csv` and changes nothing when the day is already recorded.

@@ -5,4 +5,4 @@ __pycache__/
 # private notes never go in this public repo
 COMPARISON.md
 comparison/
-BGS-GhidraSQL-handoff.md
+BGS-GhidraSQL-*.md
