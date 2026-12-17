@@ -5,6 +5,7 @@ Usage:
   python record.py            write both files for the newest snapshot in data/
 Exit codes: 0 written, 1 the data can't make the page (the reason is printed).
 """
+import argparse
 import os
 import sys
 
@@ -13,7 +14,9 @@ sys.path.insert(0, HERE)  # python -I leaves the script folder off the path
 import nmm_page  # noqa: E402
 
 
-def main():
+def main(argv=None):
+    argparse.ArgumentParser(description="Write the newest snapshot's forecasts (data/forecasts.csv) and headlines "
+                                        "(data/headlines.json). No network.").parse_args(argv)
     try:
         snapshot = nmm_page.record()
     except nmm_page.DataError as e:

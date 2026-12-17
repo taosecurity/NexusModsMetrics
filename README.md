@@ -41,8 +41,9 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day at abo
 1. `collect.py` asks the Nexus Mods public GraphQL API for the top 40 games by downloads. That's one request, with no API key needed. It appends one row per game to `data/downloads.csv`. Running it twice on the same day changes nothing.
 2. `modtypes.py` counts mods per category, and once a week Starfield's downloads per category.
 3. `topmods.py` gathers Part 4's lists. If it fails, the page keeps the previous day's lists.
-4. `build.py` makes the forecasts (`model.py`), logs them to `data/forecasts.csv`, and writes `site/index.html`. The page is a single file with the data built in and no outside requests.
-5. The workflow commits the new data and publishes the page to GitHub Pages.
+4. `record.py` makes the forecasts (`model.py`) and logs them to `data/forecasts.csv`, and saves the day's Headlines to `data/headlines.json`.
+5. The workflow commits the new data as "Data: snapshot <date>".
+6. `build.py` builds the page with SiteKit (a copy is in `vendor/sitekit`) into `docs/`: `index.html` with the data built in, its style and chart script in `docs/assets/`, and the preview image. The page makes no outside requests. The workflow commits `docs/` as "Page: snapshot <date>" and publishes it to GitHub Pages.
 
 To run it now, open the repo's Actions tab, click **daily**, then click **Run workflow**. From a terminal, use `gh workflow run daily.yml`.
 
@@ -56,8 +57,11 @@ To run it now, open the repo's Actions tab, click **daily**, then click **Run wo
 | `topmods.py` | Gathers Part 4's top mods, daily and weekly (see below). |
 | `model.py` | Works out growth speeds, pass dates and rank projections. |
 | `headlines.py` | Writes each Part's Headlines (3 to 5 plain-English sentences) from the day's data, by rules: passes, surges, and types gaining or losing ground. |
-| `build.py` | Builds the page. `--top DIR` uses Part 4 data from another folder, and `--local FOLDER` makes a local preview (see below). |
-| `template.html` | Holds the page layout and chart code. |
+| `record.py` | Logs the day's forecasts and Headlines to `data/` (the page build only reads them). |
+| `build.py` | Builds the page into `docs/` with SiteKit. `--top DIR` uses Part 4 data from another folder, and `--local FOLDER` makes a local preview (see below). |
+| `site.py`, `nmm_page.py` | The page's settings and menu, and the numbers it shows (read from `data/`). |
+| `parts.html`, `news.json` | The text of Parts 1 to 5 and the About panels, and the What's new list. |
+| `style/nmm.css`, `style/nmm.js` | The page's own style and its chart code. |
 | `import_sheet.py` | Did the one-time import of the hand-recorded history (2025-04 to 2026-11) from a spreadsheet. Formula (forecast) cells are skipped. |
 | `backfill_mods.py` | Did the one-time rebuild of monthly mod counts back to each game's first mod. |
 
@@ -103,18 +107,19 @@ You need Python 3.9 or newer (the workflow uses 3.12) and nothing else: the scri
 
 ```
 python collect.py
-python build.py
+python record.py
+python build.py --no-deny
 ```
 
-Then open `site/index.html`. `collect.py` needs the internet and appends to `data/`, and `build.py` rewrites `data/forecasts.csv`, `data/headlines.json` and `site/index.html`.
+Then open `docs/index.html`. `collect.py` needs the internet and appends to `data/`, `record.py` rewrites `data/forecasts.csv` and `data/headlines.json`, and `build.py` only reads `data/` and rewrites `docs/`. `--no-deny` is what the workflow uses: it skips a private word list that exists only on the maintainer's PC, and without it the build stops with an error that names the list.
 
-For a local preview, run `python build.py --local <folder>`. It runs `git pull --ff-only` first (which can bring new `data/` files from GitHub), rebuilds `site/` without logging forecasts or headlines, and copies `index.html` and `preview.png` to the folder. A relative folder is taken from the current folder, and a folder inside the repo is refused. If the copy fails, it exits 1. If you leave out the folder, it uses the `NEXUS_METRICS_LOCAL_DIR` environment variable, and if neither is set it stops with an error that names both. The GitHub workflow runs plain `python build.py`, which never copies anything.
+For a local preview, run `python build.py --local <folder>`. It runs `git pull --ff-only` first (which can bring new `data/` files from GitHub), rebuilds `docs/`, and copies the whole `docs/` folder (the page, its `assets/` and the images) to the folder. A relative folder is taken from the current folder, and a folder inside the repo is refused. If the copy fails, it exits 1. If you leave out the folder, it uses the `NEXUS_METRICS_LOCAL_DIR` environment variable, and if neither is set it stops with an error that names both. The GitHub workflow runs `python build.py --no-deny`, which never copies anything.
 
 The tests need no network and never touch `data/`. Run them from the repo folder with `python -m unittest discover -s tests`.
 
 ## Troubleshooting
 
-Each script prints what it read and wrote, on lines that start with its name (`collect:`, `types:`, `top:` and `build:`), such as `collect: wrote 40 games for 2026-11-19 (Starfield 213.0M downloads, 14159 mods)`. Problems with the data go to `data/issues.csv` and are printed as `collect: ISSUE ...` lines. On GitHub, each run's full output is on the Actions tab: click **daily**, then the run.
+Each script prints what it read and wrote, on lines that start with its name (`collect:`, `types:`, `top:`, `record:` and `build:`; the page build ends with a `RESULT:` line), such as `collect: wrote 40 games for 2026-11-19 (Starfield 213.0M downloads, 14159 mods)`. Problems with the data go to `data/issues.csv` and are printed as `collect: ISSUE ...` lines. On GitHub, each run's full output is on the Actions tab: click **daily**, then the run.
 
 Found a mistake? Open an issue: https://github.com/taosecurity/NexusModsMetrics/issues
 

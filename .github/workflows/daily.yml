@@ -1,14 +1,14 @@
 name: daily
 
-# Once a day: record the top games' totals from the Nexus Mods API, rebuild the page,
-# commit the new data, and publish the page to GitHub Pages. "Run workflow" on the Actions tab runs it now.
+# Once a day: record the top games' totals from the Nexus Mods API, commit the new data, rebuild the page into docs/,
+# commit it, and publish docs/ to GitHub Pages. "Run workflow" on the Actions tab runs it now.
 on:
   schedule:
     - cron: "17 15 * * *"   # 15:17 UTC daily (10:17 ET in winter, 11:17 in summer) (GitHub may start it a little late)
   workflow_dispatch:
 
 permissions:
-  contents: write   # commit data/
+  contents: write   # commit data/ and docs/
   pages: write      # deploy the site
   id-token: write   # required by deploy-pages
 
@@ -39,8 +39,8 @@ jobs:
         run: python topmods.py
         continue-on-error: true   # a failure keeps yesterday's lists; the page still builds
 
-      - name: Build the page
-        run: python build.py
+      - name: Record the day's forecasts and headlines
+        run: python record.py
 
       - name: Commit new data
         run: |
@@ -52,7 +52,7 @@ jobs:
           else
             git commit -m "Data: snapshot $(date -u +%Y-%m-%d)"
             # A page commit may land on main while the run is collecting: rebase onto it, retry up to 3 times.
-            # The bot only writes data/ and our page commits don't, so the rebase has nothing to conflict on.
+            # This commit holds only data/ and our page commits never touch data/, so the rebase has nothing to conflict on.
             for i in 1 2 3; do
               git pull --rebase origin main && git push && exit 0
               echo "Push attempt $i failed; retrying."
@@ -62,14 +62,32 @@ jobs:
             echo "Push failed after 3 attempts."; exit 1
           fi
 
-      - name: Rebuild the page (picks up any page commit the rebase pulled in)
-        run: python build.py
+      - name: Build the page into docs/ and commit it
+        env:
+          TZ: America/New_York   # the page's "built" date is the local date, as on Richard's PC
+        run: |
+          # docs/ is written by both this run and our page commits, so a rebase could conflict there. Instead, when the
+          # push fails, start again from the newest main (it already holds the data commit above), rebuild and recommit.
+          for i in 1 2 3; do
+            python build.py --no-deny
+            git add docs/
+            if git diff --cached --quiet; then
+              echo "No page changes."; exit 0
+            fi
+            git commit -m "Page: snapshot $(date -u +%Y-%m-%d)"
+            git push origin HEAD:main && exit 0
+            echo "Page push attempt $i failed; rebuilding on the newest main."
+            sleep 5
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          echo "Page push failed after 3 attempts."; exit 1
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: docs
 
       - id: deploy
         uses: actions/deploy-pages@v4

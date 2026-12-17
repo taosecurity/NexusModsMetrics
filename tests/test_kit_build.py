@@ -74,6 +74,15 @@ class KitBuildTest(unittest.TestCase):
         self.assertTrue(built)
         self.assertEqual(set(built), {snapshot})
 
+    def test_record_help_writes_nothing(self):
+        data = os.path.join(self.repo, "data")
+        before = tree_hashes(data)
+        r = self.run_py(os.path.join(self.repo, "record.py"), "--help")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("usage: record.py", r.stdout)
+        self.assertNotIn("record: wrote", r.stdout)
+        self.assertEqual(tree_hashes(data), before, "record.py --help changed data/")
+
 
 if __name__ == "__main__":
     unittest.main()
