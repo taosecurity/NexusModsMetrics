@@ -3,7 +3,8 @@
 Usage:
   python build.py --no-deny          what GitHub Actions runs (after record.py), with the kit copy in vendor\\sitekit
   python -I build.py                 a local build (the kit in ..\\tools\\sitekit when that folder exists)
-  python -I build.py --local <folder>   git pull first, build, then copy the whole docs folder to <folder>
+  python -I build.py --local <folder>   put docs back to the committed page, git pull, build, then copy the whole
+                                        docs folder to <folder>
   python -I build.py --local            the same, with the folder taken from the NEXUS_METRICS_LOCAL_DIR environment variable
   python -I build.py --local <folder> --top <folder or top_mods.json>   preview Part 4 from data collected elsewhere
 
@@ -65,6 +66,9 @@ def main(argv=None):
     if args.top:
         os.environ[TOP_ENV] = os.path.abspath(args.top)
     if out_dir:
+        # A preview build (--top, --draft) leaves docs\ changed, and the daily commit changes the same files, so
+        # git pull would refuse. docs\ is rebuilt below anyway: put back the committed page first.
+        subprocess.run(["git", "-C", HERE, "checkout", "--", "docs"], capture_output=True, text=True)
         r = subprocess.run(["git", "-C", HERE, "pull", "--ff-only", "--quiet"], capture_output=True, text=True)
         if r.returncode != 0:
             print("build: git pull failed (building from local data):", (r.stderr or r.stdout).strip()[:300])

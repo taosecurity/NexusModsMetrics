@@ -56,6 +56,24 @@ class LocalErrorTest(unittest.TestCase):
             self.assertEqual(cm.exception.code, 2)
             self.assertIn("is inside this repo", err.getvalue())
 
+    def test_local_puts_docs_back_before_the_pull(self):
+        # A preview build leaves docs\ changed; the daily commit changes the same files, so the pull needs a clean docs\.
+        import contextlib
+        import io
+        import tempfile
+        from unittest import mock
+        calls = []
+
+        def fake_run(cmd, **_kw):
+            calls.append(cmd[3:])
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        with tempfile.TemporaryDirectory() as out, \
+                mock.patch.object(build.subprocess, "run", side_effect=fake_run), \
+                mock.patch.object(build.sitekit, "main", return_value=0), \
+                mock.patch.object(build.shutil, "copytree"), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(build.main(["--local", out]), 0)
+        self.assertEqual(calls, [["checkout", "--", "docs"], ["pull", "--ff-only", "--quiet"]])
+
     def test_inside(self):
         self.assertTrue(build.inside(REPO, REPO))
         self.assertTrue(build.inside(build.SITE, REPO))
