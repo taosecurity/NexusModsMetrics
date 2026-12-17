@@ -27,6 +27,9 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const h = (tag, attrs, html) => { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// The page's CSP forbids inline style attributes, so HTML strings carry data-bg (background), data-bc (border colour)
+// and data-w (width in %), and paint(box) applies them through CSSOM after each innerHTML write.
+const paint = box => { box.querySelectorAll("[data-bg],[data-bc],[data-w]").forEach(e => { const d = e.dataset; if (d.bg) e.style.background = d.bg; if (d.bc) e.style.borderColor = d.bc; if (d.w) e.style.width = d.w + "%"; }); return box; };
 const t = s => Date.parse(s + "T00:00:00Z");
 const iso = ms => new Date(ms).toISOString().slice(0, 10);
 const M = v => v / 1e6;
@@ -39,7 +42,7 @@ const byDom = Object.fromEntries(games.map(g => [g.domain, g]));
 const tip = document.getElementById("tip");
 
 function showTip(container, x, y, html) {
-  tip.innerHTML = html; tip.style.display = "block";
+  tip.innerHTML = html; paint(tip); tip.style.display = "block";
   const r = container.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   let left = r.left + window.scrollX + x + 14, top = r.top + window.scrollY + y - th / 2;
   if (left + tw > window.scrollX + document.documentElement.clientWidth - 8) left = r.left + window.scrollX + x - tw - 14;
@@ -133,7 +136,7 @@ function lineChart(box, opt) {
     rows.sort((a, b) => b.p[1] - a.p[1]);
     const shown = rows.slice(0, 8);
     showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${iso(ms)}</b>` +
-      shown.map(({ s, p }) => `<div class="r"><span><i style="background:${s.color}"></i>${esc(s.name)}${p[2] ? " (forecast)" : ""}</span><span>${opt.tipfmt(p[1])}</span></div>`).join("") +
+      shown.map(({ s, p }) => `<div class="r"><span><i data-bg="${s.color}"></i>${esc(s.name)}${p[2] ? " (forecast)" : ""}</span><span>${opt.tipfmt(p[1])}</span></div>`).join("") +
       (rows.length > shown.length ? `<div class="r"><span>+${rows.length - shown.length} more</span><span></span></div>` : ""));
   }
   hit.addEventListener("pointermove", move);
@@ -281,7 +284,8 @@ function renderPickers() {
     dp.querySelector("summary").textContent = `Games (${sel.length} of ${allDoms.length})`;
     const menu = dp.querySelector(".menu");
     menu.innerHTML = `<div class="quick"><button type="button" data-q="near">Neighbours</button><button type="button" data-q="all">All</button><button type="button" data-q="none">None</button></div>` +
-      A.rows.map(r => { const c = colorOf(r.domain); return `<label><input type="checkbox" value="${esc(r.domain)}" ${sel.includes(r.domain) ? "checked" : ""}><i style="background:${c || "transparent"}"></i>${esc(r.name)}<span class="rk">#${r.rank}</span></label>`; }).join("");
+      A.rows.map(r => { const c = colorOf(r.domain); return `<label><input type="checkbox" value="${esc(r.domain)}" ${sel.includes(r.domain) ? "checked" : ""}><i data-bg="${c || "transparent"}"></i>${esc(r.name)}<span class="rk">#${r.rank}</span></label>`; }).join("");
+    paint(menu);
     menu.querySelectorAll("input").forEach(cb => cb.addEventListener("change", () => setSel(cb.checked ? sel.concat(cb.value) : sel.filter(d => d !== cb.value))));
     menu.querySelectorAll(".quick button").forEach(b => b.addEventListener("click", () => {
       const q = b.dataset.q; setSel(q === "near" ? DATA.race.slice() : q === "all" ? [FOCUS].concat(allDoms.filter(d => d !== FOCUS)) : []);
@@ -295,8 +299,9 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") document.q
 function legendFor(box, others) {
   const picked = A.rows.filter(r => sel.includes(r.domain)).sort((a, b) => sel.indexOf(a.domain) - sel.indexOf(b.domain));
   picked.sort((a, b) => (a.domain === FOCUS ? -1 : b.domain === FOCUS ? 1 : 0));
-  box.innerHTML = picked.map(r => `<span><i style="border-color:${colorOf(r.domain)}"></i>${esc(r.name)}</span>`).join("") +
-    (others ? `<span><i style="border-color:var(--other)"></i>Other top-15 games</span>` : "") + (picked.length || others ? "" : `<span>No games selected: use the Games button.</span>`);
+  box.innerHTML = picked.map(r => `<span><i data-bc="${colorOf(r.domain)}"></i>${esc(r.name)}</span>`).join("") +
+    (others ? `<span><i data-bc="var(--other)"></i>Other top-15 games</span>` : "") + (picked.length || others ? "" : `<span>No games selected: use the Games button.</span>`);
+  paint(box);
 }
 function seriesFor(key, others) {
   return A.rows.filter(r => sel.includes(r.domain) || others).map(r => {
@@ -319,8 +324,10 @@ function drawRace() {
   if (!series.length) { box.innerHTML = '<p class="note">No games selected: use the Games button.</p>'; document.getElementById("raceLegend").innerHTML = ""; return; }
   const x0 = RANGE.race === "launch" ? LAUNCH : Math.min(...series.flatMap(s => s.pts.map(p => p[0])), today - 120 * DAY);
   lineChart(box, { series, x0, x1: fcEnd, today, log: series.some(s => s.pts.length && s.pts[s.pts.length - 1][1] > 2e9), yfmt: v => fmtM(v), tipfmt: v => fmtM(v), aria: "Selected games: downloads with forecasts" });
-  document.getElementById("raceLegend").innerHTML = series.map(s => `<span><i style="border-color:${s.color}"></i>${esc(s.name)}</span>`).join("") +
-    `<span><i class="dash" style="border-color:var(--muted)"></i>Likely path</span>` + (sel.includes(FOCUS) ? `<span><i class="band"></i>Starfield range</span>` : "");
+  const rl = document.getElementById("raceLegend");
+  rl.innerHTML = series.map(s => `<span><i data-bc="${s.color}"></i>${esc(s.name)}</span>`).join("") +
+    `<span><i class="dash" data-bc="var(--muted)"></i>Likely path</span>` + (sel.includes(FOCUS) ? `<span><i class="band"></i>Starfield range</span>` : "");
+  paint(rl);
 }
 const passRows = (passes, fmtGap) => passes.slice().sort((a, b) => (a.dir === b.dir ? a.gap - b.gap : a.dir === "up" ? -1 : 1)).map(p =>
   `<tr><td class="game">${p.dir === "up" ? "Starfield passes " : ""}${esc(p.name)}${p.dir === "down" ? " passes Starfield" : ""}</td><td class="num">${fmtGap(p.gap)} ${p.dir === "up" ? "ahead" : "behind"}</td><td class="num">${passCell(p)}</td><td class="num">${rangeCell(p)}</td></tr>`).join("");
@@ -420,7 +427,7 @@ function stackedChart(box, items, label, keyBox) {
       const f = p.v / it.total, y1 = Y(acc + f), y0 = Y(acc);
       const r = el("rect", { x, y: y1 + 1, width: w, height: Math.max(0.5, y0 - y1 - 2), fill: p.color, opacity: it.partial ? 0.55 : 1 }, svg);
       r.addEventListener("pointermove", ev => { const b = box.getBoundingClientRect(); showTip(box, ev.clientX - b.left, ev.clientY - b.top,
-        `<b>${it.label}${it.partial ? " (so far)" : ""}</b>` + it.parts.slice().reverse().map(q => `<div class="r"><span><i style="background:${q.color}"></i>${esc(q.key)}</span><span>${fmtInt(q.v)} · ${(q.v / it.total * 100).toFixed(0)}%</span></div>`).join("") +
+        `<b>${it.label}${it.partial ? " (so far)" : ""}</b>` + it.parts.slice().reverse().map(q => `<div class="r"><span><i data-bg="${q.color}"></i>${esc(q.key)}</span><span>${fmtInt(q.v)} · ${(q.v / it.total * 100).toFixed(0)}%</span></div>`).join("") +
         `<div class="r"><span>All new mods</span><span>${fmtInt(it.total)}</span></div>`); });
       r.addEventListener("pointerleave", hideTip);
       acc += f;
@@ -432,7 +439,8 @@ function stackedChart(box, items, label, keyBox) {
   const parts0 = items.length ? items[0].parts : [];
   if (keyBox) {
     keyBox.hidden = side;
-    keyBox.innerHTML = side ? "" : parts0.slice().reverse().map(p => `<span><i class="sq" style="background:${p.color}"></i>${esc(p.key)}</span>`).join("");
+    keyBox.innerHTML = side ? "" : parts0.slice().reverse().map(p => `<span><i class="sq" data-bg="${p.color}"></i>${esc(p.key)}</span>`).join("");
+    paint(keyBox);
   }
   if (!side || !items.length) return;
   let ri = items.length - 1;
@@ -480,8 +488,9 @@ function drawTypes() {
   const trendCell = r => { const d = r.trend; if (Math.abs(d) < 0.3) return `<span class="na">steady</span>`; return d > 0 ? `<span class="up">▲ +${d.toFixed(1)} pts</span>` : `<span class="down">▼ ${d.toFixed(1)} pts</span>`; };
   document.getElementById("typeTable").innerHTML = `<thead><tr><th>Type</th><th class="num">Mods</th><th class="num">Share</th><th class="num">New 30 d</th><th class="num">New 90 d</th><th class="num">Growth / month</th><th class="num">Share of new</th><th class="num">Trend</th>` +
     (hasDl ? `<th class="num">Downloads</th><th class="num">Download share</th><th class="num">Per mod</th>` : "") + (gain ? `<th class="num">Downloads gained</th>` : "") + `</tr></thead><tbody>` +
-    R.map(r => `<tr><td class="game"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${typeColor(r.name)}"></i>${esc(r.name)}</td><td class="num">${fmtInt(r.mods)}</td><td class="num">${pct(r.share)}</td><td class="num">${fmtSigned(r.new30, fmtInt)}</td><td class="num">${fmtSigned(r.new90, fmtInt)}</td><td class="num">${pct(r.pct_month)}</td><td class="num">${pct(r.share_new90)}</td><td class="num">${trendCell(r)}</td>` +
+    R.map(r => `<tr><td class="game"><i class="tsw" data-bg="${typeColor(r.name)}"></i>${esc(r.name)}</td><td class="num">${fmtInt(r.mods)}</td><td class="num">${pct(r.share)}</td><td class="num">${fmtSigned(r.new30, fmtInt)}</td><td class="num">${fmtSigned(r.new90, fmtInt)}</td><td class="num">${pct(r.pct_month)}</td><td class="num">${pct(r.share_new90)}</td><td class="num">${trendCell(r)}</td>` +
       (hasDl ? `<td class="num">${fmtM(r.downloads)}</td><td class="num">${pct(r.dl_share)}</td><td class="num">${fmtInt(r.avg_dl)}</td>` : "") + (gain ? `<td class="num">${fmtSigned(r.dl_gain, fmtM)}</td>` : "") + `</tr>`).join("") + "</tbody>";
+  paint(document.getElementById("typeTable"));
   document.getElementById("typeDlNote").textContent = hasDl
     ? `Downloads counted ${TY.dl_date}${TY.dl_prev ? `; "Downloads gained" is the change since ${TY.dl_prev}` : "; a weekly recount starts the downloads-gained column after the second count"}. These per-mod totals are counted separately from the game's headline total in Part 1, so the two don't match exactly.`
     : "Downloads by type are counted once a week; the first count hasn't run yet.";
@@ -524,10 +533,11 @@ function drawTypeMix() {
   // the same figures as a table: one row per type, one column per quarter shown
   const keys = TY.top.concat("Other");
   document.getElementById("typeMixTable").innerHTML = qs.length ? `<thead><tr><th>Type</th>${qs.map(q => `<th class="num">${q.label}${q.partial ? " (so far)" : ""}</th>`).join("")}</tr></thead><tbody>` +
-    keys.map(k => `<tr><td class="game"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${typeColor(k)}"></i>${esc(k)}</td>` +
+    keys.map(k => `<tr><td class="game"><i class="tsw" data-bg="${typeColor(k)}"></i>${esc(k)}</td>` +
       qs.map(q => { const p = q.parts.find(x => x.key === k), v = p ? p.v : 0; return `<td class="num">${q.total ? (v / q.total * 100).toFixed(0) : 0}% <span class="cnt">· ${fmtInt(v)}</span></td>`; }).join("") + "</tr>").join("") +
     `<tr><td class="game"><b>All new mods</b></td>${qs.map(q => `<td class="num"><b>${fmtInt(q.total)}</b></td>`).join("")}</tr></tbody>`
     : '<tbody><tr><td class="na">No quarters in range.</td></tr></tbody>';
+  paint(document.getElementById("typeMixTable"));
 }
 /* Type picker for "Mods per type over time". The seven biggest types keep their colours from the mix chart;
    other picked types borrow the free colours in the order picked; past eight coloured lines, extras are grey. */
@@ -560,7 +570,8 @@ function renderTypePicker() {
   dp.querySelector("summary").textContent = `Types (${tsel.length} of ${typeNames.length})`;
   const menu = dp.querySelector(".menu");
   menu.innerHTML = `<div class="quick"><button type="button" data-q="top">Biggest 5</button><button type="button" data-q="gaining">Gaining ground</button><button type="button" data-q="losing">Losing ground</button><button type="button" data-q="none">None</button></div>` +
-    TY.rows.map(r => `<label><input type="checkbox" value="${esc(r.name)}" ${tsel.includes(r.name) ? "checked" : ""}><i style="background:${tsel.includes(r.name) ? tlineColor(r.name) : "transparent"}"></i>${esc(r.name)}<span class="rk">${fmtInt(r.mods)}</span></label>`).join("");
+    TY.rows.map(r => `<label><input type="checkbox" value="${esc(r.name)}" ${tsel.includes(r.name) ? "checked" : ""}><i data-bg="${tsel.includes(r.name) ? tlineColor(r.name) : "transparent"}"></i>${esc(r.name)}<span class="rk">${fmtInt(r.mods)}</span></label>`).join("");
+  paint(menu);
   menu.querySelectorAll("input").forEach(cb => cb.addEventListener("change", () => setTsel(cb.checked ? tsel.concat(cb.value) : tsel.filter(k => k !== cb.value))));
   menu.querySelectorAll(".quick button").forEach(b => b.addEventListener("click", () => { setTsel(b.dataset.q === "none" ? [] : TYPE_PRESETS[b.dataset.q].slice()); document.getElementById("typePicker").open = true; }));
 }
@@ -572,7 +583,8 @@ function drawTypeLines() {
   if (showRest) series.push({ name: "All other types", label: "All other types", color: "var(--other)", width: 2, z: -1,
     pts: L._total.map((p, i) => [t(p[0]), val(p[1] - tsel.reduce((s, k) => s + L[k][i][1], 0), i)]) });
   const box = document.getElementById("typeLines");
-  document.getElementById("typeLegend2").innerHTML = series.map(s => `<span><i style="border-color:${s.color}"></i>${esc(s.name)}</span>`).join("");
+  document.getElementById("typeLegend2").innerHTML = series.map(s => `<span><i data-bc="${s.color}"></i>${esc(s.name)}</span>`).join("");
+  paint(document.getElementById("typeLegend2"));
   if (!series.length) { box.innerHTML = '<p class="note">No types selected: use the Types button.</p>'; return; }
   const x0 = RANGE.typeline === "launch" ? LAUNCH : today - 365 * DAY;
   // in share view, skip the first months after launch (tiny totals make shares jump around)
@@ -629,7 +641,7 @@ function drawTop() {
     mine ? ["Top 10 mods' share of downloads", (mine.top10 / mine.total * 100).toFixed(1) + "%", `#${myRank} of ${me.length} games (highest = most concentrated)`] : null,
     ["Starfield collections", fmtInt(TP.collections.total), TP.collections.downloads[0] ? `biggest: ${fmtInt(TP.collections.downloads[0].dl)} downloads` : ""],
   ].filter(Boolean);
-  document.getElementById("topTiles").innerHTML = tiles.map(([k, v, s]) => `<div class="tile"><span class="k">${k}</span><span class="v" style="font-size:${v.replace(/&[#\w]+;/g, "x").length > 22 ? 18 : 26}px">${v}</span><span class="s">${s}</span></div>`).join("");
+  document.getElementById("topTiles").innerHTML = tiles.map(([k, v, s]) => `<div class="tile"><span class="k">${k}</span><span class="v${v.replace(/&[#\w]+;/g, "x").length > 22 ? " long" : ""}">${v}</span><span class="s">${s}</span></div>`).join("");
 
   modTable("topOverallDl", od, [C_CAT, C_REL, C_DL(true), C_EN(false)]);
   modTable("topOverallEn", oe, [C_CAT, C_REL, C_EN(true), C_DL(false)]);
@@ -770,7 +782,7 @@ function drawCritics() {
   const bar = (label, parts) => {
     const sum = parts.reduce((s, p) => s + p.v, 0) || 1;
     return `<div class="splitbar"><span class="lab">${label}</span><div class="bar" role="img" aria-label="${label}: ${parts.map(p => `${p.name} ${(p.v / sum * 100).toFixed(1)}%`).join(", ")}">` +
-      parts.map(p => { const f = p.v / sum * 100; return `<span class="seg2" style="width:${f}%;background:${p.color}" title="${p.name}: ${f.toFixed(1)}%">${f >= 7 ? f.toFixed(0) + "%" : ""}</span>`; }).join("") + `</div></div>`;
+      parts.map(p => { const f = p.v / sum * 100; return `<span class="seg2" data-w="${f}" data-bg="${p.color}" title="${p.name}: ${f.toFixed(1)}%">${f >= 7 ? f.toFixed(0) + "%" : ""}</span>`; }).join("") + `</div></div>`;
   };
   const modsParts = [
     { name: "Neither", v: CR.neither, color: C_COL.neither },
@@ -787,7 +799,9 @@ function drawCritics() {
     ]);
   }
   document.getElementById("critBars").innerHTML = html;
-  document.getElementById("critLegend").innerHTML = modsParts.map(p => `<span><i style="border-color:${p.color};border-top-width:8px"></i>${p.name}</span>`).join("");
+  paint(document.getElementById("critBars"));
+  document.getElementById("critLegend").innerHTML = modsParts.map(p => `<span><i class="thick" data-bc="${p.color}"></i>${p.name}</span>`).join("");
+  paint(document.getElementById("critLegend"));
   document.getElementById("critBarsNote").textContent = hasDl
     ? `Downloads added up from every Starfield mod on ${D._date}. A mod that is both a translation and Star Wars counts once, as a translation.`
     : "Downloads by group appear after the first weekly count.";
@@ -810,7 +824,8 @@ function drawCritTrend() {
   qs = RANGE.crit === "launch" ? qs.filter(x => x.ms >= LAUNCH) : qs.slice(-8);
   const series = [["translation", "Translations"], ["starwars", "Star Wars (by name)"], ["franchise", "Franchise-tagged"], ["presets", "Character presets & saves"], ["ai", "AI content"]].filter(([k]) => qs.some(x => x.q[k] != null)).map(([k, name]) => ({
     name, label: name, color: C_COL[k], width: 2, dots: true, pts: qs.filter(x => x.q[k] != null).map(x => [x.ms, x.q[k]]) }));
-  document.getElementById("critTrendLegend").innerHTML = series.map(s => `<span><i style="border-color:${s.color}"></i>${s.name}</span>`).join("");
+  document.getElementById("critTrendLegend").innerHTML = series.map(s => `<span><i data-bc="${s.color}"></i>${s.name}</span>`).join("");
+  paint(document.getElementById("critTrendLegend"));
   if (!qs.length) { document.getElementById("critTrend").innerHTML = '<p class="note">No quarters in range.</p>'; return; }
   lineChart(document.getElementById("critTrend"), { series, x0: Math.min(...qs.map(x => x.ms)) - 30 * DAY, x1: Math.max(...qs.map(x => x.ms)) + 30 * DAY, zero: true,
     yfmt: v => v.toFixed(0) + "%", tipfmt: v => v.toFixed(1) + "%", aria: "Share of new Starfield mods that are translations, Star Wars or franchise-tagged, by quarter" });

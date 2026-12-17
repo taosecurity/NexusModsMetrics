@@ -108,6 +108,7 @@ section > p.lead { margin: 0; color: var(--muted); }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; min-width: 0; }
 .tile .k { font-size: 12px; color: var(--muted); }
 .tile .v { font-size: 26px; font-weight: 600; line-height: 1.2; }
+.tile .v.long { font-size: 18px; }
 .tile .s { font-size: 13px; color: var(--muted); }
 
 .controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--muted); }
@@ -133,6 +134,8 @@ details.picker .menu i { width: 12px; height: 3px; border-radius: 2px; display: 
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
 .legend i.dash { border-top-style: dashed; }
+.legend i.thick { border-top-width: 8px; }
+.tsw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
 .legend i.band { height: 10px; border: 0; background: var(--band); }
 
 .chart { position: relative; min-width: 0; }
