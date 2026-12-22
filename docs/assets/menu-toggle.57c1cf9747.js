@@ -50,9 +50,14 @@
     }
     function toggle() { set(!root.classList.contains('nomenu')); }
 
-    var saved = false;
-    try { saved = localStorage.getItem(key) === '1'; } catch (err) { saved = false; }
-    apply(saved);
+    function restore() {
+      var saved = false;
+      try { saved = localStorage.getItem(key) === '1'; } catch (err) { saved = false; }
+      apply(saved);
+    }
+    restore();
+    // Back and Forward can bring back a page as the reader left it, from before a choice made on a later page
+    window.addEventListener('pageshow', function (e) { if (e.persisted) restore(); });
     window.houseMenu = { hide: function () { set(true); }, show: function () { set(false); }, toggle: toggle };
   }
 })();
