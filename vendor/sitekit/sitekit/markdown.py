@@ -61,7 +61,7 @@ class Context:
 VER_TOKEN = re.compile(r"\{ver:([\w.-]+)\}")
 ID_ATTR = re.compile(r"(?<![\w-])id=\"([^\"]+)\"")
 NEWS_ID = "whats-new"
-# every page has <header id="top">, the What's new panel (A7 round 8) and the Richard is modding panel
+# every page has <header id="top">, the What's new panel and the Richard is modding panel
 RESERVED_IDS = ("top", NEWS_ID, "richards-mods")
 PAGE_SLOTS = ("NAV", "EYEBROW", "LEDE", "BANNER")   # the slots a data page may fill itself (Page.set_slot)
 

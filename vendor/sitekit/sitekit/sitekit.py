@@ -405,6 +405,11 @@ def load_preview(site):
             "site_name": pv.get("site_name", PREVIEW_SITE_NAME), "size": size}
 
 
+def page_url(site, path):
+    """A page's public address: the site's own address for its home page, which every link to it uses."""
+    return site.cfg["url"] + ("" if path == "index.html" else path)
+
+
 def preview_tags(site, path, preview, title_text, desc_text):
     """The {{PREVIEW}} slot for one page: "" without a preview, else a newline and the Open Graph, Twitter card and
     icon lines (DESIGN 15), every value escaped."""
@@ -415,7 +420,7 @@ def preview_tags(site, path, preview, title_text, desc_text):
     def og(prop, value):
         return f'<meta property="og:{prop}" content="{esc(str(value), quote=True)}">'
     lines = [og("type", "website"), og("site_name", preview["site_name"]), og("title", title_text),
-             og("description", desc_text), og("url", url + path), og("image", url + preview["image"][0])]
+             og("description", desc_text), og("url", page_url(site, path)), og("image", url + preview["image"][0])]
     if preview["size"]:
         lines += [og("image:width", preview["size"][0]), og("image:height", preview["size"][1])]
     lines += [og("image:alt", preview["alt"]), '<meta name="twitter:card" content="summary_large_image">']
@@ -738,7 +743,7 @@ def render_page(site, page, built, pages_map, template, ctx, assets, csp, hub, m
         "CSP": f'<meta http-equiv="Content-Security-Policy" content="{esc(csp, quote=False)}">',  # no " in a csp
         "TITLE": esc(title_text),
         "DESC": esc(desc_text, quote=True),
-        "CANON": esc(site.cfg["url"] + path),
+        "CANON": esc(page_url(site, path)),
         "PREVIEW": preview_tags(site, path, preview, title_text, desc_text),
         "CSS": css,
         "NAME": esc(site.cfg["name"]),
