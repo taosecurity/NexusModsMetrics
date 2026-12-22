@@ -2,8 +2,10 @@
    Lets the reader hide the left menu so the page gets the whole width, which helps wide tables. It adds a
    "Hide menu" button at the top of the menu (.toc) and, while the menu is hidden, a "Show menu" button at the
    top of <main>. Any other element on the page with a data-menu-toggle attribute also toggles it and shows
-   "Hide menu" or "Show menu" to match. The choice is remembered for each page in localStorage when the browser
-   allows it (a folder's address and its index.html share one choice), and the page works the same without it.
+   "Hide menu" or "Show menu" to match. The choice is remembered in localStorage when the browser allows it, and
+   the page works the same without it. Pages whose menu carries the same data-menu-key="name" share one choice, so
+   hiding the menu lasts across a whole site; a menu without the attribute has a choice of its own (a folder's
+   address and its index.html share it).
    At 860px and below the menu is a row of chips above the page, so the buttons are not shown there.
 
    Link it with <script src> at the end of <body>, after spy.js. Don't paste it inline: a Content Security Policy
@@ -18,7 +20,7 @@
     var toc = document.querySelector('.layout > .toc') || document.querySelector('.toc');
     var main = document.querySelector('main');
     if (!toc || !main || window.houseMenu) return;
-    var key = 'house-nomenu:' + location.pathname.replace(/\/index\.html$/, '/');
+    var key = 'house-nomenu:' + (toc.getAttribute('data-menu-key') || location.pathname.replace(/\/index\.html$/, '/'));
     var hideBtn = button('Hide menu', 'menu-toggle');
     var showBtn = button('Show menu', 'menu-show');
     toc.insertBefore(hideBtn, toc.firstChild);

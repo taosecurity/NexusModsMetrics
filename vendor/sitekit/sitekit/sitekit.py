@@ -58,7 +58,7 @@ SHARED = {  # group "shared" of the fingerprint: read at build time, never copie
     "menu-toggle.js": os.path.join(TOOLS, "sitestyle", "menu-toggle.js"),
     "mods-panel.html": os.path.join(TOOLS, "sitestyle", "mods-panel.html"),
 }
-HUB_JSON = os.path.join(KIT, "hub.json")   # the hub link's {"url", "title"}: data, vendored, not fingerprinted
+HUB_JSON = os.path.join(KIT, "hub.json")   # the hub link's {"url", "title", "menu"}: data, vendored, not fingerprinted
 NOT_FINGERPRINTED = ("reviewed.json", "hub.json")
 VENDOR_DIR = os.path.join("vendor", "sitekit")   # a "." site's copy of the kit (DESIGN 16), relative to the project
 DENY_PY = os.path.join(TOOLS, "pagekit", "deny.py")
@@ -73,7 +73,7 @@ CSP_BASE = [("default-src", ["'none'"]), ("script-src", ["'self'"]), ("style-src
 CSP_EXTRA_KEYS = ("connect-src", "img-src", "font-src")
 CSP_SOURCE = re.compile(r"^(?:'self'|https://[A-Za-z0-9.-]+(?::\d{1,5})?)$")
 
-SLOTS = ("CSP", "TITLE", "DESC", "CANON", "PREVIEW", "CSS", "NAV", "EYEBROW", "H1", "HEADER_EXTRA", "LEDE", "HUB",
+SLOTS = ("CSP", "TITLE", "DESC", "CANON", "PREVIEW", "CSS", "NAME", "NAV", "EYEBROW", "H1", "HEADER_EXTRA", "LEDE", "HUB",
          "BANNER", "MODS", "NEWS", "BODY", "AFTER", "REPO", "JS")
 SLOT_RX = re.compile(r"\{\{([A-Z_0-9]+)\}\}")
 
@@ -535,21 +535,33 @@ def hub_text(hub):
             f'<a href="{hub["url"]}" target="_blank" rel="noopener">{hub["title"]}</a>.')
 
 
-def hub_line():
-    """The hub sentence from the kit's hub.json, with the title and URL escaped."""
+def load_hub():
+    """{"url", "title", "menu"} from the kit's hub.json, checked and escaped. menu is the short name the left menu shows."""
     try:
         with open(HUB_JSON, encoding="utf-8") as f:
             hub = json.load(f)
     except (OSError, ValueError) as e:
         raise SiteError(f"{HUB_JSON}: can't read the hub link ({e})")
     if not isinstance(hub, dict):
-        raise SiteError(f"{HUB_JSON}: must be {{\"url\": ..., \"title\": ...}}")
-    url, title = hub.get("url", ""), hub.get("title", "")
+        raise SiteError(f"{HUB_JSON}: must be {{\"url\": ..., \"title\": ..., \"menu\": ...}}")
+    url, title, menu = hub.get("url", ""), hub.get("title", ""), hub.get("menu", "")
     if not isinstance(url, str) or not re.match(r"^https://[^\s\"'<>\\]+$", url):
         raise SiteError(f"{HUB_JSON}: hub url must be an https:// URL")
     if not isinstance(title, str) or not title.strip():
         raise SiteError(f"{HUB_JSON}: hub title must be non-empty text")
-    return hub_text({"url": esc(url), "title": esc(title)})
+    if not isinstance(menu, str) or not menu.strip():
+        raise SiteError(f"{HUB_JSON}: hub menu (the short name in the left menu) must be non-empty text")
+    return {"url": esc(url), "title": esc(title), "menu": esc(menu)}
+
+
+def hub_parts(site):
+    """(menu item, header line) that lead back to the hub, on every page of every site but the hub itself, where both
+    are empty. The menu item goes above the page's own menu, so it stays first when a page fills the NAV slot."""
+    hub = load_hub()
+    if esc(site.cfg["url"]) == hub["url"]:
+        return "", ""
+    return (f'<li class="hub"><a href="{hub["url"]}">{hub["menu"]}</a></li>\n',
+            f'<p class="byline">{hub_text(hub)}</p>')
 
 
 def mods_panel():
@@ -729,13 +741,14 @@ def render_page(site, page, built, pages_map, template, ctx, assets, csp, hub, m
         "CANON": esc(site.cfg["url"] + path),
         "PREVIEW": preview_tags(site, path, preview, title_text, desc_text),
         "CSS": css,
+        "NAME": esc(site.cfg["name"]),
         "NAV": menu_html(path, built, sections, pages_map),
         "EYEBROW": esc(fm["group"]) + (f" &middot; {nsec} section{'' if nsec == 1 else 's'}" if nsec else "")
                    + f" &middot; page built {DATE_MARK}",
         "H1": esc(fm["title"]),
         "HEADER_EXTRA": hx or "",
         "LEDE": ctx.mark_text(esc(lede_text(fm.get("summary", "")))),
-        "HUB": hub,
+        "HUB": hub[1],
         "BANNER": banner,
         "MODS": mods,
         "NEWS": news_html,
@@ -746,6 +759,7 @@ def render_page(site, page, built, pages_map, template, ctx, assets, csp, hub, m
     }
     for name, inner in page.slots.items():   # a data page's own menu and header parts (Page.set_slot)
         ctx_slots[name] = (banner + inner) if name == "BANNER" else inner
+    ctx_slots["NAV"] = hub[0] + ctx_slots["NAV"]
     return SLOT_RX.sub(lambda m: ctx_slots[m.group(1)], template)
 
 
@@ -865,7 +879,7 @@ def build(project, draft=False, date=None, use_deny=True):
     template = read_text(template_path)
     preview = load_preview(site)
     check_template(template, template_path, preview=bool(preview))
-    hub = hub_line()
+    hub = hub_parts(site)
     mods = mods_panel()
     deny = load_deny() if use_deny else []
     if not use_deny:

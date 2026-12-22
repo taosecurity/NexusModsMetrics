@@ -64,6 +64,7 @@ li::marker { color: var(--muted); }
    Markup:
      <div class="layout">
        <nav class="toc" aria-label="Sections"><ul>
+         <li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
          <li><a class="sec" href="#top">Top</a></li>
          <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
          <li class="grp">Group label</li>
@@ -74,6 +75,7 @@ li::marker { color: var(--muted); }
      </div>
    - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
    - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.hub is the link back to the hub, first in the menu of every public page but the hub's own; it never lights.
    - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
    - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
    - main keeps the 100rem maximum the pages already have.
@@ -84,6 +86,8 @@ li::marker { color: var(--muted); }
 .toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
   padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
 .toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.hub { margin-bottom: 10px; }
+.toc li.hub a { font-weight: 600; }
 .toc li.gap { margin-top: 10px; }
 .toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
   color: var(--side-muted); line-height: 1.3; }
@@ -166,6 +170,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
   .layout { display: block; }
   .toc { position: static; height: auto; padding: 14px 16px; }
   .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.hub { margin-bottom: 0; }
   .toc li.gap { margin-top: 0; }
   .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
   .toc a.sub { padding-left: 10px; }
