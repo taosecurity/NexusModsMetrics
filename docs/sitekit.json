@@ -5,10 +5,16 @@
   "kit.js": "assets/kit.fe2c1f35d0.js",
   "menu-toggle.js": "assets/menu-toggle.649989d7c1.js",
   "nmm.css": "assets/nmm.4e01929963.css",
-  "nmm.js": "assets/nmm.b0a18ea11c.js",
+  "nmm.js": "assets/nmm.aaf3d7950a.js",
   "spy.js": "assets/spy.4c040438c5.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+ "facts": {
+  "counts": [
+   "top 15 games"
+  ],
+  "game": ""
+ },
  "files": [
   ".nojekyll",
   "assets/house.1b1444414a.css",
@@ -16,18 +22,18 @@
   "assets/kit.fe2c1f35d0.js",
   "assets/menu-toggle.649989d7c1.js",
   "assets/nmm.4e01929963.css",
-  "assets/nmm.b0a18ea11c.js",
+  "assets/nmm.aaf3d7950a.js",
   "assets/spy.4c040438c5.js",
   "icon.png",
   "index.html",
   "preview.png"
  ],
- "fingerprint": "sha256:5d76a70a92ab8d926adabe3ad6ad115f4c1db40a04af67b99484ed7f86747f0c",
+ "fingerprint": "sha256:6356ac0f8db5696414808a7bda5b73dfde3e14e3a3a2975dc0156481665adee1",
  "kit": "1",
  "pages": {
   "index.html": {
-   "date": "2026-12-23",
-   "hash": "982aa006aaae53d9197e2ef8dbdd1ec36958f6efdd31029ea997210262accd78"
+   "date": "2026-12-24",
+   "hash": "c4e4cd29f4651e23773df3a24570de9075ff88b7924b19ebcad4a7b90c96d27c"
   }
  },
  "schema": 1

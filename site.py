@@ -7,6 +7,7 @@ This repo is its own site repo ("."): the page goes to docs/, which GitHub Pages
 Build with python -I build.py (the thin wrapper) or python -I <kit>\\sitekit.py build <this folder>.
 """
 import os
+import re
 
 import model
 import nmm_page
@@ -68,7 +69,7 @@ PARTS = [
       ("crit-compare", "Compared with other games"), ("crit-trend", "Are they growing?"),
       ("crit-method", "How these are counted")]),
 ]
-ABOUT = [("check", "Forecast check"), ("method", "Method and sources"), ("adult", "No adult content")]
+ABOUT = [("check", "Forecast check"), ("method", "About this page"), ("adult", "No adult content")]
 
 BANNER = """<div class="parts-key">
     <a class="pk dl" href="#part-dl"><span class="n">Part 1</span><b>Mod downloads</b><span>How often players download the game's mods</span></a>
@@ -102,11 +103,14 @@ def pages(kit):
         parts = f.read()
     p = kit.Page("index.html", {"summary": SUMMARY})
     p.set_slot("NAV", menu(kit))
-    p.set_slot("EYEBROW", f"Nexus Mods &middot; top {len(data['games'])} games &middot; last snapshot "
-                          f"{kit.esc(data['latest_snapshot'])} &middot; built {kit.DATE_MARK}")
+    p.set_facts(counts=[f"top {len(data['games'])} games"], notes=["Nexus Mods"],
+                dates=[f"last snapshot {data['latest_snapshot']}"])
     p.set_slot("LEDE", kit.esc(LEDE))
     p.set_slot("BANNER", BANNER)
-    p.add(parts)
+    body, about, tail = re.split(r"<!-- about:.*?-->\n", parts)
+    p.add(body)
+    p.add(kit.about(about, 215, sid="method", rest="The Nexus Mods data and the games' names belong to their owners."))
+    p.add(tail)
     p.add(kit.data_block("data", data))
     # the console summary, useful in the Actions log
     dl = a["dl"]

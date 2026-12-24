@@ -210,7 +210,7 @@ def gate(project, browser=True, receipt_dir_given=None, date=None):
         for k in CORE_KEYS:
             if m_base.get(k) != m_head.get(k):
                 reasons.append(f"sitekit.json {k} changed")
-        other = sorted((set(m_base) | set(m_head)) - set(CORE_KEYS) - {"pages", "files"})
+        other = sorted((set(m_base) | set(m_head)) - set(CORE_KEYS) - {"pages", "files", "facts"})
         for k in other:
             if m_base.get(k) != m_head.get(k):
                 reasons.append(f"sitekit.json {k} changed")

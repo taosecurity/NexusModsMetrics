@@ -74,7 +74,7 @@ CSP_EXTRA_KEYS = ("connect-src", "img-src", "font-src")
 CSP_SOURCE = re.compile(r"^(?:'self'|https://[A-Za-z0-9.-]+(?::\d{1,5})?)$")
 
 SLOTS = ("CSP", "TITLE", "DESC", "CANON", "PREVIEW", "CSS", "NAME", "NAV", "EYEBROW", "H1", "HEADER_EXTRA", "LEDE", "HUB",
-         "BANNER", "MODS", "NEWS", "BODY", "AFTER", "REPO", "JS")
+         "BANNER", "MODS", "NEWS", "BODY", "AFTER", "REPO", "ISSUES", "JS")
 SLOT_RX = re.compile(r"\{\{([A-Z_0-9]+)\}\}")
 
 # SITE keys: name -> default (None for required keys with no default).
@@ -90,7 +90,7 @@ REQUIRED_KEYS = ("name", "title", "url", "repo", "site_repo")
 DENY_KEYS = ("extra", "words", "page_deny", "page_allow", "skip_data")
 DATA_EXT = (".json", ".csv", ".tsv")   # the only types a SITE data_files pattern can make content (or skip_data skip)
 BLOCK_ID = re.compile(r"^[A-Za-z][\w-]*$")   # a kit.data_block id; a data_files pattern always has a . / or *
-HOOKS = ("pages", "diagrams", "header_extra", "after", "tokens", "checks", "check_page")
+HOOKS = ("pages", "diagrams", "header_extra", "after", "tokens", "checks", "check_page", "facts")
 MORE_TARGET = re.compile(r"^[\w-]+(/[\w-]+)*\.html(#[\w-]+)?$")
 PREVIEW_KEYS = ("image", "alt", "site_name", "icon")
 PREVIEW_SITE_NAME = "Richard Presents Starfield Essentials"
@@ -120,6 +120,17 @@ def section(sid, title, inner_html, hue):
     if not re.match(r"^[A-Za-z][\w-]*$", sid or ""):
         raise ValueError(f"bad section id {sid!r}")
     return f'<section class="cat h{hue}" id="{sid}"><h2>{esc(title)}</h2>{inner_html}</section>'
+
+
+ABOUT_TITLE = "About this page"     # the last panel of every home page (user, 2026-12-24)
+
+
+def about(inner_html, hue, sid="about", covers="The page code is",
+          rest="Starfield and its names, text and data belong to their owners."):
+    """The closing panel of a home page: how the page was made, its credits, and the license line. covers names
+    what the license covers ("The page code and cellwalk.py are"); rest says what it doesn't."""
+    panel = section(sid, ABOUT_TITLE, f"{inner_html}<p>{covers} under the MIT license. {rest}</p>", hue)
+    return panel.replace('class="cat ', 'class="cat about ', 1)     # .about is the site's own style for this panel
 
 
 def data_block(bid, obj, type="application/json"):  # noqa: A002
@@ -705,6 +716,42 @@ def news_for(page, news, parts, ctx):
     return [(d, markdown.inline(t, page, "What's new", ctx)) for d, t in items], parts
 
 
+def top_line(page, nsec):
+    """The inside of the eyebrow <p>: the page's facts in their fixed order, or the group and section count."""
+    f = page.facts
+    if f:
+        counts = " &middot; ".join(esc(x) for x in f["counts"])
+        if f["counts_id"] and counts:
+            counts = f'<span id="{esc(f["counts_id"])}">{counts}</span>'
+        parts = [f"Starfield {f['game']}" if f["game"] else "", counts] + [esc(x) for x in f["notes"] + f["dates"]]
+    else:
+        parts = [esc(page.fm["group"]), f"{nsec} section{'' if nsec == 1 else 's'}" if nsec else ""]
+    return " &middot; ".join([x for x in parts if x] + [f"page built {DATE_MARK}"])
+
+
+PANEL_RX = re.compile(r'<section\b[^>]*\bclass="(?:[^"]* )?cat(?: [^"]*)?"[^>]*>(.*?)(?=<section\b|</section>)', re.S)
+PANEL_HEAD = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1>", re.S)
+
+
+def panel_errors(path, doc):
+    """The panel rules every site shares: a panel's first heading is an h2, and the home page's last panel is About
+    this page with the license."""
+    errs, last = [], ("", "")
+    for m in PANEL_RX.finditer(doc):
+        h = PANEL_HEAD.search(m.group(1))
+        name = html.unescape(re.sub(r"<[^>]+>", "", h.group(2))).strip() if h else ""
+        if not h or h.group(1) != "2":
+            errs.append(f"{path}: the panel {name or m.group(0)[:60]!r} must start with an <h2> heading, "
+                        f"not {'<h' + h.group(1) + '>' if h else 'none'}")
+        last = (name, m.group(1))
+    if path == "index.html":
+        if last[0] != ABOUT_TITLE:
+            errs.append(f"{path}: the last panel must be {ABOUT_TITLE!r} (kit.about), not {last[0]!r}")
+        elif "MIT license" not in last[1]:
+            errs.append(f"{path}: the {ABOUT_TITLE!r} panel must name the MIT license")
+    return errs
+
+
 def render_page(site, page, built, pages_map, template, ctx, assets, csp, hub, mods, draft, preview=None):
     path = page.path
     nitems, parts = page.news
@@ -748,8 +795,7 @@ def render_page(site, page, built, pages_map, template, ctx, assets, csp, hub, m
         "CSS": css,
         "NAME": esc(site.cfg["name"]),
         "NAV": menu_html(path, built, sections, pages_map),
-        "EYEBROW": esc(fm["group"]) + (f" &middot; {nsec} section{'' if nsec == 1 else 's'}" if nsec else "")
-                   + f" &middot; page built {DATE_MARK}",
+        "EYEBROW": top_line(page, nsec),
         "H1": esc(fm["title"]),
         "HEADER_EXTRA": hx or "",
         "LEDE": ctx.mark_text(esc(lede_text(fm.get("summary", "")))),
@@ -760,6 +806,7 @@ def render_page(site, page, built, pages_map, template, ctx, assets, csp, hub, m
         "BODY": "\n".join(body),
         "AFTER": after or "",
         "REPO": f'<a href="{esc(site.cfg["repo"])}" target="_blank" rel="noopener">{esc(repo_text)}</a>',
+        "ISSUES": esc(site.cfg["repo"].rstrip("/") + "/issues"),
         "JS": js,
     }
     for name, inner in page.slots.items():   # a data page's own menu and header parts (Page.set_slot)
@@ -943,6 +990,12 @@ def build(project, draft=False, date=None, use_deny=True):
                 built[p.path] = p
         for path, p in sorted(built.items()):
             p.news = news_for(p, news, split_sections(p), ctx)   # before check_links: the items hold links too
+            if "facts" in site.hooks:        # a Markdown page's facts: set_facts arguments, or None
+                given = site.hooks["facts"](kit, p, spec)
+                if given:
+                    p.set_facts(**given)
+            if path == "index.html" and not (p.facts and p.facts["counts"]):
+                p.err(0, "the home page needs its counts (page.set_facts, or the site's facts hook)")
             if "check_page" in site.hooks:   # the site's own page rules; each returned string is an error
                 for e in site.hooks["check_page"](kit, p, spec) or []:
                     p.err(0, str(e))
@@ -962,6 +1015,7 @@ def build(project, draft=False, date=None, use_deny=True):
             for path, p in sorted(built.items()):
                 rendered[path] = render_page(site, p, built, pages_map, template, ctx, links, csp, hub, mods, draft,
                                              preview)
+                errs += panel_errors(path, rendered[path])
     finally:
         sys.path.remove(site.project)
         after = dict(site.loaded, **project_modules(site.project))
@@ -1037,6 +1091,8 @@ def build(project, draft=False, date=None, use_deny=True):
         "files": sorted([".nojekyll"] + written + asset_files + preview_files),
         "pages": manifest_pages,
     }
+    if "index.html" in built:       # what the hub's card shows (the gate treats it as data, like the page hashes)
+        manifest["facts"] = {k: built["index.html"].facts[k] for k in ("game", "counts")}
     text = json.dumps(manifest, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
     write_if_changed(os.path.join(out, "sitekit.json"), text.encode("utf-8"))
     return errs, warns, marks, written

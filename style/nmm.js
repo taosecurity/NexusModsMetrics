@@ -515,8 +515,10 @@ function drawTypes() {
   if (hasDl) {
     const bars = (key) => R.filter(r => r[key] != null).sort((a, b) => b[key] - a[key]).slice(0, 15).map(r => ({ name: r.name, v: M(r[key]), color: typeColor(r.name),
       tipExtra: `<div class="r"><span>Share</span><span>${pct(key === "downloads" ? r.dl_share : r.new90_dl_share)}</span></div><div class="r"><span>Mods</span><span>${fmtInt(key === "downloads" ? r.mods : r.new90)}</span></div>` }));
-    barChart(document.getElementById("typeDl"), bars("downloads"), v => v.toFixed(2) + "M", "Downloads (millions)");
-    barChart(document.getElementById("typeDlNew"), bars("new90_downloads"), v => v >= 1 ? v.toFixed(2) + "M" : Math.round(v * 1000) + "k", "Downloads of new mods");
+    (REDRAW.typedl = () => {
+      barChart(document.getElementById("typeDl"), bars("downloads"), v => v.toFixed(2) + "M", "Downloads (millions)");
+      barChart(document.getElementById("typeDlNew"), bars("new90_downloads"), v => v >= 1 ? v.toFixed(2) + "M" : Math.round(v * 1000) + "k", "Downloads of new mods");
+    })();
   } else {
     document.getElementById("typeDl").innerHTML = document.getElementById("typeDlNew").innerHTML = '<p class="note">The first weekly count hasn\'t run yet.</p>';
   }
@@ -811,10 +813,12 @@ function drawCritics() {
     tipExtra: g[key + "_new90"] != null ? `<div class="r"><span>Share of new mods (90 d)</span><span>${g[key + "_new90"].toFixed(1)}%</span></div><div class="r"><span>Mods</span><span>${fmtInt(g.mods)}</span></div>` : "" })),
     v => v.toFixed(1) + "%", "Share of mods");
   const cmpOr = (key, el) => { if (CR.games.every(g => g[key] != null)) cmp(key, el); else document.getElementById(el).innerHTML = "<p class=\"note\">Collecting.</p>"; };
-  cmpOr("translation", "critTr");
-  cmpOr("franchise", "critFr");
-  if (CR.games.every(g => g.presets != null)) cmp("presets", "critPr"); else document.getElementById("critPr").innerHTML = "<p class=\"note\">Collecting.</p>";
-  if (CR.games.every(g => g.ai != null)) cmp("ai", "critAi"); else document.getElementById("critAi").innerHTML = "<p class=\"note\">Collecting.</p>";
+  (REDRAW.critcmp = () => {
+    cmpOr("translation", "critTr");
+    cmpOr("franchise", "critFr");
+    if (CR.games.every(g => g.presets != null)) cmp("presets", "critPr"); else document.getElementById("critPr").innerHTML = "<p class=\"note\">Collecting.</p>";
+    if (CR.games.every(g => g.ai != null)) cmp("ai", "critAi"); else document.getElementById("critAi").innerHTML = "<p class=\"note\">Collecting.</p>";
+  })();
   document.getElementById("critTerms").textContent = (CR.sw_terms || []).map(s => `"${s}"`).join(", ");
   drawCritTrend();
 }
@@ -867,6 +871,14 @@ document.querySelectorAll(".headlines[data-part]").forEach(box => {
 });
 renderPickers(); drawPassTable();
 drawAll();
-let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+// redraw when the page column changes width: a window resize, Hide menu or Show menu (also a menu already hidden
+// when the page opens, which the menu script applies after these charts are drawn)
+const column = document.querySelector("main");
+let rt, mainWidth = column.clientWidth;
+new ResizeObserver(() => {
+  if (column.clientWidth === mainWidth) return;
+  mainWidth = column.clientWidth;
+  clearTimeout(rt); rt = setTimeout(drawAll, 150);
+}).observe(column);
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
 })();

@@ -63,7 +63,7 @@ ID_ATTR = re.compile(r"(?<![\w-])id=\"([^\"]+)\"")
 NEWS_ID = "whats-new"
 # every page has <header id="top">, the What's new panel and the Richard is modding panel
 RESERVED_IDS = ("top", NEWS_ID, "richards-mods")
-PAGE_SLOTS = ("NAV", "EYEBROW", "LEDE", "BANNER")   # the slots a data page may fill itself (Page.set_slot)
+PAGE_SLOTS = ("NAV", "LEDE", "BANNER")   # the slots a data page may fill itself (Page.set_slot)
 
 
 class Page:
@@ -80,6 +80,7 @@ class Page:
         self.marks = []        # (where, mark)
         self.includes = []     # the include stack while parsing
         self.slots = {}        # a data page's own header parts and menu (set_slot)
+        self.facts = None      # the top line's facts (set_facts)
 
     def err(self, line, msg):
         if isinstance(line, str):
@@ -108,9 +109,9 @@ class Page:
 
     def set_slot(self, name, inner_html):
         """A data page's own HTML for one template slot, in place of the kit's: NAV (the menu's <li> lines, for a
-        menu with counts or the page's own hues), EYEBROW and LEDE (the inside of those <p> tags; kit.DATE_MARK
-        where the page date goes), or BANNER (whole lines under the bylines). The HTML comes from site code, which
-        the fingerprint covers; check and gate scan the page as usual."""
+        menu with counts or the page's own hues), LEDE (the inside of that <p> tag; kit.DATE_MARK where the page
+        date goes), or BANNER (whole lines under the bylines). The HTML comes from site code, which the fingerprint
+        covers; check and gate scan the page as usual. The top line is set_facts."""
         if name not in PAGE_SLOTS:
             raise ValueError(f"{self.path}: set_slot takes one of {PAGE_SLOTS}, not {name!r}")
         if not isinstance(inner_html, str):
@@ -118,6 +119,22 @@ class Page:
         if name != "NAV":
             self.ids.update(ID_ATTR.findall(inner_html))
         self.slots[name] = inner_html
+
+    def set_facts(self, game="", counts=(), notes=(), dates=(), counts_id=""):
+        """The page's top line, in the one order every site uses: game version, counts, notes, dates, page built.
+        All plain text. counts ("1,526 commands") also go in the home page's sitekit.json entry, where the hub's card
+        reads them, so a number that changes with every daily or weekly build belongs in dates. counts_id puts an id
+        on the counts, for a page whose script recounts them."""
+        ver = re.sub(r"^(\d+\.\d+\.\d+)\.0$", r"\1", game)
+        if game and not re.match(r"^\d+(\.\d+){2,3}$", ver):
+            raise ValueError(f"{self.path}: set_facts game must be a version such as 1.16.244, not {game!r}")
+        for name, items in (("counts", counts), ("notes", notes), ("dates", dates)):
+            if isinstance(items, str) or not all(isinstance(x, str) and x.strip() for x in items):
+                raise ValueError(f"{self.path}: set_facts {name} needs a list of non-empty texts")
+        if counts_id:
+            self.ids.add(counts_id)
+        self.facts = {"game": ver, "counts": list(counts), "notes": list(notes), "dates": list(dates),
+                      "counts_id": counts_id}
 
 
 def unique_id(page, base):
