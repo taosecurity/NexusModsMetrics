@@ -84,7 +84,7 @@ def monthly_new(series):
     for (d0, v0), (d1, v1) in zip(series, series[1:]):
         m = (d0.replace(day=1) + datetime.timedelta(days=32)).replace(day=1)
         while m <= d1:
-            firsts.append((m, round(v0 + (v1 - v0) * (m - d0).days / (d1 - d0).days)))
+            firsts.append((m, int(v0 + (v1 - v0) * (m - d0).days / (d1 - d0).days + 0.5)))
             m = (m + datetime.timedelta(days=32)).replace(day=1)
     return {firsts[i][0]: firsts[i + 1][1] - firsts[i][1] for i in range(len(firsts) - 1)}
 

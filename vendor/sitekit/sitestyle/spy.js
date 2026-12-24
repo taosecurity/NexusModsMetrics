@@ -8,7 +8,7 @@
      data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
                            a.sec so the indented card links never light up.
      data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
-                           "in view" (default 100). A section with a larger scroll-margin-top counts from there,
+                           "in view" (default 100), or the section's scroll-margin-top plus 40 when that is more,
                            so a menu click always lights the section it jumped to.
    The menu element is the first element with a data-spy attribute, or else the first .toc.
 
@@ -85,9 +85,9 @@
         var h = document.documentElement.scrollHeight;
         var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
         if (bottom) {
-          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          // only a jump to the section at the line or one after it counts; an old jump the reader scrolled past doesn't
           var jumped = hashSection(vis);
-          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+          cur = jumped && vis.indexOf(jumped) >= vis.indexOf(cur) ? jumped : vis[vis.length - 1];
         }
       }
       if (cur === current) return;
