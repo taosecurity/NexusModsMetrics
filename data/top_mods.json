@@ -1,5 +1,5 @@
 {
-"adult_mods": 459,
+"adult_mods": 461,
 "categories": [
 {
 "downloads": [
@@ -7,7 +7,7 @@
 "author": "2077v2",
 "cat": "Gameplay",
 "created": "2023-10-04",
-"dl": 1061679,
+"dl": 1061763,
 "en": 651,
 "id": 4643,
 "name": "Constellation Overhaul"
@@ -16,8 +16,8 @@
 "author": "LarannKiar",
 "cat": "Gameplay",
 "created": "2024-07-08",
-"dl": 702511,
-"en": 4647,
+"dl": 703720,
+"en": 4652,
 "id": 10457,
 "name": "Starfield Engine Fixes - SFSE"
 },
@@ -25,7 +25,7 @@
 "author": "checker90",
 "cat": "Gameplay",
 "created": "2024-12-07",
-"dl": 689978,
+"dl": 690003,
 "en": 381,
 "id": 12672,
 "name": "Starfield - Tweaks Fixes and Patches"
@@ -34,8 +34,8 @@
 "author": "Ixion XVII",
 "cat": "Gameplay",
 "created": "2023-09-02",
-"dl": 636531,
-"en": 11905,
+"dl": 636705,
+"en": 11907,
 "id": 451,
 "name": "Easy Digipick (Lockpick)"
 },
@@ -43,8 +43,8 @@
 "author": "Starfield Modding Community",
 "cat": "Gameplay",
 "created": "2023-10-24",
-"dl": 447271,
-"en": 8782,
+"dl": 447331,
+"en": 8783,
 "id": 1,
 "name": "Starfield Community Patch (SFCP)"
 }
@@ -54,8 +54,8 @@
 "author": "Ixion XVII",
 "cat": "Gameplay",
 "created": "2023-09-02",
-"dl": 636531,
-"en": 11905,
+"dl": 636705,
+"en": 11907,
 "id": 451,
 "name": "Easy Digipick (Lockpick)"
 },
@@ -63,8 +63,8 @@
 "author": "Starfield Modding Community",
 "cat": "Gameplay",
 "created": "2023-10-24",
-"dl": 447271,
-"en": 8782,
+"dl": 447331,
+"en": 8783,
 "id": 1,
 "name": "Starfield Community Patch (SFCP)"
 },
@@ -72,7 +72,7 @@
 "author": "JustAnOrdinaryGuy",
 "cat": "Gameplay",
 "created": "2023-09-07",
-"dl": 305044,
+"dl": 305084,
 "en": 7551,
 "id": 1143,
 "name": "Richer Merchants"
@@ -81,8 +81,8 @@
 "author": "JustAnOrdinaryGuy",
 "cat": "Gameplay",
 "created": "2023-09-05",
-"dl": 256305,
-"en": 6584,
+"dl": 256379,
+"en": 6585,
 "id": 759,
 "name": "Instant Scan"
 },
@@ -90,13 +90,13 @@
 "author": "Ixion XVII",
 "cat": "Gameplay",
 "created": "2023-09-08",
-"dl": 409722,
-"en": 6032,
+"dl": 409891,
+"en": 6033,
 "id": 1392,
 "name": "Improved Combat AI"
 }
 ],
-"mods": 2598,
+"mods": 2600,
 "name": "Gameplay"
 },
 {
@@ -105,7 +105,7 @@
 "author": "Bonepunk",
 "cat": "Clothing",
 "created": "2025-03-19",
-"dl": 278009,
+"dl": 278757,
 "en": 135,
 "id": 13455,
 "name": "Star Wars - Canto Bight Police"
@@ -114,7 +114,7 @@
 "author": "radiclown",
 "cat": "Clothing",
 "created": "2023-12-03",
-"dl": 201947,
+"dl": 202341,
 "en": 496,
 "id": 7410,
 "name": "Freestar Rebels"
@@ -123,7 +123,7 @@
 "author": "Crozzbow",
 "cat": "Clothing",
 "created": "2024-06-22",
-"dl": 192128,
+"dl": 192509,
 "en": 205,
 "id": 10017,
 "name": "Hondo Ohnaka and the Crimson Fleet Pirates (OLD)"
@@ -132,7 +132,7 @@
 "author": "Crozzbow",
 "cat": "Clothing",
 "created": "2024-05-21",
-"dl": 184237,
+"dl": 184630,
 "en": 300,
 "id": 9313,
 "name": "Coruscant Police Uniform (Neon and Ryujin Security Replacer)"
@@ -141,8 +141,8 @@
 "author": "Crozzbow",
 "cat": "Clothing",
 "created": "2024-08-01",
-"dl": 180054,
-"en": 237,
+"dl": 180429,
+"en": 238,
 "id": 10790,
 "name": "Hondo Ohnaka and the Scow Crew (Star Wars)"
 }
@@ -152,8 +152,8 @@
 "author": "ZoNE79",
 "cat": "Clothing",
 "created": "2024-02-17",
-"dl": 172921,
-"en": 2586,
+"dl": 173106,
+"en": 2589,
 "id": 8473,
 "name": "Eit Clothiers Plus - Clothes jackets belts gloves glasses necklace - ZBB"
 },
@@ -161,8 +161,8 @@
 "author": "Kryo Zet",
 "cat": "Clothing",
 "created": "2025-01-21",
-"dl": 124438,
-"en": 1624,
+"dl": 124567,
+"en": 1625,
 "id": 13032,
 "name": "KZ Tachyonic Core Arsenal"
 },
@@ -170,8 +170,8 @@
 "author": "ZoNE79",
 "cat": "Clothing",
 "created": "2024-06-06",
-"dl": 98304,
-"en": 1455,
+"dl": 98385,
+"en": 1456,
 "id": 9520,
 "name": "Nomad Spacesuit - Weapon -  Player Home"
 },
@@ -179,7 +179,7 @@
 "author": "Kryo Zet",
 "cat": "Clothing",
 "created": "2025-05-26",
-"dl": 66266,
+"dl": 66350,
 "en": 1335,
 "id": 13949,
 "name": "KZ Techno-Corporate Repository"
@@ -188,13 +188,13 @@
 "author": "ZoNE79",
 "cat": "Clothing",
 "created": "2024-04-27",
-"dl": 86144,
+"dl": 86296,
 "en": 1263,
 "id": 9097,
 "name": "Crimson X - Clothing Jackets Glasses Masks Belts Gloves Gear - ZBB"
 }
 ],
-"mods": 1548,
+"mods": 1552,
 "name": "Clothing"
 },
 {
@@ -203,8 +203,8 @@
 "author": "luxor8071",
 "cat": "Visuals",
 "created": "2023-10-10",
-"dl": 1588323,
-"en": 3157,
+"dl": 1589470,
+"en": 3158,
 "id": 5124,
 "name": "Starfield HD Overhaul"
 },
@@ -212,8 +212,8 @@
 "author": "fadingsignal",
 "cat": "Visuals",
 "created": "2023-09-02",
-"dl": 834098,
-"en": 18876,
+"dl": 834260,
+"en": 18877,
 "id": 323,
 "name": "Neutral LUTs - No Color Filters"
 },
@@ -221,8 +221,8 @@
 "author": "Weijiesen - Team EVE",
 "cat": "Visuals",
 "created": "2023-09-04",
-"dl": 809898,
-"en": 10739,
+"dl": 810544,
+"en": 10743,
 "id": 340,
 "name": "EXE - Effect Textures Enhanced"
 },
@@ -230,8 +230,8 @@
 "author": "Erok",
 "cat": "Visuals",
 "created": "2023-09-01",
-"dl": 667552,
-"en": 12000,
+"dl": 667574,
+"en": 12002,
 "id": 104,
 "name": "Starfield Performance Optimizations"
 },
@@ -239,7 +239,7 @@
 "author": "TheSniper9",
 "cat": "Visuals",
 "created": "2024-03-24",
-"dl": 375645,
+"dl": 376453,
 "en": 676,
 "id": 8896,
 "name": "Star Wars Armor Pack (The Sniper9)"
@@ -250,8 +250,8 @@
 "author": "fadingsignal",
 "cat": "Visuals",
 "created": "2023-09-02",
-"dl": 834098,
-"en": 18876,
+"dl": 834260,
+"en": 18877,
 "id": 323,
 "name": "Neutral LUTs - No Color Filters"
 },
@@ -259,8 +259,8 @@
 "author": "Erok",
 "cat": "Visuals",
 "created": "2023-09-01",
-"dl": 667552,
-"en": 12000,
+"dl": 667574,
+"en": 12002,
 "id": 104,
 "name": "Starfield Performance Optimizations"
 },
@@ -268,8 +268,8 @@
 "author": "Weijiesen - Team EVE",
 "cat": "Visuals",
 "created": "2023-09-04",
-"dl": 809898,
-"en": 10739,
+"dl": 810544,
+"en": 10743,
 "id": 340,
 "name": "EXE - Effect Textures Enhanced"
 },
@@ -277,8 +277,8 @@
 "author": "LogRaam",
 "cat": "Visuals",
 "created": "2023-09-03",
-"dl": 312631,
-"en": 8213,
+"dl": 312676,
+"en": 8214,
 "id": 493,
 "name": "The Eyes of Beauty - Starfield Edition"
 },
@@ -286,7 +286,7 @@
 "author": "LukeFZ",
 "cat": "Visuals",
 "created": "2023-09-05",
-"dl": 342420,
+"dl": 342430,
 "en": 7841,
 "id": 761,
 "name": "Starfield Frame Generation - Replacing FSR2 with DLSS-G"
@@ -301,8 +301,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 607342,
-"en": 6408,
+"dl": 607929,
+"en": 6412,
 "id": 1511,
 "name": "No Engine Power Limits"
 },
@@ -310,8 +310,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-07",
-"dl": 592689,
-"en": 6490,
+"dl": 593227,
+"en": 6494,
 "id": 1169,
 "name": "No Reactor Limit"
 },
@@ -319,8 +319,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 544302,
-"en": 5207,
+"dl": 544844,
+"en": 5210,
 "id": 1510,
 "name": "No Weapon Power or Count Limits"
 },
@@ -328,8 +328,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 505443,
-"en": 4912,
+"dl": 505972,
+"en": 4915,
 "id": 1475,
 "name": "No Shield Limit"
 },
@@ -337,8 +337,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 431096,
-"en": 3884,
+"dl": 431621,
+"en": 3887,
 "id": 1479,
 "name": "No Minimum Landing Gear"
 }
@@ -348,8 +348,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-07",
-"dl": 592689,
-"en": 6490,
+"dl": 593227,
+"en": 6494,
 "id": 1169,
 "name": "No Reactor Limit"
 },
@@ -357,8 +357,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 607342,
-"en": 6408,
+"dl": 607929,
+"en": 6412,
 "id": 1511,
 "name": "No Engine Power Limits"
 },
@@ -366,8 +366,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 544287,
-"en": 5207,
+"dl": 544844,
+"en": 5210,
 "id": 1510,
 "name": "No Weapon Power or Count Limits"
 },
@@ -375,8 +375,8 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 505443,
-"en": 4912,
+"dl": 505972,
+"en": 4915,
 "id": 1475,
 "name": "No Shield Limit"
 },
@@ -384,13 +384,13 @@
 "author": "LordGregory",
 "cat": "Ships",
 "created": "2023-09-09",
-"dl": 431096,
-"en": 3884,
+"dl": 431621,
+"en": 3887,
 "id": 1479,
 "name": "No Minimum Landing Gear"
 }
 ],
-"mods": 1202,
+"mods": 1203,
 "name": "Ships"
 },
 {
@@ -399,7 +399,7 @@
 "author": "Crozzbow",
 "cat": "Weapons",
 "created": "2024-10-20",
-"dl": 495008,
+"dl": 495798,
 "en": 412,
 "id": 12154,
 "name": "Star Wars Blasters and Melee"
@@ -408,7 +408,7 @@
 "author": "Stentorious",
 "cat": "Weapons",
 "created": "2023-09-24",
-"dl": 377227,
+"dl": 377436,
 "en": 5498,
 "id": 3855,
 "name": "Clean Reflex Sight Lenses"
@@ -417,7 +417,7 @@
 "author": "DeityVengy",
 "cat": "Weapons",
 "created": "2024-11-20",
-"dl": 265693,
+"dl": 267013,
 "en": 171,
 "id": 12540,
 "name": "Star Wars - Realistic and Lore Accurate Blasters and Melee Patch"
@@ -426,19 +426,19 @@
 "author": "Crozzbow",
 "cat": "Weapons",
 "created": "2024-03-09",
-"dl": 184786,
+"dl": 185160,
 "en": 330,
 "id": 8744,
 "name": "Crimson Fleet Arsenal - Star Wars Weapon Replacer"
 },
 {
-"author": "illbodyPLAGUE",
+"author": "Crozzbow",
 "cat": "Weapons",
-"created": "2023-09-21",
-"dl": 157150,
-"en": 1594,
-"id": 3519,
-"name": "PLAGUE'S OPTICS REIMAGINED 2.5 Star Wars Update"
+"created": "2024-10-28",
+"dl": 157506,
+"en": 199,
+"id": 12304,
+"name": "Turrets Redone (Star Wars)"
 }
 ],
 "endorsements": [
@@ -446,7 +446,7 @@
 "author": "Stentorious",
 "cat": "Weapons",
 "created": "2023-09-24",
-"dl": 377227,
+"dl": 377436,
 "en": 5498,
 "id": 3855,
 "name": "Clean Reflex Sight Lenses"
@@ -455,7 +455,7 @@
 "author": "illbodyPLAGUE",
 "cat": "Weapons",
 "created": "2023-09-21",
-"dl": 157150,
+"dl": 157282,
 "en": 1594,
 "id": 3519,
 "name": "PLAGUE'S OPTICS REIMAGINED 2.5 Star Wars Update"
@@ -464,7 +464,7 @@
 "author": "frogs345",
 "cat": "Weapons",
 "created": "2023-10-22",
-"dl": 100347,
+"dl": 100417,
 "en": 1534,
 "id": 5726,
 "name": "Craftable Weapon Skins - CWS"
@@ -473,7 +473,7 @@
 "author": "510deshawn",
 "cat": "Weapons",
 "created": "2024-08-30",
-"dl": 116349,
+"dl": 116434,
 "en": 994,
 "id": 11313,
 "name": "Project Warfare - Hardened Edition"
@@ -482,13 +482,13 @@
 "author": "ZY20042",
 "cat": "Weapons",
 "created": "2024-10-05",
-"dl": 77820,
+"dl": 77860,
 "en": 906,
 "id": 11874,
 "name": "Dark CombaTech - All-In-One (Weapon Skins)"
 }
 ],
-"mods": 1047,
+"mods": 1048,
 "name": "Weapons"
 },
 {
@@ -497,8 +497,8 @@
 "author": "m8r98a4f2",
 "cat": "User Interface",
 "created": "2023-09-05",
-"dl": 2093391,
-"en": 46290,
+"dl": 2093777,
+"en": 46291,
 "id": 773,
 "name": "StarUI Inventory"
 },
@@ -506,8 +506,8 @@
 "author": "Seb263",
 "cat": "User Interface",
 "created": "2023-09-02",
-"dl": 799936,
-"en": 14893,
+"dl": 800406,
+"en": 14895,
 "id": 404,
 "name": "Undelayed Menus"
 },
@@ -515,8 +515,8 @@
 "author": "Gametism",
 "cat": "User Interface",
 "created": "2023-08-31",
-"dl": 622883,
-"en": 12558,
+"dl": 623084,
+"en": 12560,
 "id": 88,
 "name": "Cleanfield - No-Intro and Clean Menu Fix"
 },
@@ -524,8 +524,8 @@
 "author": "m8r98a4f2",
 "cat": "User Interface",
 "created": "2023-09-21",
-"dl": 618162,
-"en": 14723,
+"dl": 618416,
+"en": 14726,
 "id": 3444,
 "name": "StarUI HUD"
 },
@@ -533,8 +533,8 @@
 "author": "Stentorious",
 "cat": "User Interface",
 "created": "2023-09-04",
-"dl": 592401,
-"en": 10620,
+"dl": 592637,
+"en": 10621,
 "id": 682,
 "name": "Compact Mission Menu"
 }
@@ -544,8 +544,8 @@
 "author": "m8r98a4f2",
 "cat": "User Interface",
 "created": "2023-09-05",
-"dl": 2093391,
-"en": 46290,
+"dl": 2093777,
+"en": 46291,
 "id": 773,
 "name": "StarUI Inventory"
 },
@@ -553,8 +553,8 @@
 "author": "Seb263",
 "cat": "User Interface",
 "created": "2023-09-02",
-"dl": 799936,
-"en": 14893,
+"dl": 800406,
+"en": 14895,
 "id": 404,
 "name": "Undelayed Menus"
 },
@@ -562,8 +562,8 @@
 "author": "m8r98a4f2",
 "cat": "User Interface",
 "created": "2023-09-21",
-"dl": 618162,
-"en": 14723,
+"dl": 618416,
+"en": 14726,
 "id": 3444,
 "name": "StarUI HUD"
 },
@@ -571,8 +571,8 @@
 "author": "Gametism",
 "cat": "User Interface",
 "created": "2023-08-31",
-"dl": 622883,
-"en": 12558,
+"dl": 623084,
+"en": 12560,
 "id": 88,
 "name": "Cleanfield - No-Intro and Clean Menu Fix"
 },
@@ -580,8 +580,8 @@
 "author": "Stentorious",
 "cat": "User Interface",
 "created": "2023-09-04",
-"dl": 592401,
-"en": 10620,
+"dl": 592637,
+"en": 10621,
 "id": 682,
 "name": "Compact Mission Menu"
 }
@@ -595,8 +595,8 @@
 "author": "shad0wshayd3",
 "cat": "Miscellaneous",
 "created": "2023-09-04",
-"dl": 1451159,
-"en": 26813,
+"dl": 1451553,
+"en": 26816,
 "id": 658,
 "name": "Baka Achievement Enabler (SFSE)"
 },
@@ -604,8 +604,8 @@
 "author": "xtcrefugee",
 "cat": "Miscellaneous",
 "created": "2025-03-21",
-"dl": 402391,
-"en": 512,
+"dl": 403533,
+"en": 513,
 "id": 13466,
 "name": "xtcrefugee's miscellaneous small mods"
 },
@@ -613,8 +613,8 @@
 "author": "serverimp",
 "cat": "Miscellaneous",
 "created": "2023-09-08",
-"dl": 319765,
-"en": 4865,
+"dl": 319854,
+"en": 4866,
 "id": 1402,
 "name": "Starfield Achievement Enabler"
 },
@@ -622,8 +622,8 @@
 "author": "shad0wshayd3",
 "cat": "Miscellaneous",
 "created": "2023-09-09",
-"dl": 291748,
-"en": 5802,
+"dl": 291877,
+"en": 5803,
 "id": 1599,
 "name": "Baka Disable My Games Folder"
 },
@@ -631,7 +631,7 @@
 "author": "Bobbyclue",
 "cat": "Miscellaneous",
 "created": "2023-09-16",
-"dl": 274483,
+"dl": 274529,
 "en": 6638,
 "id": 2740,
 "name": "Console Command Runner"
@@ -642,8 +642,8 @@
 "author": "shad0wshayd3",
 "cat": "Miscellaneous",
 "created": "2023-09-04",
-"dl": 1451159,
-"en": 26813,
+"dl": 1451553,
+"en": 26816,
 "id": 658,
 "name": "Baka Achievement Enabler (SFSE)"
 },
@@ -651,7 +651,7 @@
 "author": "Bobbyclue",
 "cat": "Miscellaneous",
 "created": "2023-09-16",
-"dl": 274483,
+"dl": 274529,
 "en": 6638,
 "id": 2740,
 "name": "Console Command Runner"
@@ -660,8 +660,8 @@
 "author": "shad0wshayd3",
 "cat": "Miscellaneous",
 "created": "2023-09-09",
-"dl": 291748,
-"en": 5802,
+"dl": 291877,
+"en": 5803,
 "id": 1599,
 "name": "Baka Disable My Games Folder"
 },
@@ -669,8 +669,8 @@
 "author": "serverimp",
 "cat": "Miscellaneous",
 "created": "2023-09-08",
-"dl": 319765,
-"en": 4865,
+"dl": 319854,
+"en": 4866,
 "id": 1402,
 "name": "Starfield Achievement Enabler"
 },
@@ -678,13 +678,13 @@
 "author": "Archost",
 "cat": "Miscellaneous",
 "created": "2023-09-13",
-"dl": 137875,
+"dl": 137890,
 "en": 3952,
 "id": 2245,
 "name": "Disk Cache Enabler"
 }
 ],
-"mods": 923,
+"mods": 925,
 "name": "Miscellaneous"
 },
 {
@@ -693,7 +693,7 @@
 "author": "radiclown",
 "cat": "Characters",
 "created": "2024-02-19",
-"dl": 385697,
+"dl": 386710,
 "en": 901,
 "id": 8518,
 "name": "Star Wars Aliens"
@@ -702,8 +702,8 @@
 "author": "radiclown",
 "cat": "Characters",
 "created": "2024-08-29",
-"dl": 345493,
-"en": 415,
+"dl": 345913,
+"en": 416,
 "id": 11302,
 "name": "Star Wars Droids"
 },
@@ -711,7 +711,7 @@
 "author": "Crozzbow",
 "cat": "Characters",
 "created": "2024-05-03",
-"dl": 177673,
+"dl": 178057,
 "en": 264,
 "id": 9125,
 "name": "Star Wars Rebel Leaders"
@@ -720,7 +720,7 @@
 "author": "Crozzbow and Bonepunk",
 "cat": "Characters",
 "created": "2024-09-22",
-"dl": 176932,
+"dl": 177329,
 "en": 218,
 "id": 11677,
 "name": "Star Wars Constellation Overhaul"
@@ -729,7 +729,7 @@
 "author": "Bonepunk and Radiclown",
 "cat": "Characters",
 "created": "2024-12-16",
-"dl": 173955,
+"dl": 174342,
 "en": 224,
 "id": 12746,
 "name": "Star Wars Gangs"
@@ -740,7 +740,7 @@
 "author": "SavrenX",
 "cat": "Characters",
 "created": "2023-09-19",
-"dl": 74201,
+"dl": 74256,
 "en": 1947,
 "id": 3295,
 "name": "SavrenX HD NPC Optimized"
@@ -749,8 +749,8 @@
 "author": "Avarantia",
 "cat": "Characters",
 "created": "2023-10-10",
-"dl": 129945,
-"en": 1933,
+"dl": 130069,
+"en": 1935,
 "id": 5107,
 "name": "Pekoe Brows"
 },
@@ -758,7 +758,7 @@
 "author": "SavrenX",
 "cat": "Characters",
 "created": "2023-09-20",
-"dl": 63480,
+"dl": 63486,
 "en": 1672,
 "id": 3391,
 "name": "SavrenX HD Crowd Optimized V2"
@@ -767,7 +767,7 @@
 "author": "Fuse00",
 "cat": "Characters",
 "created": "2023-09-07",
-"dl": 35748,
+"dl": 35756,
 "en": 1554,
 "id": 1281,
 "name": "Eyebrows Redone"
@@ -776,7 +776,7 @@
 "author": "YunheeKim",
 "cat": "Characters",
 "created": "2023-09-03",
-"dl": 54312,
+"dl": 54316,
 "en": 1385,
 "id": 499,
 "name": "Hanna - A Korean Female Preset"
@@ -791,7 +791,7 @@
 "author": "milkdrinker",
 "cat": "Outposts",
 "created": "2024-06-22",
-"dl": 202005,
+"dl": 202379,
 "en": 689,
 "id": 10018,
 "name": "Neon Vertigo - A Neon Overhaul"
@@ -800,7 +800,7 @@
 "author": "wankingSkeever",
 "cat": "Outposts",
 "created": "2023-10-28",
-"dl": 143806,
+"dl": 143890,
 "en": 996,
 "id": 6079,
 "name": "Seeking out Stores - Navigate Using City Info Kiosks"
@@ -809,8 +809,8 @@
 "author": "LuxZg",
 "cat": "Outposts",
 "created": "2023-11-08",
-"dl": 131357,
-"en": 1586,
+"dl": 131391,
+"en": 1587,
 "id": 6593,
 "name": "B.A.S.E. - Building Advanced Space Encampments (walls foundations etc for your BASE outpost or settlement)"
 },
@@ -818,7 +818,7 @@
 "author": "skinnypig2",
 "cat": "Outposts",
 "created": "2024-09-27",
-"dl": 122912,
+"dl": 123038,
 "en": 451,
 "id": 11729,
 "name": "Simple Immersive Music Players"
@@ -827,7 +827,7 @@
 "author": "DownfallNemesis",
 "cat": "Outposts",
 "created": "2024-09-29",
-"dl": 91149,
+"dl": 91210,
 "en": 952,
 "id": 11750,
 "name": "Nem's Deco Pack"
@@ -838,8 +838,8 @@
 "author": "LuxZg",
 "cat": "Outposts",
 "created": "2023-11-08",
-"dl": 131357,
-"en": 1586,
+"dl": 131391,
+"en": 1587,
 "id": 6593,
 "name": "B.A.S.E. - Building Advanced Space Encampments (walls foundations etc for your BASE outpost or settlement)"
 },
@@ -847,7 +847,7 @@
 "author": "TheOGTennessee",
 "cat": "Outposts",
 "created": "2023-10-26",
-"dl": 45447,
+"dl": 45484,
 "en": 1166,
 "id": 6010,
 "name": "TN's Outpost Storage (storage multiplier)"
@@ -856,7 +856,7 @@
 "author": "xatmos",
 "cat": "Outposts",
 "created": "2023-09-28",
-"dl": 48994,
+"dl": 49005,
 "en": 1081,
 "id": 4170,
 "name": "Outpost Trader"
@@ -865,7 +865,7 @@
 "author": "wankingSkeever",
 "cat": "Outposts",
 "created": "2023-10-28",
-"dl": 143806,
+"dl": 143890,
 "en": 996,
 "id": 6079,
 "name": "Seeking out Stores - Navigate Using City Info Kiosks"
@@ -874,7 +874,7 @@
 "author": "DownfallNemesis",
 "cat": "Outposts",
 "created": "2024-09-29",
-"dl": 91149,
+"dl": 91210,
 "en": 952,
 "id": 11750,
 "name": "Nem's Deco Pack"
@@ -889,7 +889,7 @@
 "author": "DeityVengy",
 "cat": "Audio",
 "created": "2024-08-12",
-"dl": 625223,
+"dl": 626746,
 "en": 386,
 "id": 10945,
 "name": "Star Wars - Music and Ambience Overhaul (Re-release)"
@@ -898,7 +898,7 @@
 "author": "TexanWarlord",
 "cat": "Audio",
 "created": "2024-08-09",
-"dl": 618889,
+"dl": 620382,
 "en": 344,
 "id": 10894,
 "name": "Galactic UI Audio Enhancer"
@@ -907,7 +907,7 @@
 "author": "TexanWarlord",
 "cat": "Audio",
 "created": "2024-08-21",
-"dl": 459223,
+"dl": 460342,
 "en": 226,
 "id": 11063,
 "name": "Galactic Mayhem"
@@ -916,7 +916,7 @@
 "author": "TexanWarlord",
 "cat": "Audio",
 "created": "2024-08-30",
-"dl": 434474,
+"dl": 435253,
 "en": 234,
 "id": 11335,
 "name": "Ambience of a Galaxy Far Far Away"
@@ -925,7 +925,7 @@
 "author": "TexanWarlord",
 "cat": "Audio",
 "created": "2024-08-04",
-"dl": 349237,
+"dl": 349988,
 "en": 278,
 "id": 10823,
 "name": "Galactic NPC Blaster Symphony"
@@ -936,7 +936,7 @@
 "author": "63OR63",
 "cat": "Audio",
 "created": "2023-09-27",
-"dl": 36502,
+"dl": 36509,
 "en": 1008,
 "id": 4086,
 "name": "Faster Airlock and Hatch and Door Animations - Sound Fix"
@@ -945,7 +945,7 @@
 "author": "Dylan James",
 "cat": "Audio",
 "created": "2023-09-05",
-"dl": 147676,
+"dl": 147850,
 "en": 983,
 "id": 885,
 "name": "More Subtle Scanner Sounds (No High Pitch - Menus UI Interactions - Less Annoying)"
@@ -954,7 +954,7 @@
 "author": "63OR63",
 "cat": "Audio",
 "created": "2023-09-17",
-"dl": 42346,
+"dl": 42371,
 "en": 970,
 "id": 3013,
 "name": "Female Vasco Voice 2 (TTS)"
@@ -963,7 +963,7 @@
 "author": "WestTek",
 "cat": "Audio",
 "created": "2023-09-18",
-"dl": 78501,
+"dl": 78525,
 "en": 886,
 "id": 2935,
 "name": "Spoken Hazard Alerts"
@@ -972,7 +972,7 @@
 "author": "63OR63",
 "cat": "Audio",
 "created": "2023-09-18",
-"dl": 36406,
+"dl": 36409,
 "en": 708,
 "id": 3156,
 "name": "NO SOUND IN SPACE"
@@ -987,8 +987,8 @@
 "author": "Aurelianis",
 "cat": "Companions",
 "created": "2025-02-15",
-"dl": 249113,
-"en": 757,
+"dl": 249507,
+"en": 758,
 "id": 12030,
 "name": "Upgraded Companions"
 },
@@ -996,8 +996,8 @@
 "author": "Aurelianis",
 "cat": "Companions",
 "created": "2023-12-24",
-"dl": 211169,
-"en": 2336,
+"dl": 211370,
+"en": 2335,
 "id": 7469,
 "name": "The Gang's All Here - Multiple Companions and Crew"
 },
@@ -1005,8 +1005,8 @@
 "author": "AlmightySE",
 "cat": "Companions",
 "created": "2024-06-10",
-"dl": 207877,
-"en": 652,
+"dl": 208304,
+"en": 654,
 "id": 9524,
 "name": "No Angry Companions"
 },
@@ -1014,7 +1014,7 @@
 "author": "Crozzbow",
 "cat": "Companions",
 "created": "2024-04-07",
-"dl": 176931,
+"dl": 177298,
 "en": 252,
 "id": 8928,
 "name": "Greedo - Star Wars Companion"
@@ -1023,7 +1023,7 @@
 "author": "radiclown",
 "cat": "Companions",
 "created": "2024-10-22",
-"dl": 157806,
+"dl": 158174,
 "en": 214,
 "id": 12185,
 "name": "Chewbacca Follower"
@@ -1034,8 +1034,8 @@
 "author": "Aurelianis",
 "cat": "Companions",
 "created": "2023-12-24",
-"dl": 211169,
-"en": 2336,
+"dl": 211370,
+"en": 2335,
 "id": 7469,
 "name": "The Gang's All Here - Multiple Companions and Crew"
 },
@@ -1043,7 +1043,7 @@
 "author": "CDante",
 "cat": "Companions",
 "created": "2023-11-21",
-"dl": 85225,
+"dl": 85287,
 "en": 2213,
 "id": 7028,
 "name": "Visible Companion Affinity"
@@ -1052,8 +1052,8 @@
 "author": "TheRealCooper",
 "cat": "Companions",
 "created": "2024-07-23",
-"dl": 109884,
-"en": 1278,
+"dl": 110032,
+"en": 1279,
 "id": 10687,
 "name": "Polyamory - Remove single romance limit"
 },
@@ -1061,7 +1061,7 @@
 "author": "OCD Insomniac aka Kylphor",
 "cat": "Companions",
 "created": "2023-09-29",
-"dl": 96184,
+"dl": 96236,
 "en": 1016,
 "id": 4242,
 "name": "Rosie Tannehill - An Actual Doctor."
@@ -1070,13 +1070,13 @@
 "author": "Korodic",
 "cat": "Companions",
 "created": "2023-10-31",
-"dl": 113383,
+"dl": 113509,
 "en": 1006,
 "id": 6153,
 "name": "Alternate Vasco"
 }
 ],
-"mods": 321,
+"mods": 322,
 "name": "Companions"
 },
 {
@@ -1085,8 +1085,8 @@
 "author": "JaeDL - Starborn Royalty Knights",
 "cat": "Environment",
 "created": "2024-01-06",
-"dl": 503337,
-"en": 1732,
+"dl": 504185,
+"en": 1733,
 "id": 7946,
 "name": "Royal Weathers  - An Immersive Starfield Climate Overhaul"
 },
@@ -1094,8 +1094,8 @@
 "author": "paulbrock",
 "cat": "Environment",
 "created": "2024-06-07",
-"dl": 348263,
-"en": 1082,
+"dl": 348397,
+"en": 1083,
 "id": 9532,
 "name": "POI Cooldown - Fewer repeated POIs"
 },
@@ -1103,7 +1103,7 @@
 "author": "DeityVengy",
 "cat": "Environment",
 "created": "2024-07-25",
-"dl": 274865,
+"dl": 275352,
 "en": 255,
 "id": 10710,
 "name": "Star Wars - Environmental Immersion Project"
@@ -1112,8 +1112,8 @@
 "author": "Battenburga",
 "cat": "Environment",
 "created": "2024-07-15",
-"dl": 231096,
-"en": 1115,
+"dl": 231520,
+"en": 1116,
 "id": 10577,
 "name": "Batten's Shipwrecks (POIs)"
 },
@@ -1121,8 +1121,8 @@
 "author": "FlippingEggs",
 "cat": "Environment",
 "created": "2024-07-09",
-"dl": 223642,
-"en": 331,
+"dl": 224099,
+"en": 332,
 "id": 10480,
 "name": "Increased Asteroid Field Density"
 }
@@ -1132,8 +1132,8 @@
 "author": "Ziya",
 "cat": "Environment",
 "created": "2023-09-02",
-"dl": 120575,
-"en": 2565,
+"dl": 120582,
+"en": 2567,
 "id": 438,
 "name": "Starfield Graphics Optimization - Custom Presets for FPS Performance"
 },
@@ -1150,8 +1150,8 @@
 "author": "JaeDL - Starborn Royalty Knights",
 "cat": "Environment",
 "created": "2024-01-06",
-"dl": 503337,
-"en": 1732,
+"dl": 504185,
+"en": 1733,
 "id": 7946,
 "name": "Royal Weathers  - An Immersive Starfield Climate Overhaul"
 },
@@ -1159,7 +1159,7 @@
 "author": "RabbitDoesStuff",
 "cat": "Environment",
 "created": "2024-08-08",
-"dl": 145348,
+"dl": 145452,
 "en": 1726,
 "id": 10874,
 "name": "Rabbit's REAL LIGHTS New Atlantis"
@@ -1168,7 +1168,7 @@
 "author": "RabbitDoesStuff",
 "cat": "Environment",
 "created": "2024-08-14",
-"dl": 147637,
+"dl": 147734,
 "en": 1529,
 "id": 10973,
 "name": "Rabbit's REAL LIGHTS Akila City"
@@ -1183,7 +1183,7 @@
 "author": "DeityVengy",
 "cat": "Items",
 "created": "2025-06-18",
-"dl": 171659,
+"dl": 172181,
 "en": 133,
 "id": 14171,
 "name": "Star Wars - Prop Replacement Pack"
@@ -1192,7 +1192,7 @@
 "author": "CRAFTYxGAMER",
 "cat": "Items",
 "created": "2024-06-14",
-"dl": 165389,
+"dl": 165763,
 "en": 0,
 "id": 9753,
 "name": "Star Wars Contraband - Updated"
@@ -1201,8 +1201,8 @@
 "author": "kaosnyrb",
 "cat": "Items",
 "created": "2023-11-01",
-"dl": 160708,
-"en": 461,
+"dl": 161092,
+"en": 462,
 "id": 6182,
 "name": "Avontech Suit Power Cores"
 },
@@ -1210,7 +1210,7 @@
 "author": "JonathanOstrus",
 "cat": "Items",
 "created": "2023-10-30",
-"dl": 147403,
+"dl": 147456,
 "en": 3016,
 "id": 6074,
 "name": "Legendary Module Recycler"
@@ -1219,7 +1219,7 @@
 "author": "CRAFTYxGAMER",
 "cat": "Items",
 "created": "2024-10-07",
-"dl": 145170,
+"dl": 145551,
 "en": 149,
 "id": 11919,
 "name": "Star Wars Data Spike Digipic replacer"
@@ -1230,7 +1230,7 @@
 "author": "JonathanOstrus",
 "cat": "Items",
 "created": "2023-10-30",
-"dl": 147403,
+"dl": 147456,
 "en": 3016,
 "id": 6074,
 "name": "Legendary Module Recycler"
@@ -1239,8 +1239,8 @@
 "author": "m8r98a4f2",
 "cat": "Items",
 "created": "2023-10-19",
-"dl": 97995,
-"en": 2058,
+"dl": 98050,
+"en": 2059,
 "id": 5537,
 "name": "Item Sorter - Better Weapon and Armor Names - Improved Naming Scheme"
 },
@@ -1257,8 +1257,8 @@
 "author": "Deebz96",
 "cat": "Items",
 "created": "2024-01-12",
-"dl": 23122,
-"en": 802,
+"dl": 23125,
+"en": 804,
 "id": 8092,
 "name": "Visible Chronomark Watch"
 },
@@ -1266,7 +1266,7 @@
 "author": "TheSparkOfLife",
 "cat": "Items",
 "created": "2023-12-30",
-"dl": 79712,
+"dl": 79862,
 "en": 609,
 "id": 7922,
 "name": "Show Me Those Chunks"
@@ -1281,8 +1281,8 @@
 "author": "Deebz96 and DeityVengy",
 "cat": "Perks and Skills",
 "created": "2024-06-17",
-"dl": 130733,
-"en": 255,
+"dl": 130747,
+"en": 256,
 "id": 9866,
 "name": "Star Wars -  Force Push Skill"
 },
@@ -1290,7 +1290,7 @@
 "author": "SenterPat",
 "cat": "Perks and Skills",
 "created": "2024-07-09",
-"dl": 118352,
+"dl": 118377,
 "en": 459,
 "id": 10474,
 "name": "Starborn Perk Tree"
@@ -1299,7 +1299,7 @@
 "author": "SenterPat",
 "cat": "Perks and Skills",
 "created": "2024-01-05",
-"dl": 109350,
+"dl": 109461,
 "en": 510,
 "id": 8012,
 "name": "More Traits"
@@ -1308,7 +1308,7 @@
 "author": "Argonil",
 "cat": "Perks and Skills",
 "created": "2023-10-20",
-"dl": 95591,
+"dl": 95646,
 "en": 1587,
 "id": 5660,
 "name": "Skill Fixes"
@@ -1317,7 +1317,7 @@
 "author": "SenterPat",
 "cat": "Perks and Skills",
 "created": "2024-01-01",
-"dl": 82654,
+"dl": 82742,
 "en": 533,
 "id": 7955,
 "name": "Better Backgrounds"
@@ -1328,7 +1328,7 @@
 "author": "Argonil",
 "cat": "Perks and Skills",
 "created": "2023-10-20",
-"dl": 95591,
+"dl": 95646,
 "en": 1587,
 "id": 5660,
 "name": "Skill Fixes"
@@ -1337,7 +1337,7 @@
 "author": "TheLich",
 "cat": "Perks and Skills",
 "created": "2023-09-10",
-"dl": 45372,
+"dl": 45384,
 "en": 1068,
 "id": 1779,
 "name": "PerkPointsPerLevel"
@@ -1346,8 +1346,8 @@
 "author": "Dank Rafft",
 "cat": "Perks and Skills",
 "created": "2023-11-04",
-"dl": 60895,
-"en": 640,
+"dl": 60942,
+"en": 641,
 "id": 1394,
 "name": "Legendary Effect Overhaul (LEO) - Crafting - Improvements - Bugfixes"
 },
@@ -1355,7 +1355,7 @@
 "author": "wankingSkeever",
 "cat": "Perks and Skills",
 "created": "2023-10-31",
-"dl": 80460,
+"dl": 80560,
 "en": 614,
 "id": 6185,
 "name": "Ship Command Certification Challenge Fix"
@@ -1364,7 +1364,7 @@
 "author": "TheOGTennessee",
 "cat": "Perks and Skills",
 "created": "2023-10-21",
-"dl": 39141,
+"dl": 39235,
 "en": 592,
 "id": 5669,
 "name": "TN's Aid and Ammo Crafting (Enhanced)"
@@ -1379,7 +1379,7 @@
 "author": "Crozzbow",
 "cat": "Space Suits",
 "created": "2024-07-15",
-"dl": 335224,
+"dl": 335986,
 "en": 427,
 "id": 10574,
 "name": "Star Wars Spacer Overhaul"
@@ -1388,7 +1388,7 @@
 "author": "Crozzbow",
 "cat": "Space Suits",
 "created": "2024-08-01",
-"dl": 309140,
+"dl": 309894,
 "en": 260,
 "id": 10788,
 "name": "Crimson Fleet - Guavian Death Gang Overhaul (Star Wars)"
@@ -1397,7 +1397,7 @@
 "author": "Bonepunk",
 "cat": "Space Suits",
 "created": "2024-08-04",
-"dl": 255195,
+"dl": 255582,
 "en": 223,
 "id": 10817,
 "name": "Star Wars - Imperial Ground Crew"
@@ -1406,7 +1406,7 @@
 "author": "Bonepunk",
 "cat": "Space Suits",
 "created": "2024-03-15",
-"dl": 213925,
+"dl": 214308,
 "en": 272,
 "id": 8822,
 "name": "Star Wars - Shoretrooper"
@@ -1415,7 +1415,7 @@
 "author": "Crozzbow and ShootTheGringo",
 "cat": "Space Suits",
 "created": "2024-05-10",
-"dl": 192226,
+"dl": 192607,
 "en": 374,
 "id": 9193,
 "name": "Boba Fett 1313 (Star Wars)"
@@ -1426,8 +1426,8 @@
 "author": "Kryo Zet",
 "cat": "Space Suits",
 "created": "2024-03-14",
-"dl": 181449,
-"en": 2742,
+"dl": 181625,
+"en": 2743,
 "id": 8814,
 "name": "KZ Mantis 2.0"
 },
@@ -1435,7 +1435,7 @@
 "author": "radiclown",
 "cat": "Space Suits",
 "created": "2023-10-01",
-"dl": 71923,
+"dl": 71937,
 "en": 1227,
 "id": 4450,
 "name": "The Mandalorian"
@@ -1444,7 +1444,7 @@
 "author": "TheOGTennessee",
 "cat": "Space Suits",
 "created": "2023-10-26",
-"dl": 40228,
+"dl": 40234,
 "en": 1104,
 "id": 5992,
 "name": "TN's Modular Starborn Suits"
@@ -1453,7 +1453,7 @@
 "author": "DanishCrusader",
 "cat": "Space Suits",
 "created": "2024-05-26",
-"dl": 45153,
+"dl": 45157,
 "en": 809,
 "id": 9356,
 "name": "The Female Spacesuit Refit Collection - Updated"
@@ -1462,7 +1462,7 @@
 "author": "XilaMonstrr",
 "cat": "Space Suits",
 "created": "2023-09-29",
-"dl": 67831,
+"dl": 67873,
 "en": 680,
 "id": 4035,
 "name": "Spacesuits Redone - MonstrrMagic Texture Series"
@@ -1477,8 +1477,8 @@
 "author": "ZoNE79",
 "cat": "Appearance",
 "created": "2024-02-07",
-"dl": 459562,
-"en": 3969,
+"dl": 460208,
+"en": 3973,
 "id": 8364,
 "name": "Starfield Hair and Beards"
 },
@@ -1486,7 +1486,7 @@
 "author": "Nyvrak",
 "cat": "Appearance",
 "created": "2024-02-12",
-"dl": 283443,
+"dl": 283938,
 "en": 1097,
 "id": 8421,
 "name": "Starfarer's Hairstyles"
@@ -1495,7 +1495,7 @@
 "author": "Nyvrak",
 "cat": "Appearance",
 "created": "2024-03-12",
-"dl": 176996,
+"dl": 177484,
 "en": 518,
 "id": 8786,
 "name": "More Hair Colors"
@@ -1504,7 +1504,7 @@
 "author": "Nyvrak",
 "cat": "Appearance",
 "created": "2024-02-21",
-"dl": 116021,
+"dl": 116180,
 "en": 528,
 "id": 8559,
 "name": "More Piercings"
@@ -1513,7 +1513,7 @@
 "author": "Leyr",
 "cat": "Appearance",
 "created": "2024-10-02",
-"dl": 101577,
+"dl": 101680,
 "en": 238,
 "id": 11803,
 "name": "Shattered Space Headparts"
@@ -1524,8 +1524,8 @@
 "author": "ZoNE79",
 "cat": "Appearance",
 "created": "2024-02-07",
-"dl": 459562,
-"en": 3969,
+"dl": 460208,
+"en": 3973,
 "id": 8364,
 "name": "Starfield Hair and Beards"
 },
@@ -1533,7 +1533,7 @@
 "author": "Nyvrak",
 "cat": "Appearance",
 "created": "2024-02-12",
-"dl": 283443,
+"dl": 283938,
 "en": 1097,
 "id": 8421,
 "name": "Starfarer's Hairstyles"
@@ -1542,7 +1542,7 @@
 "author": "Daimos22",
 "cat": "Appearance",
 "created": "2024-05-30",
-"dl": 62627,
+"dl": 62685,
 "en": 1034,
 "id": 9427,
 "name": "Body Morph Console"
@@ -1551,7 +1551,7 @@
 "author": "Nyvrak",
 "cat": "Appearance",
 "created": "2023-11-08",
-"dl": 92872,
+"dl": 93026,
 "en": 678,
 "id": 6587,
 "name": "Starfarer's Makeup"
@@ -1560,13 +1560,13 @@
 "author": "TALIOHS",
 "cat": "Appearance",
 "created": "2026-03-03",
-"dl": 31763,
+"dl": 31841,
 "en": 592,
 "id": 16126,
 "name": "Taliohs Hair Collection"
 }
 ],
-"mods": 255,
+"mods": 256,
 "name": "Appearance"
 },
 {
@@ -1575,8 +1575,8 @@
 "author": "SFSE Team",
 "cat": "Utilities",
 "created": "2023-09-03",
-"dl": 3248439,
-"en": 40531,
+"dl": 3249803,
+"en": 40538,
 "id": 106,
 "name": "Starfield Script Extender (SFSE)"
 },
@@ -1584,8 +1584,8 @@
 "author": "Nukem",
 "cat": "Utilities",
 "created": "2023-09-28",
-"dl": 677387,
-"en": 13345,
+"dl": 677494,
+"en": 13346,
 "id": 4157,
 "name": "Plugins.txt Enabler"
 },
@@ -1593,8 +1593,8 @@
 "author": "LarannKiar",
 "cat": "Utilities",
 "created": "2024-08-10",
-"dl": 415451,
-"en": 2402,
+"dl": 416314,
+"en": 2405,
 "id": 10896,
 "name": "Cassiopeia Papyrus Extender"
 },
@@ -1602,8 +1602,8 @@
 "author": "alexbull_uk",
 "cat": "Utilities",
 "created": "2023-09-01",
-"dl": 414102,
-"en": 9131,
+"dl": 414149,
+"en": 9132,
 "id": 270,
 "name": "Smooth Ship Reticle (120fps Smooth UI)"
 },
@@ -1611,7 +1611,7 @@
 "author": "brunph",
 "cat": "Utilities",
 "created": "2023-09-01",
-"dl": 363693,
+"dl": 363705,
 "en": 12281,
 "id": 252,
 "name": "Achievement Enabler"
@@ -1622,8 +1622,8 @@
 "author": "SFSE Team",
 "cat": "Utilities",
 "created": "2023-09-03",
-"dl": 3248439,
-"en": 40531,
+"dl": 3249803,
+"en": 40538,
 "id": 106,
 "name": "Starfield Script Extender (SFSE)"
 },
@@ -1631,8 +1631,8 @@
 "author": "Nukem",
 "cat": "Utilities",
 "created": "2023-09-28",
-"dl": 677387,
-"en": 13345,
+"dl": 677494,
+"en": 13346,
 "id": 4157,
 "name": "Plugins.txt Enabler"
 },
@@ -1640,7 +1640,7 @@
 "author": "brunph",
 "cat": "Utilities",
 "created": "2023-09-01",
-"dl": 363693,
+"dl": 363705,
 "en": 12281,
 "id": 252,
 "name": "Achievement Enabler"
@@ -1649,8 +1649,8 @@
 "author": "alexbull_uk",
 "cat": "Utilities",
 "created": "2023-09-01",
-"dl": 414102,
-"en": 9131,
+"dl": 414149,
+"en": 9132,
 "id": 270,
 "name": "Smooth Ship Reticle (120fps Smooth UI)"
 },
@@ -1658,8 +1658,8 @@
 "author": "McGuffin",
 "cat": "Utilities",
 "created": "2023-09-02",
-"dl": 164673,
-"en": 6950,
+"dl": 164765,
+"en": 6955,
 "id": 313,
 "name": "xTranslator"
 }
@@ -1673,7 +1673,7 @@
 "author": "Bonepunk",
 "cat": "Armor",
 "created": "2025-02-08",
-"dl": 295695,
+"dl": 296439,
 "en": 162,
 "id": 13198,
 "name": "Star Wars - Range trooper"
@@ -1682,7 +1682,7 @@
 "author": "Bonepunk",
 "cat": "Armor",
 "created": "2025-03-30",
-"dl": 290033,
+"dl": 290793,
 "en": 154,
 "id": 13529,
 "name": "Star Wars - Havoc Squad"
@@ -1691,8 +1691,8 @@
 "author": "ZoNE79",
 "cat": "Armor",
 "created": "2024-09-22",
-"dl": 186486,
-"en": 1061,
+"dl": 186971,
+"en": 1064,
 "id": 11657,
 "name": "Varuun X - Clothing Jackets hoods Masks Belts Gloves Gear ZBB"
 },
@@ -1700,8 +1700,8 @@
 "author": "HooliG4N83",
 "cat": "Armor",
 "created": "2025-04-22",
-"dl": 170574,
-"en": 344,
+"dl": 170962,
+"en": 345,
 "id": 13706,
 "name": "Destiny 2 - armor pack"
 },
@@ -1709,8 +1709,8 @@
 "author": "Crozzbow",
 "cat": "Armor",
 "created": "2024-07-13",
-"dl": 161970,
-"en": 212,
+"dl": 162346,
+"en": 214,
 "id": 10548,
 "name": "Star Wars Ship Mechanic Outfit"
 }
@@ -1720,8 +1720,8 @@
 "author": "ZoNE79",
 "cat": "Armor",
 "created": "2024-09-22",
-"dl": 186486,
-"en": 1061,
+"dl": 186971,
+"en": 1064,
 "id": 11657,
 "name": "Varuun X - Clothing Jackets hoods Masks Belts Gloves Gear ZBB"
 },
@@ -1729,8 +1729,8 @@
 "author": "ZoNE79",
 "cat": "Armor",
 "created": "2024-08-24",
-"dl": 75369,
-"en": 1033,
+"dl": 75414,
+"en": 1034,
 "id": 11132,
 "name": "ZoNE79 Spacesuit Pack - ZBB"
 },
@@ -1738,7 +1738,7 @@
 "author": "510deshawn",
 "cat": "Armor",
 "created": "2024-12-12",
-"dl": 88741,
+"dl": 88820,
 "en": 499,
 "id": 12704,
 "name": "ATLAS Clothing - Advanced Techwear"
@@ -1747,7 +1747,7 @@
 "author": "ZoNE79",
 "cat": "Armor",
 "created": "2024-06-29",
-"dl": 13404,
+"dl": 13433,
 "en": 476,
 "id": 10277,
 "name": "Mantis - Vigilante 2"
@@ -1756,8 +1756,8 @@
 "author": "HooliG4N83",
 "cat": "Armor",
 "created": "2025-09-06",
-"dl": 28902,
-"en": 421,
+"dl": 28917,
+"en": 422,
 "id": 14812,
 "name": "Planet Diving Suit (Tachy) - Standalone"
 }
@@ -1771,7 +1771,7 @@
 "author": "DeityVengy",
 "cat": "Locations",
 "created": "2025-05-30",
-"dl": 562892,
+"dl": 564909,
 "en": 265,
 "id": 13985,
 "name": "New Coruscant (and Star Wars Resources)"
@@ -1780,8 +1780,8 @@
 "author": "Crozzbow",
 "cat": "Locations",
 "created": "2025-01-20",
-"dl": 453652,
-"en": 225,
+"dl": 454778,
+"en": 227,
 "id": 13021,
 "name": "Trackers Alliance HQ - Star Wars Overhaul"
 },
@@ -1789,7 +1789,7 @@
 "author": "FlippingEggs",
 "cat": "Locations",
 "created": "2024-10-19",
-"dl": 331788,
+"dl": 332166,
 "en": 1330,
 "id": 12140,
 "name": "NPC Routines Expanded - Robot Vendors"
@@ -1798,8 +1798,8 @@
 "author": "kaosnyrb",
 "cat": "Locations",
 "created": "2024-08-30",
-"dl": 294578,
-"en": 1469,
+"dl": 295144,
+"en": 1471,
 "id": 11045,
 "name": "Dark Universe - Takeover"
 },
@@ -1807,8 +1807,8 @@
 "author": "DeityVengy and Zee",
 "cat": "Locations",
 "created": "2024-11-20",
-"dl": 274611,
-"en": 165,
+"dl": 274986,
+"en": 166,
 "id": 12538,
 "name": "Star Wars - Vardos Relocation"
 }
@@ -1818,8 +1818,8 @@
 "author": "kaosnyrb",
 "cat": "Locations",
 "created": "2024-08-30",
-"dl": 294578,
-"en": 1469,
+"dl": 295144,
+"en": 1471,
 "id": 11045,
 "name": "Dark Universe - Takeover"
 },
@@ -1827,7 +1827,7 @@
 "author": "FlippingEggs",
 "cat": "Locations",
 "created": "2024-10-19",
-"dl": 331788,
+"dl": 332166,
 "en": 1330,
 "id": 12140,
 "name": "NPC Routines Expanded - Robot Vendors"
@@ -1836,7 +1836,7 @@
 "author": "checker90",
 "cat": "Locations",
 "created": "2025-04-08",
-"dl": 95718,
+"dl": 95798,
 "en": 712,
 "id": 13614,
 "name": "New Atlantis Awaits"
@@ -1845,8 +1845,8 @@
 "author": "FrenchGentleman",
 "cat": "Locations",
 "created": "2025-08-10",
-"dl": 110222,
-"en": 586,
+"dl": 110422,
+"en": 587,
 "id": 14506,
 "name": "Astral Lounge - NEON'S WILDEST NIGHT"
 },
@@ -1854,8 +1854,8 @@
 "author": "MelodicJJ",
 "cat": "Locations",
 "created": "2026-04-07",
-"dl": 62672,
-"en": 583,
+"dl": 62870,
+"en": 582,
 "id": 16354,
 "name": "NeonExpansion"
 }
@@ -1869,8 +1869,8 @@
 "author": "meh321",
 "cat": "Modders Resources",
 "created": "2023-09-19",
-"dl": 1716537,
-"en": 22551,
+"dl": 1717701,
+"en": 22560,
 "id": 3256,
 "name": "Address Library for SFSE Plugins"
 },
@@ -1878,7 +1878,7 @@
 "author": "Bobbyclue and Meridiano",
 "cat": "Modders Resources",
 "created": "2023-11-29",
-"dl": 545466,
+"dl": 546127,
 "en": 4300,
 "id": 7318,
 "name": "Console Command Runner Updated"
@@ -1887,8 +1887,8 @@
 "author": "radiclown and Fox1120",
 "cat": "Modders Resources",
 "created": "2025-04-24",
-"dl": 202186,
-"en": 390,
+"dl": 202769,
+"en": 391,
 "id": 13703,
 "name": "Star Wars Resources - NPCs and Props"
 },
@@ -1896,7 +1896,7 @@
 "author": "Kilonova24",
 "cat": "Modders Resources",
 "created": "2025-09-29",
-"dl": 200624,
+"dl": 201498,
 "en": 40,
 "id": 14993,
 "name": "Novafield Patch Hub"
@@ -1905,7 +1905,7 @@
 "author": "radiclown and Crozzbow",
 "cat": "Modders Resources",
 "created": "2025-02-17",
-"dl": 182582,
+"dl": 183143,
 "en": 359,
 "id": 13252,
 "name": "Star Wars Resources - Weapons and Armors"
@@ -1916,8 +1916,8 @@
 "author": "meh321",
 "cat": "Modders Resources",
 "created": "2023-09-19",
-"dl": 1716537,
-"en": 22551,
+"dl": 1717701,
+"en": 22560,
 "id": 3256,
 "name": "Address Library for SFSE Plugins"
 },
@@ -1925,7 +1925,7 @@
 "author": "Bobbyclue and Meridiano",
 "cat": "Modders Resources",
 "created": "2023-11-29",
-"dl": 545466,
+"dl": 546127,
 "en": 4300,
 "id": 7318,
 "name": "Console Command Runner Updated"
@@ -1934,8 +1934,8 @@
 "author": "Hex0x0",
 "cat": "Modders Resources",
 "created": "2023-09-01",
-"dl": 80036,
-"en": 3159,
+"dl": 80052,
+"en": 3160,
 "id": 273,
 "name": "Base StarfieldCustom.ini to Enable Loose File Mods"
 },
@@ -1943,7 +1943,7 @@
 "author": "Richy Rich",
 "cat": "Modders Resources",
 "created": "2023-09-04",
-"dl": 132896,
+"dl": 132900,
 "en": 2381,
 "id": 607,
 "name": "Console Commands Master Cheat List"
@@ -1952,7 +1952,7 @@
 "author": "JMPZ11 - fo76utils",
 "cat": "Modders Resources",
 "created": "2024-05-12",
-"dl": 25445,
+"dl": 25448,
 "en": 903,
 "id": 9234,
 "name": "Starfield .nif Mesh Path Migration Tool for SF 1.11.36"
@@ -1967,7 +1967,7 @@
 "author": "Ravageron",
 "cat": "Player Home",
 "created": "2024-06-17",
-"dl": 194314,
+"dl": 194759,
 "en": 238,
 "id": 9887,
 "name": "Akila Nomad Cave"
@@ -1976,7 +1976,7 @@
 "author": "DownfallNemesis",
 "cat": "Player Home",
 "created": "2024-06-30",
-"dl": 178325,
+"dl": 178601,
 "en": 992,
 "id": 10294,
 "name": "Dream Home - Overhaul"
@@ -1985,7 +1985,7 @@
 "author": "architekkt",
 "cat": "Player Home",
 "created": "2024-08-20",
-"dl": 163556,
+"dl": 163976,
 "en": 213,
 "id": 11047,
 "name": "The Vault"
@@ -1994,19 +1994,19 @@
 "author": "Nizon",
 "cat": "Player Home",
 "created": "2024-06-15",
-"dl": 129220,
+"dl": 129423,
 "en": 733,
 "id": 9796,
 "name": "Neon - Sky Suite Expanded and Furnished"
 },
 {
-"author": "Nizon",
+"author": "ZoNE79",
 "cat": "Player Home",
-"created": "2024-06-17",
-"dl": 124846,
-"en": 576,
-"id": 9857,
-"name": "Akila - The Core Expanded and Furnished"
+"created": "2025-09-27",
+"dl": 125202,
+"en": 184,
+"id": 14973,
+"name": "The Well Apartment 79"
 }
 ],
 "endorsements": [
@@ -2014,7 +2014,7 @@
 "author": "DownfallNemesis",
 "cat": "Player Home",
 "created": "2024-06-30",
-"dl": 178325,
+"dl": 178601,
 "en": 992,
 "id": 10294,
 "name": "Dream Home - Overhaul"
@@ -2023,8 +2023,8 @@
 "author": "Squint",
 "cat": "Player Home",
 "created": "2024-06-19",
-"dl": 52427,
-"en": 741,
+"dl": 52474,
+"en": 742,
 "id": 9951,
 "name": "Your Personal Spacestation"
 },
@@ -2032,7 +2032,7 @@
 "author": "Nizon",
 "cat": "Player Home",
 "created": "2024-06-15",
-"dl": 129220,
+"dl": 129423,
 "en": 733,
 "id": 9796,
 "name": "Neon - Sky Suite Expanded and Furnished"
@@ -2041,8 +2041,8 @@
 "author": "DownfallNemesis",
 "cat": "Player Home",
 "created": "2024-06-17",
-"dl": 100552,
-"en": 676,
+"dl": 100644,
+"en": 677,
 "id": 9881,
 "name": "Paradiso Cabin - A Player Home"
 },
@@ -2050,8 +2050,8 @@
 "author": "Elianora",
 "cat": "Player Home",
 "created": "2024-06-17",
-"dl": 48829,
-"en": 674,
+"dl": 48885,
+"en": 676,
 "id": 9860,
 "name": "Eli's Akila Stretch Home Overhaul"
 }
@@ -2065,8 +2065,8 @@
 "author": "kaosnyrb",
 "cat": "Quests",
 "created": "2025-04-04",
-"dl": 269579,
-"en": 1230,
+"dl": 270107,
+"en": 1231,
 "id": 13175,
 "name": "Dark Universe - Overtime"
 },
@@ -2074,8 +2074,8 @@
 "author": "DeityVengy",
 "cat": "Quests",
 "created": "2024-08-17",
-"dl": 250793,
-"en": 237,
+"dl": 251720,
+"en": 238,
 "id": 11002,
 "name": "Star Wars - Main Story Conversion (Yuuzhan Vong Invasion)"
 },
@@ -2083,7 +2083,7 @@
 "author": "strangeWindmill",
 "cat": "Quests",
 "created": "2024-09-13",
-"dl": 232850,
+"dl": 233350,
 "en": 641,
 "id": 11533,
 "name": "The Trackers Alliance Delayed Start"
@@ -2092,7 +2092,7 @@
 "author": "Cion",
 "cat": "Quests",
 "created": "2025-04-04",
-"dl": 179830,
+"dl": 180294,
 "en": 286,
 "id": 13573,
 "name": "Unusual SOS Fix - Quest Completed"
@@ -2101,7 +2101,7 @@
 "author": "Gothos25",
 "cat": "Quests",
 "created": "2024-07-05",
-"dl": 173063,
+"dl": 173292,
 "en": 730,
 "id": 10419,
 "name": "Take Your Time - Quests Don't Autostart"
@@ -2112,8 +2112,8 @@
 "author": "kaosnyrb",
 "cat": "Quests",
 "created": "2025-04-04",
-"dl": 269579,
-"en": 1230,
+"dl": 270107,
+"en": 1231,
 "id": 13175,
 "name": "Dark Universe - Overtime"
 },
@@ -2121,7 +2121,7 @@
 "author": "ConnerRia",
 "cat": "Quests",
 "created": "2023-10-23",
-"dl": 123191,
+"dl": 123320,
 "en": 835,
 "id": 5824,
 "name": "New Landmark Quests - Cut Content Restored"
@@ -2130,7 +2130,7 @@
 "author": "Gothos25",
 "cat": "Quests",
 "created": "2024-07-05",
-"dl": 173063,
+"dl": 173292,
 "en": 730,
 "id": 10419,
 "name": "Take Your Time - Quests Don't Autostart"
@@ -2139,7 +2139,7 @@
 "author": "strangeWindmill",
 "cat": "Quests",
 "created": "2024-09-13",
-"dl": 232850,
+"dl": 233350,
 "en": 641,
 "id": 11533,
 "name": "The Trackers Alliance Delayed Start"
@@ -2148,13 +2148,13 @@
 "author": "Thirt3nth",
 "cat": "Quests",
 "created": "2023-10-21",
-"dl": 20949,
+"dl": 20950,
 "en": 573,
 "id": 5708,
 "name": "More Mission Board Quests"
 }
 ],
-"mods": 162,
+"mods": 166,
 "name": "Quests"
 },
 {
@@ -2163,8 +2163,8 @@
 "author": "Hjalmere",
 "cat": "Crafting",
 "created": "2024-08-09",
-"dl": 118501,
-"en": 770,
+"dl": 118654,
+"en": 772,
 "id": 10877,
 "name": "Hjalmere's Aquariums"
 },
@@ -2172,7 +2172,7 @@
 "author": "WykkydGaming",
 "cat": "Crafting",
 "created": "2024-06-20",
-"dl": 73657,
+"dl": 73678,
 "en": 1043,
 "id": 9963,
 "name": "DarkStar Manufacturing"
@@ -2181,7 +2181,7 @@
 "author": "Bub",
 "cat": "Crafting",
 "created": "2023-09-08",
-"dl": 72735,
+"dl": 72747,
 "en": 2582,
 "id": 1387,
 "name": "Ultra-Anim - Faster Interaction Animations - Airlocks Ladders and More By Bub"
@@ -2190,7 +2190,7 @@
 "author": "eljefe",
 "cat": "Crafting",
 "created": "2025-10-20",
-"dl": 63071,
+"dl": 63529,
 "en": 15,
 "id": 15132,
 "name": "New Workbenches Essential Framework NWEF - eljefe - patch hub"
@@ -2199,7 +2199,7 @@
 "author": "PinkConfetti",
 "cat": "Crafting",
 "created": "2023-09-11",
-"dl": 45751,
+"dl": 45790,
 "en": 409,
 "id": 1893,
 "name": "Responsive Third Person Movement"
@@ -2210,7 +2210,7 @@
 "author": "Bub",
 "cat": "Crafting",
 "created": "2023-09-08",
-"dl": 72735,
+"dl": 72747,
 "en": 2582,
 "id": 1387,
 "name": "Ultra-Anim - Faster Interaction Animations - Airlocks Ladders and More By Bub"
@@ -2219,7 +2219,7 @@
 "author": "WykkydGaming",
 "cat": "Crafting",
 "created": "2024-06-20",
-"dl": 73657,
+"dl": 73678,
 "en": 1043,
 "id": 9963,
 "name": "DarkStar Manufacturing"
@@ -2228,8 +2228,8 @@
 "author": "Hjalmere",
 "cat": "Crafting",
 "created": "2024-08-09",
-"dl": 118501,
-"en": 770,
+"dl": 118654,
+"en": 772,
 "id": 10877,
 "name": "Hjalmere's Aquariums"
 },
@@ -2237,7 +2237,7 @@
 "author": "PinkConfetti",
 "cat": "Crafting",
 "created": "2023-09-11",
-"dl": 45751,
+"dl": 45790,
 "en": 409,
 "id": 1893,
 "name": "Responsive Third Person Movement"
@@ -2246,7 +2246,7 @@
 "author": "MiyukiTheInsurrectionist",
 "cat": "Crafting",
 "created": "2024-09-30",
-"dl": 35133,
+"dl": 35186,
 "en": 298,
 "id": 11453,
 "name": "N12 - Energy Shields"
@@ -2261,8 +2261,8 @@
 "author": "Stentorious",
 "cat": "Animations",
 "created": "2023-10-03",
-"dl": 260235,
-"en": 888,
+"dl": 260635,
+"en": 889,
 "id": 4545,
 "name": "Longer Slide Distance"
 },
@@ -2270,8 +2270,8 @@
 "author": "Dank Rafft",
 "cat": "Animations",
 "created": "2023-09-14",
-"dl": 237528,
-"en": 4828,
+"dl": 237558,
+"en": 4829,
 "id": 2489,
 "name": "Customisable Animation Speed"
 },
@@ -2279,7 +2279,7 @@
 "author": "smacked",
 "cat": "Animations",
 "created": "2023-09-09",
-"dl": 226399,
+"dl": 226781,
 "en": 725,
 "id": 1543,
 "name": "Immersive Mantle Animation Speed"
@@ -2288,7 +2288,7 @@
 "author": "DrP",
 "cat": "Animations",
 "created": "2023-10-28",
-"dl": 221434,
+"dl": 221873,
 "en": 626,
 "id": 6090,
 "name": "Stop Flailing While Falling"
@@ -2297,7 +2297,7 @@
 "author": "Crozzbow",
 "cat": "Animations",
 "created": "2023-10-13",
-"dl": 188085,
+"dl": 188493,
 "en": 510,
 "id": 5253,
 "name": "3rd Person 1-Handed Pistol Animations"
@@ -2308,8 +2308,8 @@
 "author": "Dank Rafft",
 "cat": "Animations",
 "created": "2023-09-14",
-"dl": 237528,
-"en": 4828,
+"dl": 237558,
+"en": 4829,
 "id": 2489,
 "name": "Customisable Animation Speed"
 },
@@ -2317,7 +2317,7 @@
 "author": "Snapdragon",
 "cat": "Animations",
 "created": "2023-12-03",
-"dl": 54408,
+"dl": 54413,
 "en": 934,
 "id": 7360,
 "name": "Native Animation Framework SF (NAFSF)"
@@ -2326,8 +2326,8 @@
 "author": "Stentorious",
 "cat": "Animations",
 "created": "2023-10-03",
-"dl": 260235,
-"en": 888,
+"dl": 260635,
+"en": 889,
 "id": 4545,
 "name": "Longer Slide Distance"
 },
@@ -2335,7 +2335,7 @@
 "author": "smacked",
 "cat": "Animations",
 "created": "2023-09-09",
-"dl": 226399,
+"dl": 226781,
 "en": 725,
 "id": 1543,
 "name": "Immersive Mantle Animation Speed"
@@ -2344,7 +2344,7 @@
 "author": "DrP",
 "cat": "Animations",
 "created": "2023-10-28",
-"dl": 221434,
+"dl": 221873,
 "en": 626,
 "id": 6090,
 "name": "Stop Flailing While Falling"
@@ -2359,8 +2359,8 @@
 "author": "radiclown Fox1120 and Rock44",
 "cat": "Planets",
 "created": "2025-05-04",
-"dl": 191883,
-"en": 410,
+"dl": 192429,
+"en": 411,
 "id": 13786,
 "name": "Star Wars - Tatooine"
 },
@@ -2368,8 +2368,8 @@
 "author": "DeityVengy",
 "cat": "Planets",
 "created": "2024-09-15",
-"dl": 161048,
-"en": 151,
+"dl": 161428,
+"en": 152,
 "id": 11561,
 "name": "Star Wars - Miscellaneous Planet Textures"
 },
@@ -2377,7 +2377,7 @@
 "author": "Revan",
 "cat": "Planets",
 "created": "2023-09-13",
-"dl": 159060,
+"dl": 159429,
 "en": 407,
 "id": 2373,
 "name": "8k Milkyway (beautified)"
@@ -2386,8 +2386,8 @@
 "author": "DeityVengy",
 "cat": "Planets",
 "created": "2024-08-15",
-"dl": 150905,
-"en": 171,
+"dl": 150909,
+"en": 172,
 "id": 10979,
 "name": "Star Wars - Nar Shaddaa Planet Texture (Neon Replacer)"
 },
@@ -2395,8 +2395,8 @@
 "author": "wankingSkeever",
 "cat": "Planets",
 "created": "2023-10-22",
-"dl": 123484,
-"en": 948,
+"dl": 123542,
+"en": 949,
 "id": 5738,
 "name": "Human Activity on Earth - Man-made Points of Interest"
 }
@@ -2406,8 +2406,8 @@
 "author": "wankingSkeever",
 "cat": "Planets",
 "created": "2023-10-22",
-"dl": 123484,
-"en": 948,
+"dl": 123542,
+"en": 949,
 "id": 5738,
 "name": "Human Activity on Earth - Man-made Points of Interest"
 },
@@ -2415,7 +2415,7 @@
 "author": "Ainsy",
 "cat": "Planets",
 "created": "2023-10-27",
-"dl": 15462,
+"dl": 15464,
 "en": 458,
 "id": 6024,
 "name": "Earth Restored"
@@ -2424,8 +2424,8 @@
 "author": "radiclown Fox1120 and Rock44",
 "cat": "Planets",
 "created": "2025-05-04",
-"dl": 191883,
-"en": 410,
+"dl": 192429,
+"en": 411,
 "id": 13786,
 "name": "Star Wars - Tatooine"
 },
@@ -2433,7 +2433,7 @@
 "author": "Revan",
 "cat": "Planets",
 "created": "2023-09-13",
-"dl": 159060,
+"dl": 159429,
 "en": 407,
 "id": 2373,
 "name": "8k Milkyway (beautified)"
@@ -2442,7 +2442,7 @@
 "author": "XilaMonstrr",
 "cat": "Planets",
 "created": "2023-11-08",
-"dl": 41765,
+"dl": 41788,
 "en": 348,
 "id": 6538,
 "name": "Planets Redone - MonstrrMagic Texture Series"
@@ -2457,7 +2457,7 @@
 "author": "TheSniper9",
 "cat": "Vehicles",
 "created": "2024-11-12",
-"dl": 176926,
+"dl": 177373,
 "en": 369,
 "id": 12475,
 "name": "Star Wars Vehicle Pack (The Sniper 9)"
@@ -2466,8 +2466,8 @@
 "author": "radiclown",
 "cat": "Vehicles",
 "created": "2024-08-22",
-"dl": 167926,
-"en": 342,
+"dl": 168321,
+"en": 343,
 "id": 11075,
 "name": "X-34 Landspeeder"
 },
@@ -2475,7 +2475,7 @@
 "author": "Bonepunk",
 "cat": "Vehicles",
 "created": "2024-09-24",
-"dl": 157300,
+"dl": 157673,
 "en": 158,
 "id": 11693,
 "name": "Star Wars - K79-S80 Troop Transporter"
@@ -2484,7 +2484,7 @@
 "author": "Acure8",
 "cat": "Vehicles",
 "created": "2025-03-04",
-"dl": 111229,
+"dl": 111232,
 "en": 146,
 "id": 13355,
 "name": "Rev8BoostBetter"
@@ -2493,7 +2493,7 @@
 "author": "Satou",
 "cat": "Vehicles",
 "created": "2024-08-22",
-"dl": 76776,
+"dl": 76829,
 "en": 657,
 "id": 11065,
 "name": "M12B FAV (Warthog) (Standalone)"
@@ -2504,7 +2504,7 @@
 "author": "Shadedness",
 "cat": "Vehicles",
 "created": "2024-08-21",
-"dl": 58192,
+"dl": 58241,
 "en": 1117,
 "id": 11058,
 "name": "Shades Vehicle Tuner"
@@ -2513,7 +2513,7 @@
 "author": "Satou",
 "cat": "Vehicles",
 "created": "2024-08-22",
-"dl": 76776,
+"dl": 76829,
 "en": 657,
 "id": 11065,
 "name": "M12B FAV (Warthog) (Standalone)"
@@ -2522,7 +2522,7 @@
 "author": "StaticMeth0d",
 "cat": "Vehicles",
 "created": "2025-05-31",
-"dl": 64247,
+"dl": 64316,
 "en": 515,
 "id": 13993,
 "name": "All Vehicles Have Storage"
@@ -2531,7 +2531,7 @@
 "author": "Outrora",
 "cat": "Vehicles",
 "created": "2024-12-19",
-"dl": 45590,
+"dl": 45626,
 "en": 401,
 "id": 12773,
 "name": "HopeTech Hammer V Land Vehicle"
@@ -2540,13 +2540,13 @@
 "author": "TheSniper9",
 "cat": "Vehicles",
 "created": "2024-11-12",
-"dl": 176926,
+"dl": 177373,
 "en": 369,
 "id": 12475,
 "name": "Star Wars Vehicle Pack (The Sniper 9)"
 }
 ],
-"mods": 92,
+"mods": 93,
 "name": "Vehicles"
 },
 {
@@ -2555,7 +2555,7 @@
 "author": "Lynxgal",
 "cat": "Races",
 "created": "2026-04-19",
-"dl": 5352,
+"dl": 5396,
 "en": 16,
 "id": 16671,
 "name": "Elven Race"
@@ -2564,7 +2564,7 @@
 "author": "Lynxgal",
 "cat": "Races",
 "created": "2025-12-07",
-"dl": 5276,
+"dl": 5321,
 "en": 17,
 "id": 15599,
 "name": "Space Orc Race"
@@ -2573,7 +2573,7 @@
 "author": "ExoWarlock313",
 "cat": "Races",
 "created": "2024-01-05",
-"dl": 2291,
+"dl": 2296,
 "en": 64,
 "id": 7992,
 "name": "Exo Playable Race"
@@ -2591,7 +2591,7 @@
 "author": "TheNollie",
 "cat": "Races",
 "created": "2024-07-22",
-"dl": 1747,
+"dl": 1748,
 "en": 20,
 "id": 10671,
 "name": "Star Wars Aliens Presets"
@@ -2611,7 +2611,7 @@
 "author": "ExoWarlock313",
 "cat": "Races",
 "created": "2024-01-05",
-"dl": 2291,
+"dl": 2296,
 "en": 64,
 "id": 7992,
 "name": "Exo Playable Race"
@@ -2620,7 +2620,7 @@
 "author": "TheNollie",
 "cat": "Races",
 "created": "2024-07-22",
-"dl": 1747,
+"dl": 1748,
 "en": 20,
 "id": 10671,
 "name": "Star Wars Aliens Presets"
@@ -2629,7 +2629,7 @@
 "author": "Lynxgal",
 "cat": "Races",
 "created": "2025-12-07",
-"dl": 5276,
+"dl": 5321,
 "en": 17,
 "id": 15599,
 "name": "Space Orc Race"
@@ -2638,7 +2638,7 @@
 "author": "Lynxgal",
 "cat": "Races",
 "created": "2026-04-19",
-"dl": 5352,
+"dl": 5396,
 "en": 16,
 "id": 16671,
 "name": "Elven Race"
@@ -2653,7 +2653,7 @@
 {
 "cat": "Total Overhaul",
 "curator": "2077v2",
-"dl": 22736,
+"dl": 22741,
 "en": 228,
 "name": "Constellation 4k Graphics Pack by v2",
 "rating": 80.8,
@@ -2663,17 +2663,17 @@
 {
 "cat": "Vanilla Plus",
 "curator": "mmCion",
-"dl": 10154,
-"en": 108,
+"dl": 10163,
+"en": 109,
 "name": "Vanilla Completed SE",
 "rating": 78.7,
-"ratings": 1463,
+"ratings": 1465,
 "slug": "cpe527"
 },
 {
 "cat": "Total Overhaul",
 "curator": "CnRJay",
-"dl": 4493,
+"dl": 4495,
 "en": 92,
 "name": "High-Res Texture Pack - 4K Version",
 "rating": 77.6,
@@ -2683,27 +2683,27 @@
 {
 "cat": "Themed",
 "curator": "RabbitDoesStuff",
-"dl": 4125,
+"dl": 4128,
 "en": 43,
 "name": "Rabbit's Real Lights",
-"rating": 82.0,
-"ratings": 896,
+"rating": 82.1,
+"ratings": 897,
 "slug": "1ehd6m"
 },
 {
 "cat": "Essentials",
 "curator": "Crusadez",
-"dl": 4111,
+"dl": 4127,
 "en": 40,
 "name": "Star Fixes - 1.16.244 \u2611\ufe0f",
-"rating": 82.4,
-"ratings": 853,
+"rating": 82.5,
+"ratings": 856,
 "slug": "oud6kv"
 },
 {
 "cat": "Essentials",
 "curator": "Kazhamania",
-"dl": 3810,
+"dl": 3811,
 "en": 36,
 "name": "Starfield Starter Mods Pack",
 "rating": 65.8,
@@ -2713,7 +2713,7 @@
 {
 "cat": "Essentials",
 "curator": "2077v2",
-"dl": 2419,
+"dl": 2420,
 "en": 6,
 "name": "Constellation (Core) by v2",
 "rating": 72.2,
@@ -2723,17 +2723,17 @@
 {
 "cat": "Total Overhaul",
 "curator": "Boeyn",
-"dl": 2340,
+"dl": 2344,
 "en": 12,
 "name": "Star Wars Conversion END 2025 +extra",
-"rating": 31.9,
-"ratings": 279,
+"rating": 31.8,
+"ratings": 280,
 "slug": "qwoftv"
 },
 {
 "cat": "Vanilla Plus",
 "curator": "JaeDL",
-"dl": 2312,
+"dl": 2313,
 "en": 47,
 "name": "Royal Galaxy - The Collection",
 "rating": 64.8,
@@ -2743,7 +2743,7 @@
 {
 "cat": "Vanilla Plus",
 "curator": "epiphanyabsolute",
-"dl": 2005,
+"dl": 2006,
 "en": 35,
 "name": "High Definition Texture Pack (HDTP)",
 "rating": 75.4,
@@ -2755,7 +2755,7 @@
 {
 "cat": "Total Overhaul",
 "curator": "2077v2",
-"dl": 22736,
+"dl": 22741,
 "en": 228,
 "name": "Constellation 4k Graphics Pack by v2",
 "rating": 80.8,
@@ -2765,17 +2765,17 @@
 {
 "cat": "Vanilla Plus",
 "curator": "mmCion",
-"dl": 10154,
-"en": 108,
+"dl": 10163,
+"en": 109,
 "name": "Vanilla Completed SE",
 "rating": 78.7,
-"ratings": 1463,
+"ratings": 1465,
 "slug": "cpe527"
 },
 {
 "cat": "Total Overhaul",
 "curator": "CnRJay",
-"dl": 4493,
+"dl": 4495,
 "en": 92,
 "name": "High-Res Texture Pack - 4K Version",
 "rating": 77.6,
@@ -2785,7 +2785,7 @@
 {
 "cat": "Vanilla Plus",
 "curator": "JaeDL",
-"dl": 2312,
+"dl": 2313,
 "en": 47,
 "name": "Royal Galaxy - The Collection",
 "rating": 64.8,
@@ -2795,27 +2795,27 @@
 {
 "cat": "Themed",
 "curator": "RabbitDoesStuff",
-"dl": 4125,
+"dl": 4128,
 "en": 43,
 "name": "Rabbit's Real Lights",
-"rating": 82.0,
-"ratings": 896,
+"rating": 82.1,
+"ratings": 897,
 "slug": "1ehd6m"
 },
 {
 "cat": "Essentials",
 "curator": "Crusadez",
-"dl": 4111,
+"dl": 4127,
 "en": 40,
 "name": "Star Fixes - 1.16.244 \u2611\ufe0f",
-"rating": 82.4,
-"ratings": 853,
+"rating": 82.5,
+"ratings": 856,
 "slug": "oud6kv"
 },
 {
 "cat": "Essentials",
 "curator": "Kazhamania",
-"dl": 3810,
+"dl": 3811,
 "en": 36,
 "name": "Starfield Starter Mods Pack",
 "rating": 65.8,
@@ -2825,7 +2825,7 @@
 {
 "cat": "Vanilla Plus",
 "curator": "epiphanyabsolute",
-"dl": 2005,
+"dl": 2006,
 "en": 35,
 "name": "High Definition Texture Pack (HDTP)",
 "rating": 75.4,
@@ -2859,117 +2859,117 @@
 {
 "domain": "skyrimspecialedition",
 "name": "Skyrim Special Edition",
-"top10": 287584413,
-"top100": 1308565797,
-"total": 14252955139
+"top10": 287776701,
+"top100": 1309359219,
+"total": 14263270097
 },
 {
 "domain": "fallout4",
 "name": "Fallout 4",
-"top10": 112959706,
-"top100": 463558083,
-"total": 2543955420
+"top10": 112995682,
+"top100": 463689332,
+"total": 2544968385
 },
 {
 "domain": "cyberpunk2077",
 "name": "Cyberpunk 2077",
-"top10": 127651073,
-"top100": 381780041,
-"total": 2057089411
+"top10": 127786985,
+"top100": 382135804,
+"total": 2059616470
 },
 {
 "domain": "skyrim",
 "name": "Skyrim",
-"top10": 168210311,
-"top100": 552832994,
-"total": 1993962847
+"top10": 168212274,
+"top100": 552841043,
+"total": 1994002306
 },
 {
 "domain": "newvegas",
 "name": "Fallout New Vegas",
-"top10": 87874800,
-"top100": 330522521,
-"total": 1420173470
+"top10": 87896351,
+"top100": 330638355,
+"total": 1420894741
 },
 {
 "domain": "stardewvalley",
 "name": "Stardew Valley",
-"top10": 161084025,
-"top100": 387938377,
-"total": 883498004
+"top10": 161149990,
+"top100": 388104628,
+"total": 883990663
 },
 {
 "domain": "baldursgate3",
 "name": "Baldur's Gate 3",
-"top10": 43813788,
-"top100": 145404132,
-"total": 581714927
+"top10": 43824186,
+"top100": 145470464,
+"total": 582141872
 },
 {
 "domain": "oblivion",
 "name": "Oblivion",
-"top10": 30332473,
-"top100": 94808283,
-"total": 344416960
+"top10": 30334299,
+"top100": 94815275,
+"total": 344452314
 },
 {
 "domain": "witcher3",
 "name": "The Witcher 3: Wild Hunt",
-"top10": 26542243,
-"top100": 85755318,
-"total": 227864239
+"top10": 26543123,
+"top100": 85765589,
+"total": 227948648
 },
 {
 "domain": "starfield",
 "name": "Starfield",
-"top10": 20074581,
-"top100": 56890717,
-"top10_no_modlists": 14305971,
-"total": 219832634
+"top10": 20105859,
+"top100": 56963694,
+"top10_no_modlists": 14312959,
+"total": 220172694
 },
 {
 "domain": "fallout3",
 "name": "Fallout 3",
-"top10": 32218989,
-"top100": 88457701,
-"total": 205343060
+"top10": 32221750,
+"top100": 88467180,
+"total": 205371808
 },
 {
 "domain": "mountandblade2bannerlord",
 "name": "Mount & Blade II: Bannerlord",
-"top10": 35792200,
-"top100": 82688611,
-"total": 157766319
+"top10": 35806978,
+"top100": 82720145,
+"total": 157852727
 },
 {
 "domain": "morrowind",
 "name": "Morrowind",
-"top10": 12348391,
-"top100": 39607180,
-"total": 149142391
+"top10": 12352657,
+"top100": 39626239,
+"total": 149225223
 },
 {
 "domain": "monsterhunterworld",
 "name": "Monster Hunter: World",
-"top10": 18569884,
-"top100": 42868397,
-"total": 96405767
+"top10": 18572522,
+"top100": 42875763,
+"total": 96430404
 },
 {
 "domain": "bladeandsorcery",
 "name": "Blade & Sorcery",
-"top10": 10368824,
-"top100": 29975067,
-"total": 87793093
+"top10": 10370501,
+"top100": 29979489,
+"total": 87821106
 }
 ],
-"date": "2026-12-23",
+"date": "2026-12-24",
 "modlists": [
 {
 "author": "DeityVengy",
 "cat": "Gameplay",
 "created": "2024-08-24",
-"dl": 6471121,
+"dl": 6496582,
 "en": 842,
 "id": 11114,
 "name": "Star Wars Genesis - Total Conversion Modlist"
@@ -2978,7 +2978,7 @@
 "author": "GTS Team",
 "cat": "Miscellaneous",
 "created": "2025-09-01",
-"dl": 691414,
+"dl": 692339,
 "en": 177,
 "id": 14762,
 "name": "Gate To Stars - Starfield Mod List"
@@ -2987,7 +2987,7 @@
 "author": "eljefe",
 "cat": "Modders Resources",
 "created": "2024-12-04",
-"dl": 228454,
+"dl": 228616,
 "en": 104,
 "id": 12658,
 "name": "Starfield - Melius - Wabbajack Mod List"
@@ -2996,7 +2996,7 @@
 "author": "Ixion XVII",
 "cat": "Gameplay",
 "created": "2023-09-08",
-"dl": 192425,
+"dl": 192617,
 "en": 265,
 "id": 1363,
 "name": "Odyssey - A True RPG (Collection)"
@@ -3005,7 +3005,7 @@
 "author": "JaeDL - Starborn Knights",
 "cat": "Gameplay",
 "created": "2023-11-05",
-"dl": 13360,
+"dl": 13361,
 "en": 210,
 "id": 6397,
 "name": "Starborn Royalty - A Starfield Mod List 2.70"
@@ -3023,7 +3023,7 @@
 "author": "eljefe",
 "cat": "Modders Resources",
 "created": "2026-05-26",
-"dl": 2204,
+"dl": 2208,
 "en": 8,
 "id": 17249,
 "name": "The Hardline Protocol - Wabbajack Mod List"
@@ -3041,7 +3041,7 @@
 "author": "gespensen",
 "cat": "Utilities",
 "created": "2026-10-28",
-"dl": 84,
+"dl": 86,
 "en": 4,
 "id": 18644,
 "name": "Starfield Launchpad"
@@ -3054,8 +3054,8 @@
 "author": "SFSE Team",
 "cat": "Utilities",
 "created": "2023-09-03",
-"dl": 3248439,
-"en": 40531,
+"dl": 3249803,
+"en": 40538,
 "id": 106,
 "name": "Starfield Script Extender (SFSE)"
 },
@@ -3063,8 +3063,8 @@
 "author": "m8r98a4f2",
 "cat": "User Interface",
 "created": "2023-09-05",
-"dl": 2093391,
-"en": 46290,
+"dl": 2093777,
+"en": 46291,
 "id": 773,
 "name": "StarUI Inventory"
 },
@@ -3072,8 +3072,8 @@
 "author": "meh321",
 "cat": "Modders Resources",
 "created": "2023-09-19",
-"dl": 1716537,
-"en": 22551,
+"dl": 1717671,
+"en": 22560,
 "id": 3256,
 "name": "Address Library for SFSE Plugins"
 },
@@ -3081,8 +3081,8 @@
 "author": "luxor8071",
 "cat": "Visuals",
 "created": "2023-10-10",
-"dl": 1588323,
-"en": 3157,
+"dl": 1589462,
+"en": 3158,
 "id": 5124,
 "name": "Starfield HD Overhaul"
 },
@@ -3090,8 +3090,8 @@
 "author": "shad0wshayd3",
 "cat": "Miscellaneous",
 "created": "2023-09-04",
-"dl": 1451159,
-"en": 26813,
+"dl": 1451553,
+"en": 26816,
 "id": 658,
 "name": "Baka Achievement Enabler (SFSE)"
 },
@@ -3099,7 +3099,7 @@
 "author": "2077v2",
 "cat": "Gameplay",
 "created": "2023-10-04",
-"dl": 1061679,
+"dl": 1061763,
 "en": 651,
 "id": 4643,
 "name": "Constellation Overhaul"
@@ -3108,8 +3108,8 @@
 "author": "fadingsignal",
 "cat": "Visuals",
 "created": "2023-09-02",
-"dl": 834098,
-"en": 18876,
+"dl": 834260,
+"en": 18877,
 "id": 323,
 "name": "Neutral LUTs - No Color Filters"
 },
@@ -3117,8 +3117,8 @@
 "author": "Weijiesen - Team EVE",
 "cat": "Visuals",
 "created": "2023-09-04",
-"dl": 809898,
-"en": 10739,
+"dl": 810544,
+"en": 10743,
 "id": 340,
 "name": "EXE - Effect Textures Enhanced"
 },
@@ -3126,8 +3126,8 @@
 "author": "Seb263",
 "cat": "User Interface",
 "created": "2023-09-02",
-"dl": 799936,
-"en": 14893,
+"dl": 800406,
+"en": 14895,
 "id": 404,
 "name": "Undelayed Menus"
 },
@@ -3135,8 +3135,8 @@
 "author": "LarannKiar",
 "cat": "Gameplay",
 "created": "2024-07-08",
-"dl": 702511,
-"en": 4647,
+"dl": 703720,
+"en": 4652,
 "id": 10457,
 "name": "Starfield Engine Fixes - SFSE"
 }
@@ -3146,8 +3146,8 @@
 "author": "m8r98a4f2",
 "cat": "User Interface",
 "created": "2023-09-05",
-"dl": 2093391,
-"en": 46290,
+"dl": 2093777,
+"en": 46291,
 "id": 773,
 "name": "StarUI Inventory"
 },
@@ -3155,8 +3155,8 @@
 "author": "SFSE Team",
 "cat": "Utilities",
 "created": "2023-09-03",
-"dl": 3248439,
-"en": 40531,
+"dl": 3249803,
+"en": 40538,
 "id": 106,
 "name": "Starfield Script Extender (SFSE)"
 },
@@ -3164,8 +3164,8 @@
 "author": "shad0wshayd3",
 "cat": "Miscellaneous",
 "created": "2023-09-04",
-"dl": 1451159,
-"en": 26813,
+"dl": 1451553,
+"en": 26816,
 "id": 658,
 "name": "Baka Achievement Enabler (SFSE)"
 },
@@ -3173,8 +3173,8 @@
 "author": "meh321",
 "cat": "Modders Resources",
 "created": "2023-09-19",
-"dl": 1716537,
-"en": 22551,
+"dl": 1717701,
+"en": 22560,
 "id": 3256,
 "name": "Address Library for SFSE Plugins"
 },
@@ -3182,8 +3182,8 @@
 "author": "fadingsignal",
 "cat": "Visuals",
 "created": "2023-09-02",
-"dl": 834098,
-"en": 18876,
+"dl": 834260,
+"en": 18877,
 "id": 323,
 "name": "Neutral LUTs - No Color Filters"
 },
@@ -3191,8 +3191,8 @@
 "author": "Seb263",
 "cat": "User Interface",
 "created": "2023-09-02",
-"dl": 799936,
-"en": 14893,
+"dl": 800406,
+"en": 14895,
 "id": 404,
 "name": "Undelayed Menus"
 },
@@ -3200,8 +3200,8 @@
 "author": "m8r98a4f2",
 "cat": "User Interface",
 "created": "2023-09-21",
-"dl": 618162,
-"en": 14723,
+"dl": 618416,
+"en": 14726,
 "id": 3444,
 "name": "StarUI HUD"
 },
@@ -3209,8 +3209,8 @@
 "author": "Nukem",
 "cat": "Utilities",
 "created": "2023-09-28",
-"dl": 677387,
-"en": 13345,
+"dl": 677494,
+"en": 13346,
 "id": 4157,
 "name": "Plugins.txt Enabler"
 },
@@ -3218,8 +3218,8 @@
 "author": "Gametism",
 "cat": "User Interface",
 "created": "2023-08-31",
-"dl": 622883,
-"en": 12558,
+"dl": 623084,
+"en": 12560,
 "id": 88,
 "name": "Cleanfield - No-Intro and Clean Menu Fix"
 },
@@ -3227,7 +3227,7 @@
 "author": "brunph",
 "cat": "Utilities",
 "created": "2023-09-01",
-"dl": 363693,
+"dl": 363705,
 "en": 12281,
 "id": 252,
 "name": "Achievement Enabler"
@@ -3241,8 +3241,8 @@
 "author": "ozooma10",
 "cat": "User Interface",
 "created": "2026-10-02",
-"dl": 15459,
-"en": 326,
+"dl": 16017,
+"en": 336,
 "id": 18326,
 "name": "OSF Settings - Mod Configuration Menu (MCM)"
 },
@@ -3250,8 +3250,8 @@
 "author": "PanConKes0",
 "cat": "Gameplay",
 "created": "2026-11-29",
-"dl": 11452,
-"en": 168,
+"dl": 11854,
+"en": 170,
 "id": 18966,
 "name": "Player Dialogue Overhaul"
 },
@@ -3259,34 +3259,34 @@
 "author": "EagleFour",
 "cat": "Audio",
 "created": "2026-11-13",
-"dl": 10372,
-"en": 141,
+"dl": 10429,
+"en": 142,
 "id": 18804,
 "name": "Player Voice - Male And Female - English And German"
-},
-{
-"author": "Rebelember",
-"cat": "Clothing",
-"created": "2026-10-22",
-"dl": 9557,
-"en": 241,
-"id": 18508,
-"name": "Modular Outfit System - VCO and Vanilla"
 },
 {
 "author": "themoreyoujoe",
 "cat": "User Interface",
 "created": "2026-10-04",
-"dl": 9507,
-"en": 8,
+"dl": 9909,
+"en": 9,
 "id": 18380,
 "name": "Mojo - Skip Missing Content Message"
+},
+{
+"author": "Rebelember",
+"cat": "Clothing",
+"created": "2026-10-22",
+"dl": 9713,
+"en": 245,
+"id": 18508,
+"name": "Modular Outfit System - VCO and Vanilla"
 },
 {
 "author": "LX6R",
 "cat": "User Interface",
 "created": "2026-10-01",
-"dl": 8812,
+"dl": 8945,
 "en": 78,
 "id": 18352,
 "name": "Books Are Books"
@@ -3295,8 +3295,8 @@
 "author": "DeityVengy",
 "cat": "User Interface",
 "created": "2026-10-28",
-"dl": 8412,
-"en": 8,
+"dl": 8899,
+"en": 9,
 "id": 18636,
 "name": "Star Wars - HUD Overhaul"
 },
@@ -3304,28 +3304,28 @@
 "author": "Bonepunk",
 "cat": "Clothing",
 "created": "2026-10-18",
-"dl": 7884,
-"en": 5,
+"dl": 8289,
+"en": 6,
 "id": 18510,
 "name": "Star Wars - Kestar Bool"
-},
-{
-"author": "LX6R",
-"cat": "User Interface",
-"created": "2026-10-07",
-"dl": 7878,
-"en": 134,
-"id": 18393,
-"name": "Skill Menu UI Overhaul"
 },
 {
 "author": "AnAloner",
 "cat": "Animations",
 "created": "2026-10-19",
-"dl": 7834,
-"en": 5,
+"dl": 8241,
+"en": 6,
 "id": 18514,
 "name": "3rd person shooting animations"
+},
+{
+"author": "LX6R",
+"cat": "User Interface",
+"created": "2026-10-07",
+"dl": 8008,
+"en": 134,
+"id": 18393,
+"name": "Skill Menu UI Overhaul"
 }
 ],
 "endorsements": [
@@ -3333,8 +3333,8 @@
 "author": "ozooma10",
 "cat": "User Interface",
 "created": "2026-10-02",
-"dl": 15459,
-"en": 326,
+"dl": 16027,
+"en": 336,
 "id": 18326,
 "name": "OSF Settings - Mod Configuration Menu (MCM)"
 },
@@ -3342,8 +3342,8 @@
 "author": "Rebelember",
 "cat": "Clothing",
 "created": "2026-10-22",
-"dl": 9557,
-"en": 241,
+"dl": 9713,
+"en": 245,
 "id": 18508,
 "name": "Modular Outfit System - VCO and Vanilla"
 },
@@ -3351,7 +3351,7 @@
 "author": "Rebelember",
 "cat": "Gameplay",
 "created": "2026-10-22",
-"dl": 6444,
+"dl": 6555,
 "en": 199,
 "id": 18521,
 "name": "Quasar Exchange - Virtual Shopping Terminal"
@@ -3360,7 +3360,7 @@
 "author": "ousnius",
 "cat": "Utilities",
 "created": "2026-10-13",
-"dl": 3539,
+"dl": 3563,
 "en": 187,
 "id": 18449,
 "name": "BodySlide and Outfit Studio"
@@ -3369,8 +3369,8 @@
 "author": "PanConKes0",
 "cat": "Gameplay",
 "created": "2026-11-29",
-"dl": 11452,
-"en": 168,
+"dl": 11854,
+"en": 170,
 "id": 18966,
 "name": "Player Dialogue Overhaul"
 },
@@ -3378,7 +3378,7 @@
 "author": "INTDEXGaming",
 "cat": "Clothing",
 "created": "2026-10-02",
-"dl": 6509,
+"dl": 6565,
 "en": 158,
 "id": 18364,
 "name": "ELEGANT - Clothing and Accessories"
@@ -3387,8 +3387,8 @@
 "author": "EagleFour",
 "cat": "Audio",
 "created": "2026-11-13",
-"dl": 10372,
-"en": 141,
+"dl": 10429,
+"en": 142,
 "id": 18804,
 "name": "Player Voice - Male And Female - English And German"
 },
@@ -3396,33 +3396,33 @@
 "author": "LX6R",
 "cat": "User Interface",
 "created": "2026-10-07",
-"dl": 7878,
+"dl": 8008,
 "en": 134,
 "id": 18393,
 "name": "Skill Menu UI Overhaul"
 },
 {
+"author": "najt42",
+"cat": "Gameplay",
+"created": "2026-12-19",
+"dl": 2855,
+"en": 133,
+"id": 19184,
+"name": "Max-Q - Seamless Takeoffs"
+},
+{
 "author": "chosti",
 "cat": "Visuals",
 "created": "2026-11-28",
-"dl": 2504,
+"dl": 2549,
 "en": 126,
 "id": 18926,
 "name": "Cinematic Conversation Camera for Starfield"
-},
-{
-"author": "baekordzn",
-"cat": "Miscellaneous",
-"created": "2026-10-21",
-"dl": 3239,
-"en": 121,
-"id": 18536,
-"name": "Starfield Freeze Fix"
 }
 ],
-"since": "2026-09-24"
+"since": "2026-09-25"
 },
-"total_mods": 14431,
+"total_mods": 14448,
 "weekly": {
 "authors": {
 "count": 3926,
