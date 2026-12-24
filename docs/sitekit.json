@@ -4,8 +4,8 @@
   "kit.css": "assets/kit.bca1a2c808.css",
   "kit.js": "assets/kit.fe2c1f35d0.js",
   "menu-toggle.js": "assets/menu-toggle.e253f69054.js",
-  "nmm.css": "assets/nmm.92066b4b86.css",
-  "nmm.js": "assets/nmm.14365acfbe.js",
+  "nmm.css": "assets/nmm.162f5d126b.css",
+  "nmm.js": "assets/nmm.59d7a4607c.js",
   "spy.js": "assets/spy.fff2a227d4.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
@@ -21,19 +21,19 @@
   "assets/kit.bca1a2c808.css",
   "assets/kit.fe2c1f35d0.js",
   "assets/menu-toggle.e253f69054.js",
-  "assets/nmm.14365acfbe.js",
-  "assets/nmm.92066b4b86.css",
+  "assets/nmm.162f5d126b.css",
+  "assets/nmm.59d7a4607c.js",
   "assets/spy.fff2a227d4.js",
   "icon.png",
   "index.html",
   "preview.png"
  ],
- "fingerprint": "sha256:64029e7388fad6d130cf097d7f582a8e3fed2ead07ac639c371625dbe46f14b5",
+ "fingerprint": "sha256:b60352f046da0fca7fb578fd40b8480050fec36324fecf675f5a57a992eb7db3",
  "kit": "1",
  "pages": {
   "index.html": {
    "date": "2026-12-24",
-   "hash": "c984a885339163925a287bc78cc24ff5b6c54bc39bb763fa5d4a50cf28e784ae"
+   "hash": "3e8156a27e3d1fc09809fa7a719fba3b3adbc14f12105a205575c5ce669f1149"
   }
  },
  "schema": 1
