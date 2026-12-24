@@ -99,7 +99,7 @@ For each game, the forecast uses the gain per day over the last 30, 90 and 365 d
 - Every forecast starts from the newest real count.
 - A pass date is the day the gap closes at those speeds.
 
-The download history for most games starts on 2026-11-05, the first day of daily collection, so their speeds showed "collecting" for the first week. Witcher 3, Bannerlord, Starfield, Morrowind and Fallout 3 have earlier hand-recorded history.
+The download history for most games starts on 2026-11-05, the first day of daily collection, so their speeds showed "collecting" for the first week. Witcher 3, Bannerlord, Starfield, Morrowind, Fallout 3 and Blade & Sorcery have earlier hand-recorded history.
 
 ## Running it yourself
 
