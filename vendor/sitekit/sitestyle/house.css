@@ -80,8 +80,7 @@ li::marker { color: var(--muted); }
    - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
    - main keeps the 100rem maximum the pages already have.
    - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
-     reference lists use 76px) and then sets data-spy-line on the menu larger than every
-     scroll-margin-top the page has, the narrow-screen ones included. */
+     reference lists use 76px), and spy.js reads it from there. */
 .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
 .toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
   padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
@@ -174,6 +173,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1
   .toc li.gap { margin-top: 0; }
   .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
   .toc a.sub { padding-left: 10px; }
+  .toc a.active { font-weight: inherit; }   /* a bold chip is wider and can rewrap the menu, which moves the page */
   h1 { font-size: 28px; }
   section.cat { padding: 14px 12px 16px; }
 }
