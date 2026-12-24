@@ -20,7 +20,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="assets/house.35808e449b.css">
 <link rel="stylesheet" href="assets/kit.bca1a2c808.css">
-<link rel="stylesheet" href="assets/nmm.4e01929963.css">
+<link rel="stylesheet" href="assets/nmm.89f96614fb.css">
 </head>
 <body>
 <div class="layout">
@@ -132,7 +132,7 @@
             <h3>Total downloads</h3>
             <div class="controls">
               <details class="picker"><summary>Games</summary><div class="menu"></div></details>
-              <label class="sw"><input type="checkbox" class="others" checked> Show other games in grey</label>
+              <label class="sw"><input type="checkbox" class="others" autocomplete="off" checked> Show other games in grey</label>
               <span class="seg" id="dlScale"><button aria-pressed="true" data-v="log">Log scale</button><button aria-pressed="false" data-v="lin">Linear</button></span>
               <span class="seg range" data-chart="dl"></span>
             </div>
@@ -178,7 +178,7 @@
             <h3>Total mods</h3>
             <div class="controls">
               <details class="picker"><summary>Games</summary><div class="menu"></div></details>
-              <label class="sw"><input type="checkbox" class="others" checked> Show other games in grey</label>
+              <label class="sw"><input type="checkbox" class="others" autocomplete="off" checked> Show other games in grey</label>
               <span class="seg range" data-chart="mods"></span>
             </div>
             <div class="legend" id="modLegend"></div>
@@ -190,7 +190,7 @@
           <h2><span class="kick">Mod count</span>New mods per month</h2>
           <div class="panel">
             <h3 id="newModsTitle">New mods per month</h3>
-            <div class="controls"><label>Game <select id="newModsPick"></select></label><span class="seg range" data-chart="newmods"></span></div>
+            <div class="controls"><label>Game <select id="newModsPick" autocomplete="off"></select></label><span class="seg range" data-chart="newmods"></span></div>
             <div class="chart" id="newMods"></div>
           </div>
         </section>
@@ -233,7 +233,7 @@
             <div class="controls">
               <details class="picker tpick" id="typePicker"><summary>Types</summary><div class="menu"></div></details>
               <span class="seg" id="typeView"><button type="button" aria-pressed="true" data-v="count">Mods</button><button type="button" aria-pressed="false" data-v="share">Share of all mods</button></span>
-              <label class="sw"><input type="checkbox" id="typeRest"> Show "all other types" line</label>
+              <label class="sw"><input type="checkbox" id="typeRest" autocomplete="off"> Show "all other types" line</label>
               <span class="seg range" data-chart="typeline"></span>
             </div>
             <div class="legend" id="typeLegend2"></div>
@@ -286,7 +286,7 @@
           <h2><span class="kick">Top mods</span>Top 5 in every category</h2>
           <p class="lead">Categories are the ones mod authors pick on Nexus, biggest first.</p>
           <div class="controls">
-            <label>Category <select id="topCatPick"></select></label>
+            <label>Category <select id="topCatPick" autocomplete="off"></select></label>
             <span class="seg" id="topCatBy"><button type="button" aria-pressed="true" data-v="downloads">Downloads</button><button type="button" aria-pressed="false" data-v="endorsements">Endorsements</button></span>
           </div>
           <div class="cards" id="topCats"></div>
@@ -440,7 +440,7 @@
 </div>
 <script src="assets/kit.fe2c1f35d0.js"></script>
 <script src="assets/nmm.aaf3d7950a.js"></script>
-<script src="assets/spy.8d2eb3f0ee.js"></script>
-<script src="assets/menu-toggle.649989d7c1.js"></script>
+<script src="assets/spy.f14335ce44.js"></script>
+<script src="assets/menu-toggle.e253f69054.js"></script>
 </body>
 </html>

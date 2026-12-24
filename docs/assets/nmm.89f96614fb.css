@@ -150,6 +150,7 @@ td.game { white-space: normal; min-width: 11rem; }
 .up { color: var(--up); } .down { color: var(--down); }
 .spark { display: block; }
 .note { font-size: 13px; color: var(--muted); margin: 0; }
+.method { display: grid; gap: 12px; }
 .method p { margin: 0 0 8px; }
 @media (max-width: 860px) {
   .toc li.grp:has(a) { flex-basis: 100%; margin: 6px 0 0 2px; }

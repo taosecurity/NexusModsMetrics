@@ -9,7 +9,7 @@
    At 860px and below the menu is a row of chips above the page, so the buttons are not shown there.
 
    Link it with <script src> at the end of <body>, after spy.js. Don't paste it inline: a Content Security Policy
-   that blocks inline script, as every kit-built site's does, stops a pasted copy from running. It needs the
+   that blocks inline script, as this site's does, stops a pasted copy from running. It needs the
    "Hide menu" block of house.css.
    window.houseMenu.hide(), .show() and .toggle() let a page's own script change it. */
 (function () {
