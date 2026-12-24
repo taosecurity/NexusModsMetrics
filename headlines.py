@@ -78,8 +78,12 @@ def last_crossing(a, b):
 
 
 def monthly_new(series):
-    """{month_start: new mods in that month} from a cumulative series with 1st-of-month points."""
-    firsts = [(d, v) for d, v in series if d.day == 1]
+    """{month_start: new mods in that month} from a cumulative series: each month's first snapshot, taken as the 1st. The
+    daily run can miss a day, so a first snapshot from the month's first week will do."""
+    months = {}
+    for d, v in series:
+        months.setdefault(d.replace(day=1), (d, v))
+    firsts = [(m, v) for m, (d, v) in sorted(months.items()) if d.day <= 7]
     return {firsts[i][0]: firsts[i + 1][1] - firsts[i][1] for i in range(len(firsts) - 1)}
 
 

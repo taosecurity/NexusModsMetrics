@@ -107,7 +107,10 @@ def pages(kit):
                 dates=[f"last snapshot {data['latest_snapshot']}"])
     p.set_slot("LEDE", kit.esc(LEDE))
     p.set_slot("BANNER", BANNER)
-    body, about, tail = re.split(r"<!-- about:.*?-->\n", parts)
+    pieces = re.split(r"<!-- about:.*?-->\n", parts)
+    if len(pieces) != 3:
+        raise kit.SiteError("parts.html needs one '<!-- about: ... -->' line before the About text and one after it")
+    body, about, tail = pieces
     p.add(body)
     p.add(kit.about(about, 215, sid="method", rest="The Nexus Mods data and the games' names belong to their owners."))
     p.add(tail)

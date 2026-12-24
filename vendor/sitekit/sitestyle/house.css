@@ -79,8 +79,8 @@ li::marker { color: var(--muted); }
    - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
    - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
    - main keeps the 100rem maximum the pages already have.
-   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
-     reference lists use 76px), and spy.js reads it from there. */
+   - scroll-margin-top 16px. Below a sticky search bar marked data-sticky-bar it is the bar's height, which spy.js
+     measures into --bar-h because the bar wraps taller on a narrow window, plus a little space. */
 .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
 .toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
   padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
@@ -103,6 +103,7 @@ li::marker { color: var(--muted); }
 main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
   padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+[data-sticky-bar] ~ [id], [data-sticky-bar] ~ * [id] { scroll-margin-top: calc(var(--bar-h, 110px) + 12px); }
 
 
 /* ---- 4. Header -----------------------------------------------------------------------------

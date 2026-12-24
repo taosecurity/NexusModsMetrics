@@ -254,14 +254,15 @@ def critics_section():
     swm = sw.get("monthly_new", {})
     quarters = []
     qs = [(d, c) for d, c in mt if d[5:7] in ("01", "04", "07", "10")]
+    if qs and mt[0][0] < qs[0][0]:       # the launch month, before the first full quarter
+        qs.insert(0, mt[0])
     for i in range(len(qs)):
         start, a = qs[i]
         end, b, partial = (qs[i + 1][0], qs[i + 1][1], False) if i + 1 < len(qs) else (tj["date"], t0, True)
         new = b["_total"] - a["_total"]
         if new <= 0:
             continue
-        y, m = int(start[:4]), int(start[5:7])
-        sw_q = sum(swm.get(f"{y}-{m + k:02d}", 0) for k in range(3))
+        sw_q = sum(v for k, v in swm.items() if start[:7] <= k and (partial or k < end[:7]))
         q = {"start": start, "partial": partial, "new": new,
              "translation": (b[TRANSLATION] - a[TRANSLATION]) / new * 100,
              "franchise": (b[FRANCHISE] - a[FRANCHISE]) / new * 100,

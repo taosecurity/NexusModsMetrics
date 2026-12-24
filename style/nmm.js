@@ -46,7 +46,7 @@ function showTip(container, x, y, html) {
   const r = container.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   let left = r.left + window.scrollX + x + 14, top = r.top + window.scrollY + y - th / 2;
   if (left + tw > window.scrollX + document.documentElement.clientWidth - 8) left = r.left + window.scrollX + x - tw - 14;
-  top = Math.max(window.scrollY + 8, top);
+  left = Math.max(window.scrollX + 8, left); top = Math.max(window.scrollY + 8, top);
   tip.style.left = left + "px"; tip.style.top = top + "px";
 }
 const hideTip = () => { tip.style.display = "none"; };
@@ -169,6 +169,7 @@ function columnChart(box, items, fmt, label, events) {
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label }, box);
   const max = Math.max(...items.map(i => i.v), 1);
   const yt = niceTicks(0, max, 4);
+  if (yt[yt.length - 1] < max) yt.push(yt[yt.length - 1] + yt[1]);   // the scale ends above the tallest bar
   const top = yt[yt.length - 1] || max;
   const Y = v => pad.t + (top - v) / top * (H - pad.t - pad.b);
   for (const v of yt) { el("line", { x1: pad.l, x2: W - pad.r, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: pad.l - 6, y: Y(v) + 3.5, "text-anchor": "end", class: "ax" }, svg).textContent = fmtInt(v); }
@@ -374,7 +375,8 @@ function drawMods() {
 }
 function drawNewMods() {
   const dom = newModsPick.value || FOCUS, g = byDom[dom];
-  const monthly = g.mods.filter(p => p[0].endsWith("-01"));
+  // each month's first snapshot, dated the 1st; the daily run can miss a day, so one from the first week will do
+  const monthly = g.mods.filter((p, i) => p[0].slice(8) <= "07" && (!i || g.mods[i - 1][0].slice(0, 7) !== p[0].slice(0, 7))).map(p => [p[0].slice(0, 8) + "01", p[1]]);
   const items = [];
   for (let i = 1; i < monthly.length; i++) items.push({ ms: t(monthly[i - 1][0]), v: monthly[i][1] - monthly[i - 1][1] });
   const lastM = monthly[monthly.length - 1], live = g.mods[g.mods.length - 1];
@@ -587,6 +589,7 @@ function drawTypeLines() {
   const box = document.getElementById("typeLines");
   document.getElementById("typeLegend2").innerHTML = series.map(s => `<span><i data-bc="${s.color}"></i>${esc(s.name)}</span>`).join("");
   paint(document.getElementById("typeLegend2"));
+  document.getElementById("typeLinesTitle").textContent = typeShare ? "Each type's share of all Starfield mods" : "Total Starfield mods in each type";
   if (!series.length) { box.innerHTML = '<p class="note">No types selected: use the Types button.</p>'; return; }
   const x0 = RANGE.typeline === "launch" ? LAUNCH : today - 365 * DAY;
   // in share view, skip the first months after launch (tiny totals make shares jump around)
@@ -594,7 +597,6 @@ function drawTypeLines() {
   lineChart(box, { series, x0: sx0, x1: today + 10 * DAY, zero: true,
     yfmt: typeShare ? (v => v.toFixed(v < 10 && v % 1 ? 1 : 0) + "%") : (v => v >= 1000 ? (v / 1000) + "k" : String(v)),
     tipfmt: typeShare ? (v => v.toFixed(1) + "%") : fmtInt, aria: "Starfield mods per type over time" });
-  document.getElementById("typeLinesTitle").textContent = typeShare ? "Each type's share of all Starfield mods" : "Total Starfield mods in each type";
 }
 renderTypePicker();
 const restBox = document.getElementById("typeRest");
@@ -824,7 +826,8 @@ function drawCritics() {
 }
 function drawCritTrend() {
   if (!CR) return;
-  let qs = CR.quarters.map(q => ({ ms: t(q.start) + 45 * DAY, q }));
+  const mid = s => { const d = new Date(t(s)); return (t(s) + Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 3, 1)) / 2; };
+  let qs = CR.quarters.map(q => ({ ms: mid(q.start), q }));
   qs = RANGE.crit === "launch" ? qs.filter(x => x.ms >= LAUNCH) : qs.slice(-8);
   const series = [["translation", "Translations"], ["starwars", "Star Wars (by name)"], ["franchise", "Franchise-tagged"], ["presets", "Character presets & saves"], ["ai", "AI content"]].filter(([k]) => qs.some(x => x.q[k] != null)).map(([k, name]) => ({
     name, label: name, color: C_COL[k], width: 2, dots: true, pts: qs.filter(x => x.q[k] != null).map(x => [x.ms, x.q[k]]) }));
@@ -846,7 +849,7 @@ document.querySelectorAll("span.range[data-chart]").forEach(seg => {
     RANGE[name] = b.dataset.v; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); REDRAW[name]();
   }));
 });
-function drawAll() { Object.values(REDRAW).forEach(fn => fn()); }
+function drawAll() { hideTip(); Object.values(REDRAW).forEach(fn => fn()); }
 // Data notices: snapshots or games the collector refused in the last 7 days
 if ((DATA.issues || []).length) {
   const box = document.getElementById("issues");

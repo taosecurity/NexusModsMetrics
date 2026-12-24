@@ -854,7 +854,7 @@ def read_manifest(path):
 def strip_css_comments(text):
     """Published CSS carries no comments: they are notes for us (tool and project names) and cost bytes."""
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    return re.sub(r"\n[ \t]*(?=\n)", "", text).lstrip("\n")
+    return re.sub(r"[ \t]+(?=\n)", "", re.sub(r"\n[ \t]*(?=\n)", "", text)).lstrip("\n")
 
 
 def plan_assets(site, errs):
