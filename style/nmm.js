@@ -137,10 +137,10 @@ function lineChart(box, opt) {
     rows.sort((a, b) => b.p[1] - a.p[1]);
     const shown = rows.slice(0, 8);
     const when = opt.head || iso, head = when(rows.reduce((a, b) => Math.abs(b.p[0] - ms) < Math.abs(a.p[0] - ms) ? b : a).p[0]);
-    // a row whose nearest figure is from another day than the heading's says which day
+    // under a row: that it is a forecast, and its own day when that isn't the heading's
     const about = p => [p[2] ? "forecast" : "", when(p[0]) !== head ? when(p[0]) : ""].filter(Boolean).join(", ");
     showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${head}</b>` +
-      shown.map(({ s, p }) => `<div class="r"><span><i data-bg="${s.color}"></i>${esc(s.name)}${about(p) ? ` (${about(p)})` : ""}</span><span>${opt.tipfmt(p[1])}</span></div>`).join("") +
+      shown.map(({ s, p }) => `<div class="r"><span><i data-bg="${s.color}"></i>${esc(s.name)}</span><span>${opt.tipfmt(p[1])}</span></div>${about(p) ? `<div class="when">${about(p)}</div>` : ""}`).join("") +
       (rows.length > shown.length ? `<div class="r"><span>+${rows.length - shown.length} more</span><span></span></div>` : ""));
   }
   hit.addEventListener("pointermove", move);
@@ -846,6 +846,7 @@ function drawCritTrend() {
   qs = RANGE.crit === "launch" ? qs.filter(x => x.ms >= LAUNCH) : qs.slice(-8);
   document.getElementById("critLaunchNote").hidden = !qs.some(x => x.q.start === "2023-09-01");
   const partial = new Set(qs.filter(x => x.q.partial).map(x => x.ms));
+  document.getElementById("critPartialNote").hidden = !partial.size;
   const series = [["translation", "Translations"], ["starwars", "Star Wars (by name)"], ["franchise", "Franchise-tagged"], ["presets", "Character presets & saves"], ["ai", "AI content"]].filter(([k]) => qs.some(x => x.q[k] != null)).map(([k, name]) => ({
     name, label: name, color: C_COL[k], width: 2, dots: true, always: true, pts: qs.filter(x => x.q[k] != null).map(x => [x.ms, x.q[k]]) }));
   document.getElementById("critTrendLegend").innerHTML = series.map(s => `<span><i data-bc="${s.color}"></i>${s.name}</span>`).join("");

@@ -149,6 +149,7 @@ details.picker .menu i { width: 12px; height: 3px; border-radius: 2px; display: 
 .tip b { display: block; margin-bottom: 2px; }
 .tip .r { display: flex; justify-content: space-between; gap: 12px; }
 .tip .r span:first-child { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tip .when { padding-left: 16px; color: var(--muted); }
 .tip .r span:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .tip i { width: 10px; height: 2px; display: inline-block; flex: none; }
 
