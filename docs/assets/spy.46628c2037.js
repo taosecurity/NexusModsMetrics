@@ -2,7 +2,7 @@
    Lights the menu link of the section in view. It is the same script on every Richard Presents page. Link it
    with <script src> at the end of <body>. Don't paste it inline: a Content Security Policy that blocks inline
    script, as this site's does, stops a pasted copy from running. It has no dependencies and changes
-   nothing but the links' "active" class and aria-current.
+   nothing but the links' "active" class and aria-current, and --bar-h on the page (below).
 
    Settings, as attributes on the menu element (all optional):
      data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
@@ -11,6 +11,9 @@
                            "in view" (default 100). A section with a larger scroll-margin-top counts from there,
                            so a menu click always lights the section it jumped to.
    The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   A sticky search bar marked data-sticky-bar gets its height measured into the CSS variable --bar-h, and house.css
+   uses it so a jump to a section stops below the bar.
 
    window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
    an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
@@ -21,6 +24,12 @@
   // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   function start() {
+    var bar = document.querySelector('[data-sticky-bar]');
+    if (bar && 'ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+      }).observe(bar, { box: 'border-box' });
+    }
     var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
     if (!menu) return;
     var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
