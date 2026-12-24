@@ -25,10 +25,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   function start() {
     var bar = document.querySelector('[data-sticky-bar]');
-    if (bar && 'ResizeObserver' in window) {
-      new ResizeObserver(function () {
-        document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
-      }).observe(bar, { box: 'border-box' });
+    if (bar) {   // at once, before the browser jumps to a shared link's section, and again whenever the bar wraps
+      var measure = function () { document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px'); };
+      measure();
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(bar, { box: 'border-box' });
     }
     var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
     if (!menu) return;

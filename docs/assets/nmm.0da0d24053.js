@@ -43,6 +43,7 @@ const tip = document.getElementById("tip");
 
 function showTip(container, x, y, html) {
   tip.innerHTML = html; paint(tip); tip.style.display = "block";
+  tip.style.left = "0";   // measured at its full width, not squeezed at the window's right edge
   const r = container.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   let left = r.left + window.scrollX + x + 14, top = r.top + window.scrollY + y - th / 2;
   if (left + tw > window.scrollX + document.documentElement.clientWidth - 8) left = r.left + window.scrollX + x - tw - 14;
@@ -135,7 +136,7 @@ function lineChart(box, opt) {
     if (!rows.length) { hideTip(); return; }
     rows.sort((a, b) => b.p[1] - a.p[1]);
     const shown = rows.slice(0, 8);
-    showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${iso(ms)}</b>` +
+    showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${iso(rows.reduce((a, b) => Math.abs(b.p[0] - ms) < Math.abs(a.p[0] - ms) ? b : a).p[0])}</b>` +
       shown.map(({ s, p }) => `<div class="r"><span><i data-bg="${s.color}"></i>${esc(s.name)}${p[2] ? " (forecast)" : ""}</span><span>${opt.tipfmt(p[1])}</span></div>`).join("") +
       (rows.length > shown.length ? `<div class="r"><span>+${rows.length - shown.length} more</span><span></span></div>` : ""));
   }
@@ -175,7 +176,7 @@ function columnChart(box, items, fmt, label, events) {
   for (const v of yt) { el("line", { x1: pad.l, x2: W - pad.r, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: pad.l - 6, y: Y(v) + 3.5, "text-anchor": "end", class: "ax" }, svg).textContent = fmtInt(v); }
   const bw = (W - pad.l - pad.r) / items.length;
   // month labels: every month when there are few bars, otherwise every 3rd / 6th / 12th month so labels never overlap
-  const step = items.length <= 14 ? 1 : [3, 6, 12].find(s => s * bw >= 58) || 12;
+  const step = items.length <= 14 ? 1 : [3, 6, 12, 24, 60].find(s => s * bw >= (s < 12 ? 58 : 36)) || 120;
   const mon = ms => new Date(ms).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
   const monthEvents = it => { const d = new Date(it.ms), y = d.getUTCFullYear(), m = d.getUTCMonth(); return events.filter(e => { const x = new Date(e.ms); return x.getUTCFullYear() === y && x.getUTCMonth() === m; }); };
   items.forEach((it, i) => {
@@ -188,7 +189,7 @@ function columnChart(box, items, fmt, label, events) {
     r.addEventListener("pointerleave", hideTip);
     let text = null;
     if (step === 1) text = monthName(it.ms);
-    else if (m % step === 0) text = step === 12 ? String(d.getUTCFullYear()) : m === 0 || i < step ? `${mon(it.ms)} ${d.getUTCFullYear()}` : mon(it.ms);
+    else if ((d.getUTCFullYear() * 12 + m) % step === 0) text = step >= 12 ? String(d.getUTCFullYear()) : m === 0 || i < step ? `${mon(it.ms)} ${d.getUTCFullYear()}` : mon(it.ms);
     if (text) el("text", { x: x + bw / 2, y: H - pad.b + 15, "text-anchor": "middle", class: "ax" }, svg).textContent = text;
   });
   el("line", { x1: pad.l, x2: W - pad.r, y1: Y(0), y2: Y(0), class: "base" }, svg);
@@ -375,8 +376,17 @@ function drawMods() {
 }
 function drawNewMods() {
   const dom = newModsPick.value || FOCUS, g = byDom[dom];
-  // each month's first snapshot, dated the 1st; the daily run can miss a day, so one from the first week will do
-  const monthly = g.mods.filter((p, i) => p[0].slice(8) <= "07" && (!i || g.mods[i - 1][0].slice(0, 7) !== p[0].slice(0, 7))).map(p => [p[0].slice(0, 8) + "01", p[1]]);
+  // the count on the 1st of each month; the daily run can miss a day, so a missing 1st is read off the line between
+  // the snapshots on either side
+  const monthly = [];
+  for (let i = 0; i < g.mods.length; i++) {
+    const [d1, v1] = g.mods[i], [d0, v0] = g.mods[i - 1] || [d1, v1];
+    for (let y = +d0.slice(0, 4), m = +d0.slice(5, 7) - 1; ; m++) {
+      const ms = Date.UTC(y, m, 1);
+      if (ms > t(d1)) break;
+      if (ms > t(d0) || (!i && ms === t(d1))) monthly.push([iso(ms), Math.round(v0 + (v1 - v0) * (ms - t(d0)) / (t(d1) - t(d0) || 1))]);
+    }
+  }
   const items = [];
   for (let i = 1; i < monthly.length; i++) items.push({ ms: t(monthly[i - 1][0]), v: monthly[i][1] - monthly[i - 1][1] });
   const lastM = monthly[monthly.length - 1], live = g.mods[g.mods.length - 1];
@@ -826,8 +836,9 @@ function drawCritics() {
 }
 function drawCritTrend() {
   if (!CR) return;
-  const mid = s => { const d = new Date(t(s)); return (t(s) + Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 3, 1)) / 2; };
-  let qs = CR.quarters.map(q => ({ ms: mid(q.start), q }));
+  // a dot sits in the middle of its quarter, or of the part of it so far
+  const mid = q => { const d = new Date(t(q.start)); return (t(q.start) + (q.partial ? today : Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 3, 1))) / 2; };
+  let qs = CR.quarters.map(q => ({ ms: mid(q), q }));
   qs = RANGE.crit === "launch" ? qs.filter(x => x.ms >= LAUNCH) : qs.slice(-8);
   const series = [["translation", "Translations"], ["starwars", "Star Wars (by name)"], ["franchise", "Franchise-tagged"], ["presets", "Character presets & saves"], ["ai", "AI content"]].filter(([k]) => qs.some(x => x.q[k] != null)).map(([k, name]) => ({
     name, label: name, color: C_COL[k], width: 2, dots: true, pts: qs.filter(x => x.q[k] != null).map(x => [x.ms, x.q[k]]) }));

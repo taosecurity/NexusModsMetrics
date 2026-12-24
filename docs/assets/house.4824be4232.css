@@ -43,7 +43,7 @@ li::marker { color: var(--muted); }
 main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
   padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
-[data-sticky-bar] ~ [id], [data-sticky-bar] ~ * [id] { scroll-margin-top: calc(var(--bar-h, 110px) + 12px); }
+[data-sticky-bar] ~ [id], [data-sticky-bar] ~ * [id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 110px) + 12px); }
 header p { color: var(--muted); }
 .eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
 .lede { font-size: 16px; }
