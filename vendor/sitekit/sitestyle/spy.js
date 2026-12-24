@@ -1,7 +1,7 @@
 /* Menu highlight (2026-11-29)
    Lights the menu link of the section in view. It is the same script on every Richard Presents page. Link it
    with <script src> at the end of <body>. Don't paste it inline: a Content Security Policy that blocks inline
-   script, as every kit-built site's does, stops a pasted copy from running. It has no dependencies and changes
+   script, as this site's does, stops a pasted copy from running. It has no dependencies and changes
    nothing but the links' "active" class and aria-current.
 
    Settings, as attributes on the menu element (all optional):

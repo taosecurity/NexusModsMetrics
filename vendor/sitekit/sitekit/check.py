@@ -328,6 +328,8 @@ def run(project, browser=True, all_pages=False, tree=None, skip_build=False, dat
     inert = [r for p in pages for r in scans[p].inert]
     if not manifest:
         inert.insert(0, "no readable sitekit.json manifest")
+    elif "index.html" in pages:
+        inert += facts_errors(manifest, read(root, "index.html").decode("utf-8", "replace"))
     results.append(Result("inert", not inert, f"{len(pages)} page(s), {len(inert)} problem(s)", inert))
     results += link_checks(root, pages, scans, available, kept_root)
     wf = [r for p in pages for r in scans[p].wellformed]
@@ -341,6 +343,21 @@ def run(project, browser=True, all_pages=False, tree=None, skip_build=False, dat
     if site.in_place:
         results.append(vendor_check(site))
     return results
+
+
+def facts_errors(manifest, home):
+    """The hub's card reads "facts" from sitekit.json, and the gate skips it, so it must say what the home page's top
+    line says."""
+    facts = manifest.get("facts")
+    if not (isinstance(facts, dict) and set(facts) == {"game", "counts"} and isinstance(facts["game"], str)
+            and isinstance(facts["counts"], list) and facts["counts"]
+            and all(isinstance(c, str) for c in facts["counts"])):
+        return ['sitekit.json: "facts" must hold only "game" (text) and "counts" (a list of texts); rebuild the site']
+    m = re.search(r'<p class="eyebrow">(.*?)</p>', home, re.S)
+    line = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+    want = " \u00b7 ".join(([f"Starfield {facts['game']}"] if facts["game"] else []) + facts["counts"]) + " \u00b7 "
+    return [] if line.startswith(want) else [f'sitekit.json: "facts" ({want[:-3]}) is not how the home page\'s top line '
+                                             f"starts ({line}); rebuild the site"]
 
 
 # ---------------------------------------------------------------- the vendored kit of a "." site (DESIGN 16)
