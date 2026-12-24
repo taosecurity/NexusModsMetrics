@@ -1,4 +1,4 @@
-# NexusModsMetrics
+# Tracking Starfield on Nexus Mods
 
 NexusModsMetrics builds "Tracking Starfield on Nexus Mods", a page that tracks and forecasts mod downloads and mod counts for the top 15 games on [Nexus Mods](https://www.nexusmods.com/), with a focus on Starfield. A GitHub Action collects fresh numbers and rebuilds the page every day.
 
@@ -121,10 +121,12 @@ The tests need no network and never touch `data/`. Run them from the repo folder
 
 Each script prints what it read and wrote, on lines that start with its name (`collect:`, `types:`, `top:`, `record:` and `build:`; the page build ends with a `RESULT:` line), such as `collect: wrote 40 games for 2026-11-19 (Starfield 213.0M downloads, 14159 mods)`. Problems with the data go to `data/issues.csv` and are printed as `collect: ISSUE ...` lines. On GitHub, each run's full output is on the Actions tab: click **daily**, then the run.
 
-Found a mistake? Open an issue: https://github.com/taosecurity/NexusModsMetrics/issues
+## Found a mistake?
 
-## Credits and License
+Open an issue: https://github.com/taosecurity/NexusModsMetrics/issues
+
+## Credits and license
 
 Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.com/@RichardBejtlich) made this page. I am the developer, and Claude is the programmer. More Starfield tools and references are on the [Richard Presents Development Hub](https://taosecurity.github.io/).
 
-The code is MIT licensed; see [LICENSE](LICENSE). The data comes from the Nexus Mods public API. Please respect their [API acceptable use policy](https://help.nexusmods.com/article/114-api-acceptable-use-policy).
+The code is MIT licensed; see [LICENSE](LICENSE). The data comes from the Nexus Mods public API. Please respect their [API acceptable use policy](https://help.nexusmods.com/article/114-api-acceptable-use-policy). Starfield and its names, text and data belong to their owners.
