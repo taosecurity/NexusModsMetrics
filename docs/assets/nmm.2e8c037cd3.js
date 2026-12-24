@@ -136,7 +136,7 @@ function lineChart(box, opt) {
     if (!rows.length) { hideTip(); return; }
     rows.sort((a, b) => b.p[1] - a.p[1]);
     const shown = rows.slice(0, 8);
-    showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${iso(rows.reduce((a, b) => Math.abs(b.p[0] - ms) < Math.abs(a.p[0] - ms) ? b : a).p[0])}</b>` +
+    showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${(opt.head || iso)(rows.reduce((a, b) => Math.abs(b.p[0] - ms) < Math.abs(a.p[0] - ms) ? b : a).p[0])}</b>` +
       shown.map(({ s, p }) => `<div class="r"><span><i data-bg="${s.color}"></i>${esc(s.name)}${p[2] ? " (forecast)" : ""}</span><span>${opt.tipfmt(p[1])}</span></div>`).join("") +
       (rows.length > shown.length ? `<div class="r"><span>+${rows.length - shown.length} more</span><span></span></div>` : ""));
   }
@@ -846,7 +846,7 @@ function drawCritTrend() {
   paint(document.getElementById("critTrendLegend"));
   if (!qs.length) { document.getElementById("critTrend").innerHTML = '<p class="note">No quarters in range.</p>'; return; }
   lineChart(document.getElementById("critTrend"), { series, x0: Math.min(...qs.map(x => x.ms)) - 30 * DAY, x1: Math.max(...qs.map(x => x.ms)) + 30 * DAY, zero: true,
-    yfmt: v => v.toFixed(0) + "%", tipfmt: v => v.toFixed(1) + "%", aria: "Share of new Starfield mods that are translations, Star Wars or franchise-tagged, by quarter" });
+    head: ms => quarterName(iso(ms)), yfmt: v => v.toFixed(0) + "%", tipfmt: v => v.toFixed(1) + "%", aria: "Share of new Starfield mods that are translations, Star Wars or franchise-tagged, by quarter" });
 }
 
 Object.assign(REDRAW, { race: drawRace, dl: drawDl, mods: drawMods, newmods: drawNewMods, mix: drawTypeMix, typeline: drawTypeLines, crit: drawCritTrend, topconc: drawTopConc });
