@@ -8,8 +8,8 @@
      data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
                            a.sec so the indented card links never light up.
      data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
-                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
-                           menu click always lights the section it jumped to.
+                           "in view" (default 100). A section with a larger scroll-margin-top counts from there,
+                           so a menu click always lights the section it jumped to.
    The menu element is the first element with a data-spy attribute, or else the first .toc.
 
    window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
@@ -65,7 +65,11 @@
       var vis = targets.filter(shown), cur = null;
       if (vis.length) {
         cur = vis[0];
-        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        for (var i = 0; i < vis.length; i++) {
+          // a jump stops the section's scroll margin below the top (4px: rounding), under a sticky search bar
+          var stop = (parseFloat(getComputedStyle(vis[i]).scrollMarginTop) || 0) + 4;
+          if (vis[i].getBoundingClientRect().top <= Math.max(line, stop)) cur = vis[i];
+        }
         // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
         // is on screen, else the last one. Not when the whole page fits.
         var h = document.documentElement.scrollHeight;
