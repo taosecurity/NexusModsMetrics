@@ -75,8 +75,9 @@
       if (vis.length) {
         cur = vis[0];
         for (var i = 0; i < vis.length; i++) {
-          // a jump stops the section's scroll margin below the top (4px: rounding), under a sticky search bar
-          var stop = (parseFloat(getComputedStyle(vis[i]).scrollMarginTop) || 0) + 4;
+          // a jump stops the section's scroll margin below the top, under a sticky search bar (40px more, because the
+          // bar can lose a row when a filter shortens its text)
+          var stop = (parseFloat(getComputedStyle(vis[i]).scrollMarginTop) || 0) + 40;
           if (vis[i].getBoundingClientRect().top <= Math.max(line, stop)) cur = vis[i];
         }
         // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
