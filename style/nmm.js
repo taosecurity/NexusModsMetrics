@@ -136,8 +136,11 @@ function lineChart(box, opt) {
     if (!rows.length) { hideTip(); return; }
     rows.sort((a, b) => b.p[1] - a.p[1]);
     const shown = rows.slice(0, 8);
-    showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${(opt.head || iso)(rows.reduce((a, b) => Math.abs(b.p[0] - ms) < Math.abs(a.p[0] - ms) ? b : a).p[0])}</b>` +
-      shown.map(({ s, p }) => `<div class="r"><span><i data-bg="${s.color}"></i>${esc(s.name)}${p[2] ? " (forecast)" : ""}</span><span>${opt.tipfmt(p[1])}</span></div>`).join("") +
+    const when = opt.head || iso, head = when(rows.reduce((a, b) => Math.abs(b.p[0] - ms) < Math.abs(a.p[0] - ms) ? b : a).p[0]);
+    // a row whose nearest figure is from another day than the heading's says which day
+    const about = p => [p[2] ? "forecast" : "", when(p[0]) !== head ? when(p[0]) : ""].filter(Boolean).join(", ");
+    showTip(box, (X(ms)) * r.width / W, (ev.clientY - r.top), `<b>${head}</b>` +
+      shown.map(({ s, p }) => `<div class="r"><span><i data-bg="${s.color}"></i>${esc(s.name)}${about(p) ? ` (${about(p)})` : ""}</span><span>${opt.tipfmt(p[1])}</span></div>`).join("") +
       (rows.length > shown.length ? `<div class="r"><span>+${rows.length - shown.length} more</span><span></span></div>` : ""));
   }
   hit.addEventListener("pointermove", move);
@@ -314,7 +317,8 @@ function seriesFor(key, others) {
 }
 
 // race chart: selected games only, each with its likely path; Starfield also gets its range band
-function fcLine(r, rate) { return [[t(r.as_of), r.value], [fcEnd, r.value + rate * (fcEnd - t(r.as_of)) / DAY]]; }
+// about one point a month, so the tooltip has a value all along the line
+function fcLine(r, rate) { const n = 24, a = t(r.as_of); return Array.from({ length: n + 1 }, (_, i) => { const ms = a + (fcEnd - a) * i / n; return [ms, r.value + rate * (ms - a) / DAY]; }); }
 function bandOf(r) { const n = 25, out = []; for (let i = 0; i <= n; i++) { const ms = t(r.as_of) + (fcEnd - t(r.as_of)) * i / n, d = (ms - t(r.as_of)) / DAY; out.push([ms, r.value + r.speed[0] * d, r.value + r.speed[2] * d]); } return out; }
 function drawRace() {
   const box = document.getElementById("raceChart");
@@ -836,17 +840,19 @@ function drawCritics() {
 }
 function drawCritTrend() {
   if (!CR) return;
-  // a dot sits in the middle of its quarter, or of the part of it so far
-  const mid = q => { const d = new Date(t(q.start)); return (t(q.start) + (q.partial ? today : Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 3, 1))) / 2; };
+  // a dot sits in the middle of its quarter, or of the part of it so far (up to the day these counts were made)
+  const mid = q => { const d = new Date(t(q.start)); return (t(q.start) + (q.partial ? t(CR.date) : Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3 + 3, 1))) / 2; };
   let qs = CR.quarters.map(q => ({ ms: mid(q), q }));
   qs = RANGE.crit === "launch" ? qs.filter(x => x.ms >= LAUNCH) : qs.slice(-8);
+  document.getElementById("critLaunchNote").hidden = !qs.some(x => x.q.start === "2023-09-01");
+  const partial = new Set(qs.filter(x => x.q.partial).map(x => x.ms));
   const series = [["translation", "Translations"], ["starwars", "Star Wars (by name)"], ["franchise", "Franchise-tagged"], ["presets", "Character presets & saves"], ["ai", "AI content"]].filter(([k]) => qs.some(x => x.q[k] != null)).map(([k, name]) => ({
-    name, label: name, color: C_COL[k], width: 2, dots: true, pts: qs.filter(x => x.q[k] != null).map(x => [x.ms, x.q[k]]) }));
+    name, label: name, color: C_COL[k], width: 2, dots: true, always: true, pts: qs.filter(x => x.q[k] != null).map(x => [x.ms, x.q[k]]) }));
   document.getElementById("critTrendLegend").innerHTML = series.map(s => `<span><i data-bc="${s.color}"></i>${s.name}</span>`).join("");
   paint(document.getElementById("critTrendLegend"));
   if (!qs.length) { document.getElementById("critTrend").innerHTML = '<p class="note">No quarters in range.</p>'; return; }
   lineChart(document.getElementById("critTrend"), { series, x0: Math.min(...qs.map(x => x.ms)) - 30 * DAY, x1: Math.max(...qs.map(x => x.ms)) + 30 * DAY, zero: true,
-    head: ms => quarterName(iso(ms)), yfmt: v => v.toFixed(0) + "%", tipfmt: v => v.toFixed(1) + "%", aria: "Share of new Starfield mods that are translations, Star Wars or franchise-tagged, by quarter" });
+    head: ms => quarterName(iso(ms)) + (partial.has(ms) ? " (so far)" : ""), yfmt: v => v.toFixed(0) + "%", tipfmt: v => v.toFixed(1) + "%", aria: "Share of new Starfield mods that are translations, Star Wars or franchise-tagged, by quarter" });
 }
 
 Object.assign(REDRAW, { race: drawRace, dl: drawDl, mods: drawMods, newmods: drawNewMods, mix: drawTypeMix, typeline: drawTypeLines, crit: drawCritTrend, topconc: drawTopConc });
