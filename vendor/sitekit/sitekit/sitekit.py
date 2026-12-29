@@ -442,8 +442,8 @@ def preview_tags(site, path, preview, title_text, desc_text):
 
 # ---------------------------------------------------------------- fingerprint
 
-def fingerprint_files(site):
-    """[(group, path label, full path)] for the kit fingerprint (DESIGN 7)."""
+def kit_files():
+    """[(path label, full path)] of the kit's own files, in the fingerprint or not: a "." site vendors them all."""
     out = []
     for dp, dirs, files in os.walk(KIT):
         dirs[:] = sorted(d for d in dirs if not (dp == KIT and d == "tests") and d != "__pycache__")
@@ -452,7 +452,15 @@ def fingerprint_files(site):
             label = os.path.relpath(full, KIT).replace(os.sep, "/")
             if f.endswith(".md") or label in NOT_FINGERPRINTED or f.endswith((".pyc", ".sitekit-tmp")):
                 continue
-            out.append(("kit", label, full))
+            out.append((label, full))
+    return out
+
+
+def fingerprint_files(site):
+    """[(group, path label, full path)] for the kit fingerprint: what can change a built page or its security headers.
+    A new kit file is in it until it is named here as one that only judges a push or makes example text."""
+    judges = ("check.py", "examples.py", "gate.py", "htmlscan.py")     # a test proves that no build loads them
+    out = [("kit", label, full) for label, full in kit_files() if label not in judges]
     for label, full in sorted(SHARED.items()):
         out.append(("shared", os.path.relpath(full, TOOLS).replace(os.sep, "/"), full))
     cfg = site.cfg
@@ -463,19 +471,47 @@ def fingerprint_files(site):
     return sorted(out)
 
 
+def fingerprint_sha(group, label, data):
+    """The SHA-256 of one file's bytes for the fingerprint, with CRLF turned into LF. This file, sitekit.py, builds the
+    pages, but the functions named here only work out the fingerprint: they are cut (each with the blank lines after
+    it) before hashing, so a change to them alone is no builder change. Everything else in the file counts."""
+    import ast      # here, not at the top: the top of the file is in the hash
+    data = data.replace(b"\r\n", b"\n")
+    if (group, label) == ("kit", "sitekit.py"):
+        own = ("kit_files", "fingerprint_files", "fingerprint_sha", "fingerprint_of", "fingerprint", "vendor_files")
+        lines = data.decode("utf-8").split("\n")
+        for node in reversed(ast.parse(data).body):
+            if isinstance(node, ast.FunctionDef) and node.name in own:
+                end = node.end_lineno
+                while end < len(lines) and not lines[end].strip():
+                    end += 1
+                del lines[node.lineno - 1:end]
+        data = "\n".join(lines).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+
+def fingerprint_of(parts):
+    """The fingerprint of [(group, path label, sha)]."""
+    return "sha256:" + sha256_text("".join(sorted(f"{g}:{label}\x00{sha}\n" for g, label, sha in parts)))
+
+
 def fingerprint(site):
-    missing = [full for _, _, full in fingerprint_files(site) if not os.path.isfile(full)]
+    files = fingerprint_files(site)
+    missing = [full for _, _, full in files if not os.path.isfile(full)]
     if missing:
         raise SiteError(f"fingerprint: missing file(s) {missing}")
-    lines = sorted(f"{g}:{label}\x00{file_sha(full)}\n" for g, label, full in fingerprint_files(site))
-    return "sha256:" + sha256_text("".join(lines))
+    parts = []
+    for g, label, full in files:
+        with open(full, "rb") as f:
+            parts.append((g, label, fingerprint_sha(g, label, f.read())))
+    return fingerprint_of(parts)
 
 
 def vendor_files(site):
-    """[(tools-relative path with /, full path)]: the files a "." site carries in vendor\\sitekit\\ (DESIGN 16), the
-    fingerprint's kit and shared files plus the hub link's hub.json."""
-    out = [(("sitekit/" + label) if g == "kit" else label, full)
-           for g, label, full in fingerprint_files(site) if g in ("kit", "shared")]
+    """[(tools-relative path with /, full path)]: the files a "." site carries in vendor\\sitekit\\ (DESIGN 16): every
+    kit file, the shared files and the hub link's hub.json."""
+    out = [("sitekit/" + label, full) for label, full in kit_files()]
+    out += [(label, full) for g, label, full in fingerprint_files(site) if g == "shared"]
     out.append(("sitekit/hub.json", HUB_JSON))
     return sorted(out)
 

@@ -12,9 +12,17 @@ checks ran, it writes a content-gate receipt that review_receipt.py check accept
 When in doubt it says CODE. Exit 2 on bad input (no site file, no git repo, no origin/HEAD).
 
 approve records a reviewed fingerprint in tools\\sitekit\\reviewed.json, after a CODE push passed both reviews: the
-manifest at that commit must carry the fingerprint the project has now, and a code and a security receipt must exist
-for that commit.
+manifest at that commit must carry the fingerprint the project has now, and both reviews of that commit must pass
+review_receipt.py's own check (rule C12), with a round 1 that starts at origin/HEAD or earlier.
+
+    python -I tools\\sitekit\\gate.py refingerprint <project> --from-commit <tools commit> [--dry-run]
+
+refingerprint is for one use, when what the fingerprint covers changed on 2026-12-26 (delete it after that): it
+carries a site's approval over to the new form of the fingerprint. The kit at --from-commit with the site's files as
+they are now must give a fingerprint in the old form that reviewed.json approves, and every kit and shared file that
+can change a page must be the same now as at that commit. Otherwise it refuses and the site needs its reviews.
 """
+import argparse
 import datetime
 import importlib.util
 import json
@@ -105,11 +113,30 @@ def load_reviewed(path=None):
     return data
 
 
+def save_reviewed(data):
+    text = json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    # the .sitekit-tmp suffix keeps a leftover temporary file out of the kit fingerprint (A7 round 8)
+    fd, tmp = tempfile.mkstemp(prefix=".reviewed-", suffix=".sitekit-tmp", dir=os.path.dirname(REVIEWED))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(tmp, REVIEWED)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
 def approval(name, fp):
     """The newest reviewed.json entry that approves fingerprint fp for site name, or None."""
     hits = [e for e in load_reviewed()["approved"] if isinstance(e, dict) and e.get("site") == name
             and e.get("fingerprint") == fp]
     return hits[-1] if hits else None
+
+
+def carried_over(name, old, new):
+    """True when refingerprint carried the approval of fingerprint old over to new: the same reviewed code."""
+    return any(isinstance(e, dict) and (e.get("site"), e.get("carried_from"), e.get("fingerprint")) == (name, old, new)
+               for e in load_reviewed()["approved"] if old)
 
 
 data_file = sitekit.data_file   # one matcher for data_files patterns, shared with skip_data (DESIGN 16)
@@ -208,7 +235,8 @@ def gate(project, browser=True, receipt_dir_given=None, date=None):
         reasons.append("no sitekit.json at HEAD")
     if m_base is not None and m_head is not None:
         for k in CORE_KEYS:
-            if m_base.get(k) != m_head.get(k):
+            if m_base.get(k) != m_head.get(k) and not (
+                    k == "fingerprint" and carried_over(site.cfg["name"], m_base.get(k), m_head.get(k))):
                 reasons.append(f"sitekit.json {k} changed")
         other = sorted((set(m_base) | set(m_head)) - set(CORE_KEYS) - {"pages", "files", "facts"})
         for k in other:
@@ -281,8 +309,8 @@ def write_receipt(repo, base, head, fp, approved, pages, outdir):
 
 def approve(project, head_ref, dirs=None, date=None):
     """(ok, message). Adds a reviewed.json entry for the project's current fingerprint at that site repo commit, once
-    an ok code and an ok security receipt for that commit cover the whole unpushed range (base at or before
-    origin/HEAD). dirs default to the relay receipts folder in a relay step and SITE_REVIEWS."""
+    the code and the security review of that commit pass (review_receipt.py's passes) and cover the whole unpushed range
+    (round 1's base at or before origin/HEAD). dirs default to the relay receipts folder in a relay step and SITE_REVIEWS."""
     site = sitekit.load_site(project)
     repo = site_repo(site)
     head = rev(repo, head_ref)
@@ -296,21 +324,22 @@ def approve(project, head_ref, dirs=None, date=None):
         return False, (f"the manifest at {head[:10]} carries {str(m.get('fingerprint'))[:19]}..., but the project's "
                        f"fingerprint is now {fp[:19]}... (rebuild, commit, review that commit)")
     rr = load_receipts()
-    top = os.path.normcase(os.path.normpath(git_text(repo, "rev-parse", "--show-toplevel")))
     pushed = rev(repo, "origin/HEAD")
     dirs = dirs or list(dict.fromkeys([receipt_dir(None), SITE_REVIEWS]))
-    have = {}
-    for path, r in rr.receipts_for(head, dirs):
-        # the review must cover every commit not yet pushed: its base is origin/HEAD or older (A7 round 5)
-        covers = (not pushed or isinstance(r.get("base"), str) and bool(r["base"])
-                  and check.git(repo, "merge-base", "--is-ancestor", r["base"], pushed)[0] == 0)
-        if (r.get("ok") is True and r.get("kind") in ("code", "security") and covers
-                and os.path.normcase(os.path.normpath(str(r.get("repo")))) == top):
-            have[r["kind"]] = path
+
+    def covers(base):       # the rounds must cover every commit not yet pushed (A7 round 5)
+        return not pushed or check.git(repo, "merge-base", "--is-ancestor", base, pushed)[0] == 0
+    have, why = {}, []
+    for kind in ("code", "security"):
+        answers = [rr.passes(repo, head, d, kind, covers) for d in dirs]
+        rounds = next((r for r, _ in answers if r), None)
+        if rounds:
+            have[kind] = rounds[-1][0]
+        why += [] if rounds else [f"{kind}: {w}" for _, w in answers if w]
     missing = [k for k in ("code", "security") if k not in have]
     if missing:
         return False, (f"no ok {' or '.join(missing)} review receipt for {head[:10]} whose range starts at "
-                       f"origin/HEAD or earlier in {dirs}")
+                       f"origin/HEAD or earlier in {dirs}" + "".join("; " + w for w in why))
     data = load_reviewed()
     for e in data["approved"]:
         if isinstance(e, dict) and (e.get("site"), e.get("fingerprint"), e.get("site_repo_head")) == \
@@ -319,17 +348,65 @@ def approve(project, head_ref, dirs=None, date=None):
     day = date or sitekit.local_today()
     data["approved"].append({"site": site.cfg["name"], "fingerprint": fp, "site_repo_head": head, "date": day,
                              "receipts": [have["code"], have["security"]]})
-    text = json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
-    # the .sitekit-tmp suffix keeps a leftover temporary file out of the kit fingerprint (A7 round 8)
-    fd, tmp = tempfile.mkstemp(prefix=".reviewed-", suffix=".sitekit-tmp", dir=os.path.dirname(REVIEWED))
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-        os.replace(tmp, REVIEWED)
-    finally:
-        if os.path.exists(tmp):
-            os.remove(tmp)
+    save_reviewed(data)
     return True, f"approved: {site.cfg['name']} {fp[:19]}... at {head[:10]} ({REVIEWED})"
+
+
+def kit_at(commit):
+    """{(group, path label): bytes} of the kit and shared files at a commit of the tools repo: the files the old form
+    of the fingerprint covered."""
+    names = git_text(sitekit.TOOLS, "ls-tree", "-r", "--name-only", "-z", commit, "--", "sitekit/") or ""
+    labels = [n[len("sitekit/"):] for n in names.split("\0") if n]
+    paths = {("kit", x): "sitekit/" + x for x in labels
+             if not x.startswith("tests/") and not x.endswith(".md") and x not in sitekit.NOT_FINGERPRINTED}
+    for full in sitekit.SHARED.values():
+        label = os.path.relpath(full, sitekit.TOOLS).replace(os.sep, "/")
+        paths[("shared", label)] = label
+    data = {k: show(sitekit.TOOLS, commit, p) for k, p in paths.items()}
+    return {k: v for k, v in data.items() if v is not None}
+
+
+def refingerprint(project, from_commit, dry_run=False, date=None):
+    """(ok, message): record the new-form fingerprint of a site whose reviewed code is unchanged (see the top)."""
+    site = sitekit.load_site(project)
+    name = site.cfg["name"]
+    commit = rev(sitekit.TOOLS, from_commit)
+    if not commit:
+        raise BadInput(f"{from_commit!r} is not a commit in {sitekit.TOOLS}")
+    then, now, site_parts = kit_at(commit), {}, []
+    new = sitekit.fingerprint(site)     # first: it names a missing file
+    for g, label, full in sitekit.fingerprint_files(site):
+        with open(full, "rb") as f:
+            data = f.read()
+        if g == "site":
+            site_parts.append((g, label, sitekit.fingerprint_sha(g, label, data)))
+        else:
+            now[(g, label)] = sitekit.fingerprint_sha(g, label, data)
+    # the old form hashed every file whole, sitekit.py too: no group "whole" has a part that is cut
+    old = sitekit.fingerprint_of(site_parts + [(g, label, sitekit.fingerprint_sha("whole", label, d))
+                                               for (g, label), d in then.items()])
+    entry = approval(name, old)
+    if not entry:
+        return False, (f"{name}: the kit at {commit[:10]} with the site's files as they are now ({old[:19]}...) was "
+                       f"never approved: the site's own code changed since its review, or --from-commit is not the kit "
+                       f"it was reviewed with")
+    judges = {("kit", label) for label, _ in sitekit.kit_files()} - set(now)
+    was = {k: sitekit.fingerprint_sha(*k, d) for k, d in then.items() if k not in judges}
+    differ = sorted(f"{g}:{label}" for g, label in set(was) | set(now) if was.get((g, label)) != now.get((g, label)))
+    if differ:
+        return False, f"{name}: changed since the reviewed kit at {commit[:10]}, so it needs reviews: {', '.join(differ)}"
+    if approval(name, new):
+        return True, f"already approved: {name} {new[:19]}..."
+    what = (f"{name} {new[:19]}..., carried over from {old[:19]}... approved {entry['date']} at "
+            f"{entry['site_repo_head'][:10]}")
+    if dry_run:
+        return True, f"dry run, nothing written: would approve {what}"
+    data = load_reviewed()
+    data["approved"].append({"site": name, "fingerprint": new, "site_repo_head": entry["site_repo_head"],
+                             "date": date or sitekit.local_today(), "receipts": entry["receipts"],
+                             "carried_from": old, "carried_kit": commit})
+    save_reviewed(data)
+    return True, f"approved: {what} ({REVIEWED})"
 
 
 def cmd_gate(a):
@@ -375,3 +452,26 @@ def cmd_approve(a):
         return 1
     print(("RESULT: " if ok else "REFUSED: ") + msg)
     return 0 if ok else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="gate.py", description="Carry a site's approval over to the new fingerprint.")
+    r = ap.add_subparsers(dest="cmd", required=True).add_parser("refingerprint")
+    r.add_argument("project", help="the project folder that holds site.py")
+    r.add_argument("--from-commit", required=True, help="the tools commit whose kit the site was reviewed with")
+    r.add_argument("--dry-run", action="store_true", help="say what would be recorded and write nothing")
+    a = ap.parse_args(argv)
+    try:
+        ok, msg = refingerprint(a.project, a.from_commit, a.dry_run)
+    except (FileNotFoundError, BadInput) as e:
+        print(f"ERROR: {e}")
+        return 2
+    except sitekit.SiteError as e:
+        print(f"ERROR: {e}")
+        return 1
+    print(("RESULT: " if ok else "REFUSED: ") + msg)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
