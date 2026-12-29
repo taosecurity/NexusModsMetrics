@@ -3875,11 +3875,11 @@
   "types": [
    {
     "k": "types:gaining:Gameplay",
-    "t": "<b>Gameplay</b> is the type gaining the most ground: 27.0% of the last 90 days' new mods, against 18.1% of all Starfield mods."
+    "t": "<b>Gameplay</b> is the type gaining the most ground: 27.4% of the last 90 days' new mods, against 18.1% of all Starfield mods."
    },
    {
     "k": "types:fading:Weapons",
-    "t": "<b>Weapons</b> is fading: only 3.2% of new mods, against 7.2% of all mods. Its share of all mods has fallen from 6% in January 2024 to 7.2%."
+    "t": "<b>Weapons</b> is fading: only 3.1% of new mods, against 7.2% of all mods. Its share of all mods has fallen from 6% in January 2024 to 7.2%."
    },
    {
     "k": "types:biggest:Gameplay",
@@ -3897,7 +3897,7 @@
   "critics": [
    {
     "k": "crit:neither",
-    "t": "<b>81% of Starfield mods</b> (11,785 of 14,499) are neither translations nor Star Wars mods: roughly 4 in 5."
+    "t": "<b>81% of Starfield mods</b> (11,798 of 14,513) are neither translations nor Star Wars mods: roughly 4 in 5."
    },
    {
     "k": "crit:none",
@@ -3909,11 +3909,11 @@
    },
    {
     "k": "crit:starwars-popular",
-    "t": "Star Wars mods are few but popular: about <b>3.6% of Starfield mods</b> (523) but <b>15.4% of downloads</b>, 4× their share. That's where critics' impression comes from: not volume, but visibility."
+    "t": "Star Wars mods are few but popular: about <b>3.6% of Starfield mods</b> (525) but <b>15.4% of downloads</b>, 4× their share. That's where critics' impression comes from: not volume, but visibility."
    },
    {
     "k": "crit:ai",
-    "t": "AI-generated or AI-assisted mods are <b>6.6%</b> of Starfield mods (964), #7 of 15 games, and rising fast: <b>57% of the last 90 days' new mods</b>. They get 5.7% of downloads."
+    "t": "AI-generated or AI-assisted mods are <b>6.8%</b> of Starfield mods (980), #7 of 15 games, and rising fast: <b>58% of the last 90 days' new mods</b>. They get 5.7% of downloads."
    },
    {
     "k": "crit:translation-downloads",
@@ -3925,17 +3925,17 @@
    },
    {
     "k": "crit:presets",
-    "t": "Another point for critics: character presets and save games are <b>6.3%</b> of Starfield mods (907), the highest share of the 15 games. But they get only 0.9% of downloads."
+    "t": "Another point for critics: character presets and save games are <b>6.2%</b> of Starfield mods (907), the highest share of the 15 games. But they get only 0.9% of downloads."
    }
   ],
   "top": [
    {
     "k": "top:leaders:106:773",
-    "t": "Starfield's most downloaded mod is <b>Starfield Script Extender (SFSE)</b> with 3,256,800 downloads (1.6× the #2, StarUI Inventory). The most endorsed is <b>StarUI Inventory</b> (46,317 endorsements)."
+    "t": "Starfield's most downloaded mod is <b>Starfield Script Extender (SFSE)</b> with 3,258,133 downloads (1.6× the #2, StarUI Inventory). The most endorsed is <b>StarUI Inventory</b> (46,320 endorsements)."
    },
    {
     "k": "top:modlist:11114",
-    "t": "The most downloaded upload of all isn't a single mod: it's the modlist <b>Star Wars Genesis - Total Conversion Modlist</b>, with 6.6M downloads against 3.3M for the top mod, but only 847 endorsements. Part 4 lists modlists with the collections."
+    "t": "The most downloaded upload of all isn't a single mod: it's the modlist <b>Star Wars Genesis - Total Conversion Modlist</b>, with 6.7M downloads against 3.3M for the top mod, but only 852 endorsements. Part 4 lists modlists with the collections."
    },
    {
     "k": "top:trending:17699",
@@ -3955,7 +3955,7 @@
    },
    {
     "k": "top:concentration",
-    "t": "Starfield's top 10 mods take <b>9.1% of its downloads</b>, #7 of 15 games (middle of the pack). The range runs from Bannerlord (23%) to Skyrim SE (2%). Counting only ordinary mods (no modlists), Starfield's figure is 6.5%."
+    "t": "Starfield's top 10 mods take <b>9.2% of its downloads</b>, #7 of 15 games (middle of the pack). The range runs from Bannerlord (23%) to Skyrim SE (2%). Counting only ordinary mods (no modlists), Starfield's figure is 6.5%."
    }
   ]
  }
