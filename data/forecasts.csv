@@ -274,3 +274,9 @@ built,metric,domain,name,dir,earliest,likely,latest
 2027-01-01,mods,mountandblade2bannerlord,Mount & Blade II: Bannerlord,down,2027-08-27,2027-11-01,2030-06-03
 2027-01-01,mods,oblivion,Oblivion,up,2033-08-17,2035-01-29,
 2027-01-01,mods,witcher3,The Witcher 3: Wild Hunt,down,2028-04-16,2028-05-25,
+2027-01-02,downloads,oblivion,Oblivion,up,2028-06-19,2028-10-29,2028-10-29
+2027-01-02,downloads,witcher3,The Witcher 3: Wild Hunt,up,2027-02-03,2027-02-15,2027-02-18
+2027-01-02,mods,fallout3,Fallout 3,up,2027-12-11,2028-02-28,2028-04-27
+2027-01-02,mods,mountandblade2bannerlord,Mount & Blade II: Bannerlord,down,2027-08-14,2027-10-21,2030-05-29
+2027-01-02,mods,oblivion,Oblivion,up,2033-04-16,2035-01-10,2036-07-27
+2027-01-02,mods,witcher3,The Witcher 3: Wild Hunt,down,2028-05-14,2028-06-07,
